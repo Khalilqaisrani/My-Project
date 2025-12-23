@@ -1,32 +1,21 @@
-
-import React from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/sections/Hero';
-import ProductSection from './components/sections/ProductSection';
-import BrowseByStyle from './components/sections/BrowseByStyle';
-import Reviews from './components/sections/Reviews';
-import Footer from './components/Footer';
-
-// Import Data
-import { NEW_ARRIVALS, TOP_SELLING } from './data';
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Shop from "./pages/Shop";
+import Home from "./pages/Home";
 
 const App = () => {
   return (
-    
-      <div className="font-sans text-black bg-white min-h-screen">
+    <div>
       <Navbar />
-      
-      <main>
-        <Hero />
-        <ProductSection title="New Arrivals" products={NEW_ARRIVALS} />
-        <ProductSection title="Top Selling" products={TOP_SELLING} />
-        <BrowseByStyle />
-        <Reviews />
-      </main>
-
+      <Routes>
+        <Route path="/shop" element={<Shop />} />
+        <Route path='/' element={<Home/>}/>
+      </Routes>
       <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;

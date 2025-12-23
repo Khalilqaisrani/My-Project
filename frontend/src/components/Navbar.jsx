@@ -52,15 +52,16 @@ const Navbar = () => {
               <Menu />
             </button>
             <h1 className="font-display font-bold text-2xl md:text-3xl tracking-tighter uppercase">
-              SHOP.CO
+              <Link to="/">SHOP.CO</Link>
             </h1>
           </div>
 
           {/* Desktop Links */}
           <div className="hidden md:flex gap-6 text-base font-medium">
-            <Link to="" className="hover:text-black">
+            <Link to="/shop" className="hover:text-black">
               Shop
             </Link>
+            
             <Link to="" className="hover:text-black">
               On Sale
             </Link>
