@@ -62,13 +62,13 @@ const Navbar = () => {
               Shop
             </Link>
             
-            <Link to="" className="hover:text-black">
+            <Link to="/on-sale" className="hover:text-black">
               On Sale
             </Link>
-            <Link to="" className="hover:text-black">
+            <Link to="/new-arrivals" className="hover:text-black">
               New Arrivals
             </Link>
-            <Link to="" className="hover:text-black">
+            <Link to="/brands" className="hover:text-black">
               Brands
             </Link>
           </div>
