@@ -4,6 +4,8 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Shop from "./pages/Shop";
 import Home from "./pages/Home";
+import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
+
 
 import Detailpage from "./pages/ProductDetailPage/Productpages/Detailpage";
 import ProductReviews from "./pages/ProductDetailPage/RelatedProducts";
@@ -17,9 +19,8 @@ const App = () => {
       <Routes>
         <Route path="/shop" element={<Shop />} />
         <Route path='/' element={<Home/>}/>
-        <Route path="/productpages" element={<Detailpage />} />
-        
-        
+        <Route path='/categorypage' element={<CasualProducts/>}/>
+      
       </Routes>
       <Footer />
     </div>
