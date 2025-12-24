@@ -12,15 +12,15 @@ import Frame72 from "../../../assets/category assets/Frame 72.png";
 import Frame73 from "../../../assets/category assets/Frame 73.png";
 
 const products = [
-  { title: "Gradient Graphic T-shirt", price: 145, oldPrice: null, rating: 3.5, reviews: "3.5/5", discount: null, img: Frame32 },
-  { title: "Polo with Tipping Details", price: 180, oldPrice: null, rating: 4.5, reviews: "4.5/5", discount: null, img: Frame33 },
-  { title: "Black Striped T-shirt", price: 120, oldPrice: 160, rating: 5.0, reviews: "5.0/5", discount: "-30%", img: Frame34 },
-  { title: "Skinny Fit Jeans", price: 240, oldPrice: 260, rating: 3.5, reviews: "3.5/5", discount: "-20%", img: Frame38 },
-  { title: "Checkered Shirt", price: 180, oldPrice: null, rating: 4.5, reviews: "4.5/5", discount: null, img: Frame70 },
-  { title: "Sleeve Striped T-shirt", price: 130, oldPrice: 160, rating: 4.5, reviews: "4.5/5", discount: "-30%", img: Frame711 },
-  { title: "Vertical Striped Shirt", price: 212, oldPrice: 232, rating: 5.0, reviews: "5.0/5", discount: "-20%", img: Frame71 },
-  { title: "Courage Graphic T-shirt", price: 145, oldPrice: null, rating: 4.0, reviews: "4.0/5", discount: null, img: Frame72 },
-  { title: "Loose Fit Bermuda Shorts", price: 80, oldPrice: null, rating: 3.0, reviews: "3.0/5", discount: null, img: Frame73 }
+  { title: "Gradient Graphic T-shirt", price: 145, oldPrice: null, rating: 3.5, reviews: "3.5/5", discount: null, img: Frame33 },
+  { title: "Polo with Tipping Details", price: 180, oldPrice: null, rating: 4.5, reviews: "4.5/5", discount: null, img: Frame34 },
+  { title: "Black Striped T-shirt", price: 120, oldPrice: 160, rating: 5.0, reviews: "5.0/5", discount: "-30%", img: Frame38 },
+  { title: "Skinny Fit Jeans", price: 240, oldPrice: 260, rating: 3.5, reviews: "3.5/5", discount: "-20%", img: Frame71 },
+  { title: "Checkered Shirt", price: 180, oldPrice: null, rating: 4.5, reviews: "4.5/5", discount: null, img: Frame72 },
+  { title: "Sleeve Striped T-shirt", price: 130, oldPrice: 160, rating: 4.5, reviews: "4.5/5", discount: "-30%", img: Frame73 },
+  { title: "Vertical Striped Shirt", price: 212, oldPrice: 232, rating: 5.0, reviews: "5.0/5", discount: "-20%", img: Frame32 },
+  { title: "Courage Graphic T-shirt", price: 145, oldPrice: null, rating: 4.0, reviews: "4.0/5", discount: null, img: Frame70 },
+  { title: "Loose Fit Bermuda Shorts", price: 80, oldPrice: null, rating: 3.0, reviews: "3.0/5", discount: null, img: Frame711 }
 ];
 
 export default function ProductGrid() {
