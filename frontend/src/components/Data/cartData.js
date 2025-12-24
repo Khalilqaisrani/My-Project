@@ -1,6 +1,9 @@
-import Frame33 from '../assets/Frame33.png'
-import Frame32 from '../assets/Frame32.png'
-import Frame31 from '../assets/Frame31.png'
+// import Frame33 from '../assets/Frame33.png'
+import Frame33 from '../../assets/Frame33.png'
+// import Frame32 from '../assets/Frame32.png'
+import Frame32 from '../../assets/Frame32.png'
+// import Frame31 from '../assets/Frame31.png'
+import Frame31 from '../../assets/Frame31.png'
 
 const cartData = [
   {

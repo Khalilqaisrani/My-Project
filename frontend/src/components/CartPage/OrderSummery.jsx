@@ -1,9 +1,7 @@
 import { useSelector } from "react-redux";
-import Vector  from "../assets/Vector.png"
-
+import Vector from '../../assets/Vector.png'
 const OrderSummary = () => {
   const items = useSelector(state => state.cart.items);
-
   const subtotal = items.reduce(
     (acc, item) => acc + item.price * item.qty,
     0

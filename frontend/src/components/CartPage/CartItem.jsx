@@ -1,13 +1,11 @@
 import { useDispatch } from "react-redux";
-import { incrementQty, decrementQty, removeItem } from "../features/cart/cartReducer";
-import vector from "../assets/vector1.png";
-
+import { incrementQty, decrementQty, removeItem } from "../../redux/reducer/cartReducer";
+import vector from '../../assets/vector1.png' 
 const CartItem = ({ item }) => {
   const dispatch = useDispatch();
-
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between p-4 gap-4">
-      {/* Left: Image + Info */}
+      
       <div className="flex items-start gap-4">
         <img src={item.img} alt="" className="w-24 h-24 object-cover" />
         <div className="flex flex-col gap-1">
@@ -18,9 +16,9 @@ const CartItem = ({ item }) => {
         </div>
       </div>
 
-      {/* Right: Delete + Quantity */}
+      
       <div className="flex flex-col justify-between h-full gap-10">
-        {/* Delete Icon */}
+       
         <button
           onClick={() => dispatch(removeItem(item.id))}
           className="self-end"
@@ -28,7 +26,7 @@ const CartItem = ({ item }) => {
           <img src={vector} alt="" />
         </button>
 
-        {/* Quantity controls */}
+      
         <div className="flex items-center rounded-3xl gap-4 mt-2 bg-gray-200 px-2">
           <button onClick={() => dispatch(decrementQty(item.id))}>-</button>
           <span>{item.qty}</span>
