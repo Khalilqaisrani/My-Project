@@ -4,16 +4,16 @@ import React from "react";
 export default function FilterSidebar() {
   return (
     <aside className="w-[295px] h-[1240px] border border-gray-200 rounded-[20px] px-[24px] py-[20px] flex flex-col">
-      {/* Header */}
+    
       <div className="flex justify-between items-center border-b border-[#0000001A] flex-shrink-0 h-[50px] mb-4 ">
         <h2 className="text-lg font-bold text-black">Filters</h2>
         <SlidersHorizontal size={24} className="text-[#00000066]" />
       </div>
 
-      {/* Scrollable Content */}
+    
       <div className="flex-1 flex flex-col overflow-hidden">
         <div className="flex-1 overflow-y-auto space-y-4">
-          {/* Categories */}
+       
           <div className="border-b border-[#0000001A] pb-2">
             {["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"].map((item) => (
               <div
@@ -26,7 +26,7 @@ export default function FilterSidebar() {
             ))}
           </div>
 
-          {/* Price */}
+      
           <div className="border-b border-[#0000001A] pb-2">
             <div className="flex justify-between items-center py-2">
               <h3 className="text-sm font-bold text-black">Price</h3>
@@ -43,14 +43,14 @@ export default function FilterSidebar() {
             </div>
           </div>
 
-          {/* Colors */}
+      
           <div className="border-b border-[#0000001A] py-2 px-1 h-[220px]">
             <div className="flex justify-between items-center mb-1">
               <h3 className="text-sm font-bold text-black">Colors</h3>
               <ChevronUp size={16} className="text-black" />
             </div>
 
-            {/* Grid: 5 columns, 2 rows with equal spacing */}
+           
             <div className="grid grid-cols-5 grid-rows-2 gap-2 w-full h-[calc(100%-40px)]">
               {[
                 "#00C12B", "#F50606", "#F5DD06", "#F57906",
@@ -79,7 +79,7 @@ export default function FilterSidebar() {
               <ChevronUp size={16} className="text-black" />
             </div>
 
-            {/* Grid: 2 columns, 5 rows */}
+          
             <div className="grid grid-cols-2 grid-rows-5 gap-2 h-[calc(100%-28px)]">
               {[
                 { label: "XX-Small", w: "w-[70%]", h: "h-[60%]" },
@@ -103,7 +103,7 @@ export default function FilterSidebar() {
           </div>
 
 
-          {/* Dress Style */}
+     
           <div className="py-2">
             <div className="flex justify-between items-center mb-2">
               <h3 className="text-sm font-bold text-black">Dress Style</h3>
@@ -124,7 +124,7 @@ export default function FilterSidebar() {
         </div>
       </div>
 
-      {/* Apply Filter Button */}
+     
       <div className="flex-shrink-0 mt-4">
         <button className="w-full bg-black text-white rounded-full py-2 text-sm font-medium h-[50px]">
           Apply Filter
