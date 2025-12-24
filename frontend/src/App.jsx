@@ -20,7 +20,9 @@ const App = () => {
         <Route path="/shop" element={<Shop />} />
         <Route path='/' element={<Home/>}/>
         <Route path='/categorypage' element={<CasualProducts/>}/>
-      
+        <Route path="/productpages" element={<Detailpage />} />
+        {/* <Route path="/productreviews" element={<ProductReviews />} />
+        <Route path="/productgallery" element={<ProductGallery />} /> */}
       </Routes>
       <Footer />
     </div>

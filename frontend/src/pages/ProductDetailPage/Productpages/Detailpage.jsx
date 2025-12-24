@@ -80,8 +80,8 @@ export default function DetailPage() {
                 key={color.name}
                 onClick={() => setSelectedColor(color.value)}
                 className={`w-10 h-10 rounded-full flex items-center justify-center ${selectedColor === color.value
-                    ? "ring-2 ring-black ring-offset-2"
-                    : ""
+                  ? "ring-2 ring-black ring-offset-2"
+                  : ""
                   }`}
                 style={{ backgroundColor: color.value }}
               >
@@ -127,8 +127,8 @@ export default function DetailPage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`pb-4 capitalize ${activeTab === tab
-                  ? "border-b-2 border-black text-black"
-                  : "text-gray-400"
+                ? "border-b-2 border-black text-black"
+                : "text-gray-400"
                 }`}
             >
               {tab === "details"
