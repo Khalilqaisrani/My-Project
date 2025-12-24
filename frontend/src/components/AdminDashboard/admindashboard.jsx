@@ -1,73 +1,75 @@
 import React, { useState } from "react";
-import { db, collection, addDoc } from "./firebase";
+import AddProducts from "../../components/AddProducts/Addproducts";
+import AddCategory from "../AddCategory/addcategory";
 
-const AddCategory = () => {
-  const [name, setName] = useState("");
-  const [type, setType] = useState("");
+const AdminDashboard = () => {
+ 
+  const [activeTab, setActiveTab] = useState("addProduct");
 
-  // Predefined category types
-  const categoryTypes = ["Electronics", "Clothing", "Books", "Home", "Beauty"];
-
-  const handleAddCategory = async (e) => {
-    e.preventDefault();
-    if (!name || !type) {
-      alert("Both fields are required!");
-      return;
-    }
-
-    try {
-      await addDoc(collection(db, "categories"), {
-        name,
-        type,
-        createdAt: new Date(),
-      });
-      alert("Category added successfully!");
-      setName("");
-      setType("");
-    } catch (err) {
-      console.error(err);
-      alert("Error adding category");
-    }
+  const renderContent = () => {
+    if (activeTab === "addProduct") return <AddProducts />;
+    if (activeTab === "addCategory") return <AddCategory />;
+    if (activeTab === "productList") return <div className="text-center mt-10">Product List Component (Coming Soon)</div>;
+    return <AddProducts />;
   };
 
   return (
-    <div className="w-full max-w-lg mx-auto h-full flex flex-col justify-center space-y-4">
-      <h2 className="text-xl font-semibold text-gray-800 text-center mb-4">
-        Add Category
-      </h2>
-      <form onSubmit={handleAddCategory} className="space-y-4">
-        {/* Category Name */}
-        <input
-          type="text"
-          className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
-          placeholder="Category Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+    <div className="flex h-screen w-full bg-gray-100 overflow-hidden font-sans">
+    
+      <aside className="w-64 bg-white shadow-xl flex flex-col h-full border-r">
+        <div className="p-6 text-xl font-bold border-b text-blue-600 tracking-tight">
+          Admin Panel
+        </div>
+        
+        <nav className="flex-1 p-4 space-y-2">
+          <button
+            onClick={() => setActiveTab("addProduct")}
+            className={`w-full text-left px-4 py-2 rounded-lg transition-all ${
+              activeTab === "addProduct" ? "bg-blue-600 text-white shadow-md" : "text-gray-600 hover:bg-gray-200"
+            }`}
+          >
+            Add Product
+          </button>
 
-        {/* Category Type Dropdown */}
-        <select
-          className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
-          value={type}
-          onChange={(e) => setType(e.target.value)}
-        >
-          <option value="">Select Category Type</option>
-          {categoryTypes.map((t, index) => (
-            <option key={index} value={t}>
-              {t}
-            </option>
-          ))}
-        </select>
+          <button
+            onClick={() => setActiveTab("addCategory")}
+            className={`w-full text-left px-4 py-2 rounded-lg transition-all ${
+              activeTab === "addCategory" ? "bg-blue-600 text-white shadow-md" : "text-gray-600 hover:bg-gray-200"
+            }`}
+          >
+            Add Category
+          </button>
 
-        <button
-          type="submit"
-          className="bg-green-600 text-white font-semibold py-2 rounded-lg hover:bg-green-700 w-full text-sm"
-        >
-          Add Category
-        </button>
-      </form>
+          <button
+            onClick={() => setActiveTab("productList")}
+            className={`w-full text-left px-4 py-2 rounded-lg transition-all ${
+              activeTab === "productList" ? "bg-blue-600 text-white shadow-md" : "text-gray-600 hover:bg-gray-200"
+            }`}
+          >
+            Product List
+          </button>
+        </nav>
+      </aside>
+
+   
+      <div className="flex-1 flex flex-col h-full overflow-hidden">
+        
+        <header className="h-16 bg-white shadow-sm flex items-center px-8 justify-between border-b">
+          <h1 className="text-xl font-semibold text-gray-800">
+            {activeTab === "addProduct" ? "Product Management" : "Category Management"}
+          </h1>
+          <div className="text-sm text-gray-500">Welcome, Admin</div>
+        </header>
+
+    
+        <main className="flex-1 overflow-hidden p-6 bg-gray-50 flex items-center justify-center">
+          <div className="w-full h-full max-w-4xl overflow-hidden flex items-center justify-center">
+             {renderContent()}
+          </div>
+        </main>
+      </div>
     </div>
   );
 };
 
-export default AddCategory;
+export default AdminDashboard;
