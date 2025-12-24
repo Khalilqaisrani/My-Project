@@ -5,7 +5,7 @@ import Footer from "./components/Footer";
 import Shop from "./pages/Shop";
 import Home from "./pages/Home";
 import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
-// import FilterSidebar from "./pages/CategoryPage/FilterSidebar/FilterSidebar";
+
 
 const App = () => {
   return (
@@ -15,7 +15,7 @@ const App = () => {
         <Route path="/shop" element={<Shop />} />
         <Route path='/' element={<Home/>}/>
         <Route path='/categorypage' element={<CasualProducts/>}/>
-         {/* <Route path='filterpage' element={<FilterSidebar/>}/> */}
+      
       </Routes>
       <Footer />
     </div>
