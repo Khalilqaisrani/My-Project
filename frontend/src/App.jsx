@@ -12,15 +12,17 @@ const App = () => {
     <div>
       <Navbar />
       <Routes>
-        <Route path="/shop" element={<Shop />} />
         <Route path='/' element={<Home/>}/>
+        <Route path="/shop" element={<Shop />} />
          <Route path='/categorypage' element={<CasualProducts/>}/>
       </Routes>
-      <Footer />
+
       {/* cart */}
       <Routes>
       <Route path='/cart' element={<Cart />} />
       </Routes>
+      <Footer />
+      
     </div>
   );
 };

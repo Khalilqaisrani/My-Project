@@ -24,12 +24,10 @@ const OrderSummary = () => {
         <span>Discount (20%)</span>
         <span className='text-red-500'>-${discount.toFixed(0)}</span>
       </div>
-
       <div className="flex justify-between text-sm">
         <span>Delivery Fee</span>
         <span>${delivery}</span>
       </div>
-
       <hr />
 
       <div className="flex justify-between font-bold">
