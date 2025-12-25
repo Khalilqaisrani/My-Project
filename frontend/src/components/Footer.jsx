@@ -1,11 +1,52 @@
 import React from "react";
 import { Mail, Twitter, Facebook, Instagram, Github } from "lucide-react";
+import { Link } from "react-router-dom"; 
 
 const Footer = () => {
+  
+  const sections = [
+    {
+      title: "Company",
+      links: [
+        { label: "About", path: "/about" },
+        { label: "Features", path: "/features" },
+        { label: "Works", path: "/works" },
+        { label: "Career", path: "/career" },
+      ],
+    },
+    {
+      title: "Help",
+      links: [
+        { label: "Customer Support", path: "/support" },
+        { label: "Delivery Details", path: "/delivery" },
+        { label: "Terms & Conditions", path: "/terms" },
+        { label: "Privacy Policy", path: "/privacy" },
+      ],
+    },
+    {
+      title: "FAQ",
+      links: [
+        { label: "Account", path: "/account" },
+        { label: "Manage Deliveries", path: "/manage-deliveries" },
+        { label: "Orders", path: "/orders" },
+        { label: "Payments", path: "/payments" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { label: "Free eBooks", path: "/ebooks" },
+        { label: "Development Tutorial", path: "/tutorials" },
+        { label: "How to - Blog", path: "/blog" },
+        { label: "Youtube Playlist", path: "/youtube" },
+      ],
+    },
+  ];
+
   return (
     <footer className="bg-[#F0F0F0] mt-24 relative pt-32 md:pt-40 pb-10">
       {/* Newsletter Box (Floating) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] md:w-3/4 bg-black rounded-[20px] p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] md:w-3/4 bg-black rounded-[20px] p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl z-10">
         <h2 className="font-display text-white text-2xl md:text-4xl font-bold uppercase max-w-lg">
           Stay upto date about our latest offers
         </h2>
@@ -18,7 +59,7 @@ const Footer = () => {
               className="outline-none flex-1 text-sm"
             />
           </div>
-          <button className="bg-white text-black font-medium rounded-full px-4 py-3 w-full hover:bg-gray-100">
+          <button className="bg-white text-black font-medium rounded-full px-4 py-3 w-full hover:bg-gray-100 transition-colors">
             Subscribe to Newsletter
           </button>
         </div>
@@ -29,63 +70,48 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1 flex flex-col gap-4">
             <h3 className="font-display font-bold text-3xl uppercase">
-              SHOP.CO
+              <Link to="/">SHOP.CO</Link>
             </h3>
             <p className="text-gray-500 text-sm">
               We have clothes that suits your style and which you're proud to
               wear. From women to men.
             </p>
             <div className="flex gap-4">
-              {[Twitter, Facebook, Instagram, Github].map((Icon, i) => (
-                <div
+              {[
+                { Icon: Twitter, url: "https://twitter.com" },
+                { Icon: Facebook, url: "https://facebook.com" },
+                { Icon: Instagram, url: "https://instagram.com" },
+                { Icon: Github, url: "https://github.com" },
+              ].map((social, i) => (
+                <a
                   key={i}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-white p-2 rounded-full border border-gray-200 hover:bg-black hover:text-white transition-colors cursor-pointer"
                 >
-                  <Icon size={18} />
-                </div>
+                  <social.Icon size={18} />
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Links Columns */}
-          {[
-            {
-              title: "Company",
-              links: ["About", "Features", "Works", "Career"],
-            },
-            {
-              title: "Help",
-              links: [
-                "Customer Support",
-                "Delivery Details",
-                "Terms & Conditions",
-                "Privacy Policy",
-              ],
-            },
-            {
-              title: "FAQ",
-              links: ["Account", "Manage Deliveries", "Orders", "Payments"],
-            },
-            {
-              title: "Resources",
-              links: [
-                "Free eBooks",
-                "Development Tutorial",
-                "How to - Blog",
-                "Youtube Playlist",
-              ],
-            },
-          ].map((section, idx) => (
+          {/* Dynamic Links Columns */}
+          {sections.map((section, idx) => (
             <div key={idx} className="flex flex-col gap-4">
               <h4 className="font-bold uppercase tracking-wider text-sm md:text-base">
                 {section.title}
               </h4>
               <ul className="flex flex-col gap-3 text-gray-500 text-sm">
                 {section.links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="hover:text-black">
-                      {link}
-                    </a>
+                  <li key={link.label}>
+                    {/* Using Link for internal navigation */}
+                    <Link
+                      to={link.path}
+                      className="hover:text-black transition-colors"
+                    >
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -102,7 +128,7 @@ const Footer = () => {
             {["Visa", "Mastercard", "PayPal", "ApplePay"].map((pay) => (
               <div
                 key={pay}
-                className="bg-white px-3 py-1.5 rounded border border-gray-200 text-xs font-bold text-gray-600"
+                className="bg-white px-3 py-1.5 rounded border border-gray-200 text-xs font-bold text-gray-600 shadow-sm"
               >
                 {pay}
               </div>
