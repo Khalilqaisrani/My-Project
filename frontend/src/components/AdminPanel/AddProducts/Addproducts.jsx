@@ -4,8 +4,8 @@ import { db, collection, addDoc, onSnapshot } from "../../../firebase";
 const AddProducts = () => {
   const [categories, setCategories] = useState([]);
   const [title, setTitle] = useState("");
-  const [price, setPrice] = useState(""); // Yeh actual price hogi (e.g. 80)
-  const [oldPrice, setOldPrice] = useState(""); // Yeh cut wali price hogi (e.g. 100)
+  const [price, setPrice] = useState(""); 
+  const [oldPrice, setOldPrice] = useState(""); 
   const [stock, setStock] = useState("");
   const [rating, setRating] = useState(5); 
   const [categoryId, setCategoryId] = useState("");
@@ -34,7 +34,7 @@ const AddProducts = () => {
       await addDoc(collection(db, "products"), {
         title, 
         price: Number(price), 
-        oldPrice: oldPrice ? Number(oldPrice) : null, // Agar old price likhi hai toh save hogi
+        oldPrice: oldPrice ? Number(oldPrice) : null, 
         stock: Number(stock), 
         stars: Number(rating),
         categoryId, 
@@ -43,7 +43,7 @@ const AddProducts = () => {
       });
 
       alert("Product Added!");
-      // Reset all fields
+      
       setTitle(""); setPrice(""); setOldPrice(""); setStock(""); setRating(5); 
       setCategoryId(""); setImageFile(null); setResetKey(Date.now());
     } catch (err) { console.error(err); } finally { setLoading(false); }
@@ -57,10 +57,10 @@ const AddProducts = () => {
       </div>
       
       <form onSubmit={handleAddProduct} className="space-y-4">
-        {/* Title */}
+        
         <input className="w-full bg-gray-50 border-none rounded-xl p-3 text-sm outline-none focus:ring-1 focus:ring-black transition-all" placeholder="Product Title" value={title} onChange={(e) => setTitle(e.target.value)} />
 
-        {/* Pricing Section */}
+        
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
             <label className="text-[8px] font-black uppercase text-gray-400 ml-2 tracking-widest">Sale Price</label>
@@ -80,7 +80,7 @@ const AddProducts = () => {
           </select>
         </div>
 
-        {/* Rating & Image Row */}
+        
         <div className="grid grid-cols-2 gap-3 items-center bg-gray-50/50 p-2 rounded-2xl border border-gray-50">
           <div className="flex justify-center gap-1">
             {[1, 2, 3, 4, 5].map((star) => (

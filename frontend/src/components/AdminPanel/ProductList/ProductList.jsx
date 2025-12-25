@@ -50,7 +50,7 @@ const ProductList = () => {
       await updateDoc(productRef, {
         title: currentProduct.title,
         price: Number(currentProduct.price),
-        oldPrice: currentProduct.oldPrice ? Number(currentProduct.oldPrice) : null, // Update oldPrice
+        oldPrice: currentProduct.oldPrice ? Number(currentProduct.oldPrice) : null, 
         stars: Number(currentProduct.stars || currentProduct.rating), 
         image: currentProduct.image,
       });
@@ -64,7 +64,7 @@ const ProductList = () => {
   return (
     <div className="animate-in fade-in duration-700 relative">
       
-      {/* --- EDIT MODAL --- */}
+      
       {isEditModalOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md overflow-y-auto">
           <div className="bg-white w-full max-w-[420px] p-10 rounded-[2.5rem] shadow-2xl my-auto animate-in zoom-in-95 duration-300">
@@ -118,7 +118,7 @@ const ProductList = () => {
         </div>
       )}
 
-      {/* --- HEADER --- */}
+      
       <div className="flex justify-between items-end mb-10 px-4">
         <div>
           <h2 className="text-4xl font-black text-gray-900 tracking-tight italic uppercase">Live Inventory</h2>
@@ -129,7 +129,7 @@ const ProductList = () => {
         </div>
       </div>
 
-      {/* --- PRODUCT GRID --- */}
+      
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
         {products.map((item) => (
           <div key={item.id} className="bg-white p-6 rounded-[2.8rem] border border-gray-50 shadow-sm hover:shadow-xl transition-all group">
