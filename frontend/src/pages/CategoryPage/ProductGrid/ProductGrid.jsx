@@ -12,7 +12,7 @@ import Frame72 from "../../../assets/category assets/Frame 72.png";
 import Frame73 from "../../../assets/category assets/Frame 73.png";
 
 const products = [
-  { id: 1, title: "Gradient Graphic T-shirt", price: 145, oldPrice: null, rating: 3.5, reviews: "3.5/5", discount: null, img: Frame33 },
+  { id: 1, title: "Gradient Graphic T-shirt",  price: 145, oldPrice: null, rating: 3.5, reviews: "3.5/5", discount: null, img: Frame33 },
   { id: 2, title: "Polo with Tipping Details", price: 180, oldPrice: null, rating: 4.5, reviews: "4.5/5", discount: null, img: Frame34 },
   { id: 3, title: "Black Striped T-shirt", price: 120, oldPrice: 160, rating: 5.0, reviews: "5.0/5", discount: "-30%", img: Frame38 },
   { id: 4, title: "Skinny Fit Jeans", price: 240, oldPrice: 260, rating: 3.5, reviews: "3.5/5", discount: "-20%", img: Frame71 },
@@ -22,6 +22,8 @@ const products = [
   { id: 8, title: "Courage Graphic T-shirt", price: 145, oldPrice: null, rating: 4.0, reviews: "4.0/5", discount: null, img: Frame70 },
   { id: 9, title: "Loose Fit Bermuda Shorts", price: 80, oldPrice: null, rating: 3.0, reviews: "3.0/5", discount: null, img: Frame711 },
   { id: 10, title: "Extra Item Example", price: 99, oldPrice: null, rating: 4.0, reviews: "4.0/5", discount: null, img: Frame32 },
+
+
 ];
 
 export default function ProductGrid() {
@@ -44,10 +46,11 @@ export default function ProductGrid() {
     }
     return pages;
   };
-
+ 
   return (
+    
     <div className="w-full px-4 md:px-0">
-  
+       
       <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-6 md:gap-y-8 w-full">
         {currentItems.map((item) => (
           <div key={item.id} className="bg-white rounded-[15px] md:rounded-[20px] transition-all duration-300">

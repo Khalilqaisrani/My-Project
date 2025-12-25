@@ -16,19 +16,19 @@ const BrowseByStyle = () => {
       name: "Formal",
       img: "https://images.unsplash.com/photo-1621609764180-2ca554a9d6f2?w=800",
       colSpan: "md:col-span-2",
-      path: "/formal",
+      path: "/categorypage",
     },
     {
       name: "Party",
       img: "https://images.unsplash.com/photo-1545959773-d6c57f92cb71?w=800",
       colSpan: "md:col-span-2",
-      path: "/party",
+      path: "/categorypage",
     },
     {
       name: "Gym",
       img: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=500",
       colSpan: "md:col-span-1",
-      path: "/gym",
+      path: "/categorypage",
     },
   ];
 
