@@ -12,6 +12,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "./redux/store";
 import Signup from "./Auth/Sign Up/Signup";
 import Login from "./Auth/Login/Login";
+import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
             <Route path="/dashboard" element={<AdminDashboard />} />
             <Route path="/add-product" element={<AddProducts />} />
             <Route path="/add-category" element={<AddCategory />} />
+             <Route path='/categorypage' element={<CasualProducts/>}/>
           </Routes>
           <Footer />
         </PersistGate>

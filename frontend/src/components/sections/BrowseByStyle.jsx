@@ -1,27 +1,34 @@
 import React from "react";
+import { useNavigate } from "react-router-dom"; 
 
 const BrowseByStyle = () => {
-  // Styles configuration for the grid
+  const navigate = useNavigate();
+
+  
   const categories = [
     {
       name: "Casual",
       img: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=500",
       colSpan: "md:col-span-1",
+      path: "/categorypage", 
     },
     {
       name: "Formal",
       img: "https://images.unsplash.com/photo-1621609764180-2ca554a9d6f2?w=800",
       colSpan: "md:col-span-2",
+      path: "/formal",
     },
     {
       name: "Party",
       img: "https://images.unsplash.com/photo-1545959773-d6c57f92cb71?w=800",
       colSpan: "md:col-span-2",
+      path: "/party",
     },
     {
       name: "Gym",
       img: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=500",
       colSpan: "md:col-span-1",
+      path: "/gym",
     },
   ];
 
@@ -36,6 +43,8 @@ const BrowseByStyle = () => {
           {categories.map((cat) => (
             <div
               key={cat.name}
+              
+              onClick={() => navigate(cat.path)}
               className={`relative bg-white rounded-[20px] overflow-hidden group cursor-pointer ${cat.colSpan}`}
             >
               <span className="absolute top-6 left-6 font-bold text-2xl md:text-3xl z-10">
