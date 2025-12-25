@@ -8,8 +8,7 @@ import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
 
 
 import Detailpage from "./pages/ProductDetailPage/Productpages/Detailpage";
-import ProductReviews from "./pages/ProductDetailPage/RelatedProducts";
-import ProductGallery from "./pages/ProductDetailPage/ProductGallery";
+
 
 
 const App = () => {
@@ -21,8 +20,7 @@ const App = () => {
         <Route path='/' element={<Home/>}/>
         <Route path='/categorypage' element={<CasualProducts/>}/>
         <Route path="/productpages" element={<Detailpage />} />
-        {/* <Route path="/productreviews" element={<ProductReviews />} />
-        <Route path="/productgallery" element={<ProductGallery />} /> */}
+        
       </Routes>
       <Footer />
     </div>
