@@ -20,6 +20,10 @@ import Account from "./pages/FooterPages/Account";
 import ManageDeliveries from "./pages/FooterPages/ManageDeliveries";
 import Orders from "./pages/FooterPages/Orders";
 import Payments from "./pages/FooterPages/Payments";
+import Ebook from "./pages/FooterPages/Ebook";
+import Tutorial from "./pages/FooterPages/Tutorial";
+import Blog from "./pages/FooterPages/Blog";
+import PlaylistPage from "./pages/FooterPages/Playlist";
 
 
 
@@ -46,6 +50,10 @@ const App = () => {
         <Route path='/manage-deliveries' element={<ManageDeliveries/>}/>
         <Route path='/orders' element={<Orders/>}/>
         <Route path='/payments' element={<Payments/>}/>
+        <Route path='/ebooks' element={<Ebook/>}/>
+        <Route path='/tutorials' element={<Tutorial/>}/>
+        <Route path='/blog' element={<Blog/>}/>
+        <Route path='/playlist' element={<PlaylistPage/>}/>
       </Routes>
       <Footer />
     </div>
