@@ -8,6 +8,7 @@ import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
 
 
 import Detailpage from "./pages/ProductDetailPage/Productpages/Detailpage";
+import FaqsPage from "./pages/ProductDetailPage/FAQs";
 
 
 
@@ -20,6 +21,7 @@ const App = () => {
         <Route path='/' element={<Home/>}/>
         <Route path='/categorypage' element={<CasualProducts/>}/>
         <Route path="/productpages" element={<Detailpage />} />
+        <Route path="/faqspage" element={<FaqsPage />} />
         
       </Routes>
       <Footer />
