@@ -1,24 +1,23 @@
 import React, { useState, useEffect } from "react";
-import {
-  db,
-  doc,
-  onSnapshot,
-  setDoc,
-  updateDoc,
-  arrayUnion,
-} from "../../../firebase";
+import { db, doc, onSnapshot, setDoc, updateDoc, arrayUnion } from "../../../firebase";
 
 const SiteSettings = () => {
   const [loading, setLoading] = useState(false);
   const [resetKey, setResetKey] = useState(Date.now());
-
-  const [navLogoText, setNavLogoText] = useState("");
   const [heroHeadline, setHeroHeadline] = useState("");
   const [heroDescription, setHeroDescription] = useState("");
+  const [sectionTitles, setSectionTitles] = useState({
+    newArrivals: "",
+    topSelling: "",
+    dressStyle: "",
+    customers: ""
+  });
+
+  const [logoFile, setLogoFile] = useState(null);
   const [bannerFile, setBannerFile] = useState(null);
   const [brandFile, setBrandFile] = useState(null);
-
-  const [currentDB, setCurrentDB] = useState({ brands: [], heroBanner: "" });
+  const [styleFiles, setStyleFiles] = useState({ casual: null, formal: null, party: null, gym: null });
+  const [currentDB, setCurrentDB] = useState({});
 
   useEffect(() => {
     const unsub = onSnapshot(doc(db, "site_content", "home_page"), (snap) => {
@@ -28,48 +27,46 @@ const SiteSettings = () => {
   }, []);
 
   const uploadToCloudinary = async (file) => {
+    if (!file) return null;
     const formData = new FormData();
     formData.append("file", file);
     formData.append("upload_preset", "unsigned_preset");
-    const res = await fetch(
-      "https://api.cloudinary.com/v1_1/dkjz9brjc/image/upload",
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
+    const res = await fetch("https://api.cloudinary.com/v1_1/dkjz9brjc/image/upload", { method: "POST", body: formData });
     const resData = await res.json();
     return resData.secure_url;
   };
 
   const handleSaveAll = async () => {
-    if (!navLogoText && !heroHeadline && !bannerFile)
-      return alert("Nothing to update!");
     setLoading(true);
     try {
-      let bannerUrl = currentDB.heroBanner;
-      if (bannerFile) bannerUrl = await uploadToCloudinary(bannerFile);
+      const logoUrl = logoFile ? await uploadToCloudinary(logoFile) : currentDB.navLogoImg;
+      const bannerUrl = bannerFile ? await uploadToCloudinary(bannerFile) : currentDB.heroBanner;
+      
+      const styles = { ...currentDB.styles };
+      if (styleFiles.casual) styles.casual = await uploadToCloudinary(styleFiles.casual);
+      if (styleFiles.formal) styles.formal = await uploadToCloudinary(styleFiles.formal);
+      if (styleFiles.party) styles.party = await uploadToCloudinary(styleFiles.party);
+      if (styleFiles.gym) styles.gym = await uploadToCloudinary(styleFiles.gym);
 
-      await setDoc(
-        doc(db, "site_content", "home_page"),
-        {
-          navLogoText: navLogoText || currentDB.navLogoText || "",
-          heroHeadline: heroHeadline || currentDB.heroHeadline || "",
-          heroDescription: heroDescription || currentDB.heroDescription || "",
-          heroBanner: bannerUrl,
+      await setDoc(doc(db, "site_content", "home_page"), {
+        navLogoImg: logoUrl || "",
+        heroHeadline: heroHeadline || currentDB.heroHeadline || "",
+        heroDescription: heroDescription || currentDB.heroDescription || "",
+        heroBanner: bannerUrl || "",
+        headings: {
+          newArrivals: sectionTitles.newArrivals || currentDB.headings?.newArrivals || "NEW ARRIVALS",
+          topSelling: sectionTitles.topSelling || currentDB.headings?.topSelling || "TOP SELLING",
+          dressStyle: sectionTitles.dressStyle || currentDB.headings?.dressStyle || "BROWSE BY DRESS STYLE",
+          customers: sectionTitles.customers || currentDB.headings?.customers || "OUR HAPPY CUSTOMERS",
         },
-        { merge: true }
-      );
+        styles: styles
+      }, { merge: true });
 
-      alert("Changes Published!");
-      setNavLogoText("");
-      setHeroHeadline("");
-      setHeroDescription("");
-      setBannerFile(null);
+      alert("Global Site Data Updated!");
       setResetKey(Date.now());
-    } catch (err) {
-      console.error(err);
-    }
+      setLogoFile(null); setHeroHeadline(""); setHeroDescription("");
+      setSectionTitles({ newArrivals: "", topSelling: "", dressStyle: "", customers: "" });
+    } catch (err) { console.error(err); }
     setLoading(false);
   };
 
@@ -78,135 +75,76 @@ const SiteSettings = () => {
     setLoading(true);
     try {
       const url = await uploadToCloudinary(brandFile);
-      await updateDoc(doc(db, "site_content", "home_page"), {
-        brands: arrayUnion(url),
-      });
+      await updateDoc(doc(db, "site_content", "home_page"), { brands: arrayUnion(url) });
       setBrandFile(null);
       setResetKey(Date.now());
-      alert("Brand Added!");
-    } catch (err) {
-      console.error(err);
-    }
+      alert("Brand Logo Added!");
+    } catch (err) { console.error(err); }
     setLoading(false);
   };
 
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-8 animate-in fade-in duration-500">
-      
-      <div className="flex justify-between items-center border-b border-gray-100 pb-6">
+    <div className="max-w-7xl mx-auto p-4 md:p-10 space-y-10 pb-20 font-sans">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
         <div>
-          <h2 className="text-2xl font-black tracking-tighter text-gray-800 uppercase italic">
-            Site Configuration
-          </h2>
-          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
-            Entry Mode: Fields reset on publish
-          </p>
+          <h1 className="text-3xl font-black tracking-tighter uppercase italic">Master UI Controller</h1>
+          <p className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">Full Dynamic Control (Stats Hidden)</p>
         </div>
-        <button
-          onClick={handleSaveAll}
-          disabled={loading}
-          className="bg-black text-white px-8 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-gray-800 transition-all shadow-lg"
-        >
-          {loading ? "Publishing..." : "Publish Changes"}
+        <button onClick={handleSaveAll} disabled={loading} className="w-full md:w-auto bg-black text-white px-12 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl hover:bg-gray-800 transition-all">
+          {loading ? "SYNCING DATA..." : "PUBLISH ALL CHANGES"}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <div className="md:col-span-1 space-y-6">
-          
-          <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-50">
-            <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-3 block italic">
-              Navbar Branding
-            </label>
-            <input
-              className="w-full bg-gray-50 border-none rounded-xl p-3 text-xs outline-none focus:ring-1 focus:ring-black"
-              value={navLogoText}
-              onChange={(e) => setNavLogoText(e.target.value)}
-              placeholder="e.g. SHOP.CO"
-            />
-          </div>
-
-          
-          <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-50">
-            <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-3 block italic">
-              New Hero Image
-            </label>
-            <div className="relative group border-2 border-dashed border-gray-100 rounded-2xl h-32 flex items-center justify-center bg-gray-50 hover:bg-white transition-colors">
-              <span className="text-[10px] text-gray-400 font-bold uppercase text-center px-4">
-                {bannerFile ? bannerFile.name : "Select Banner"}
-              </span>
-              <input
-                key={resetKey}
-                type="file"
-                className="absolute inset-0 opacity-0 cursor-pointer"
-                onChange={(e) => setBannerFile(e.target.files[0])}
-              />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-4 space-y-6">
+          <div className="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm">
+            <h3 className="text-[10px] font-black uppercase text-gray-400 mb-6 tracking-widest italic border-b pb-2">Branding & Headings</h3>
+            <div className="space-y-4">
+              <div className="relative h-14 bg-gray-50 rounded-xl flex items-center justify-center border border-dashed border-gray-200 group overflow-hidden">
+                <span className="text-[10px] font-black uppercase text-gray-400">{logoFile ? logoFile.name : "Upload Nav Logo (Image)"}</span>
+                <input key={resetKey+1} type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e)=>setLogoFile(e.target.files[0])} accept="image/*" />
+              </div>
+              <input className="w-full bg-gray-50 rounded-xl p-3 text-sm outline-none" placeholder="Arrivals Section Title" value={sectionTitles.newArrivals} onChange={(e)=>setSectionTitles({...sectionTitles, newArrivals: e.target.value})} />
+              <input className="w-full bg-gray-50 rounded-xl p-3 text-sm outline-none" placeholder="Selling Section Title" value={sectionTitles.topSelling} onChange={(e)=>setSectionTitles({...sectionTitles, topSelling: e.target.value})} />
+              <input className="w-full bg-gray-50 rounded-xl p-3 text-sm outline-none" placeholder="Styles Section Title" value={sectionTitles.dressStyle} onChange={(e)=>setSectionTitles({...sectionTitles, dressStyle: e.target.value})} />
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-3xl shadow-sm border-t-4  border border-gray-50">
-            <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-4 block italic">
-              Quick Brand Add
-            </label>
-            <div className="space-y-3">
-              <div className="relative border border-gray-100 rounded-xl p-3 bg-gray-50 flex items-center justify-between">
-                <span className="text-[9px] font-bold text-gray-400 truncate w-24 uppercase">
-                  {brandFile ? brandFile.name : "Choose Logo"}
-                </span>
-                <input
-                  key={resetKey + 1}
-                  type="file"
-                  className="absolute inset-0 opacity-0 cursor-pointer"
-                  onChange={(e) => setBrandFile(e.target.files[0])}
-                  accept="image/*"
-                />
-                <div className="bg-gray-200 text-[8px] font-black px-2 py-1 rounded tracking-tighter uppercase">
-                  Browse
-                </div>
+          <div className="bg-black p-8 rounded-[2.5rem] text-white shadow-xl">
+            <h3 className="text-[9px] font-black uppercase text-gray-500 mb-6 tracking-widest text-center italic">Brand Partner Bar</h3>
+            <div className="space-y-4">
+              <div className="h-20 border border-white/10 rounded-2xl bg-white/5 flex items-center justify-center relative">
+                 <span className="text-[9px] font-bold text-gray-400 uppercase text-center px-4">{brandFile ? brandFile.name : "Choose PNG Logo"}</span>
+                 <input key={resetKey+2} type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e)=>setBrandFile(e.target.files[0])} />
               </div>
-              <button
-                onClick={addBrandLogo}
-                disabled={loading || !brandFile}
-                className="w-full bg-gray-100 text-black py-3 rounded-xl text-[10px] font-black uppercase hover:bg-black hover:text-white transition-all disabled:opacity-50"
-              >
-                {loading ? "Adding..." : "Add Brand Logo"}
-              </button>
+              <button onClick={addBrandLogo} className="w-full bg-white text-black py-3 rounded-xl text-[10px] font-black uppercase hover:scale-105 transition-all">Add Brand</button>
             </div>
           </div>
         </div>
 
-        
-        <div className="md:col-span-2 bg-gray-900 rounded-[2.5rem] p-8 text-white shadow-2xl flex flex-col">
-          <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-6 italic block">
-            Website Copy (Text Content)
-          </label>
-          <div className="space-y-6 flex-1 flex flex-col">
-            <div className="space-y-2">
-              <span className="text-[8px] font-black text-gray-600 uppercase ml-2">
-                Main Headline
-              </span>
-              <textarea
-                className="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-sm outline-none focus:border-white/30 transition-all text-white"
-                rows="2"
-                placeholder="Write bold headline..."
-                value={heroHeadline}
-                onChange={(e) => setHeroHeadline(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2 flex-1 flex flex-col">
-              <span className="text-[8px] font-black text-gray-600 uppercase ml-2">
-                Description
-              </span>
-              <textarea
-                className="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-sm outline-none focus:border-white/30 transition-all text-white flex-1"
-                rows="6"
-                placeholder="Write detailed sub-text..."
-                value={heroDescription}
-                onChange={(e) => setHeroDescription(e.target.value)}
-              />
-            </div>
-          </div>
+        <div className="lg:col-span-5 bg-gray-900 rounded-[3rem] p-10 text-white shadow-2xl space-y-8">
+           <h3 className="text-[10px] font-black uppercase text-gray-500 tracking-[0.3em] italic">Hero Content</h3>
+           <textarea className="w-full bg-white/5 border border-white/10 rounded-2xl p-6 text-xl font-bold outline-none focus:border-white/30" rows="3" placeholder="Headline..." value={heroHeadline} onChange={(e)=>setHeroHeadline(e.target.value)} />
+           <textarea className="w-full bg-white/5 border border-white/10 rounded-2xl p-6 text-xs text-gray-400 outline-none" rows="4" placeholder="Description..." value={heroDescription} onChange={(e)=>setHeroDescription(e.target.value)} />
+           <div className="relative border-2 border-dashed border-white/10 rounded-[2rem] h-40 flex flex-col items-center justify-center bg-white/5">
+              <span className="text-[10px] font-black uppercase tracking-widest">{bannerFile ? bannerFile.name : "Banner Image"}</span>
+              <input key={resetKey} type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e)=>setBannerFile(e.target.files[0])} />
+           </div>
+        </div>
+
+        <div className="lg:col-span-3 space-y-6">
+           <div className="bg-white p-6 rounded-[2.5rem] border border-gray-100 shadow-sm">
+              <h3 className="text-[10px] font-black uppercase text-gray-400 mb-6 italic text-center">Dress Style Images</h3>
+              <div className="space-y-3">
+                {['casual', 'formal', 'party', 'gym'].map((s) => (
+                  <div key={s} className="relative h-12 bg-gray-50 rounded-xl flex items-center justify-between px-4 border border-gray-100 group overflow-hidden">
+                    <span className="text-[9px] font-black uppercase">{s}</span>
+                    <span className="text-[8px] text-blue-500 font-bold uppercase">{styleFiles[s] ? "Selected" : "Update"}</span>
+                    <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e)=>setStyleFiles({...styleFiles, [s]: e.target.files[0]})} />
+                  </div>
+                ))}
+              </div>
+           </div>
         </div>
       </div>
     </div>

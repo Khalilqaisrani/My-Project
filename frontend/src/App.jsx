@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom"; 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Shop from "./pages/Shop";
@@ -14,26 +14,44 @@ import Signup from "./Auth/Sign Up/Signup";
 import Login from "./Auth/Login/Login";
 import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
 
+const AppContent = () => {
+  const location = useLocation();
+
+  const hideLayout = [
+    "/login", 
+    "/signup", 
+    "/dashboard", 
+    "/add-product", 
+    "/add-category"
+  ].some(path => location.pathname.startsWith(path));
+
+  return (
+    <>
+      {!hideLayout && <Navbar />}
+
+      <Routes>
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/dashboard" element={<AdminDashboard />} />
+        <Route path="/add-product" element={<AddProducts />} />
+        <Route path="/add-category" element={<AddCategory />} />
+        <Route path='/categorypage' element={<CasualProducts/>}/>
+      </Routes>
+
+      {!hideLayout && <Footer />}
+    </>
+  );
+};
+
 const App = () => {
   return (
-    <div>
-      <Provider store={store}>
-        <PersistGate loading={null} persistor={persistor}>
-          <Navbar />
-          <Routes>
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/" element={<Home />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/dashboard" element={<AdminDashboard />} />
-            <Route path="/add-product" element={<AddProducts />} />
-            <Route path="/add-category" element={<AddCategory />} />
-             <Route path='/categorypage' element={<CasualProducts/>}/>
-          </Routes>
-          <Footer />
-        </PersistGate>
-      </Provider>
-    </div>
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <AppContent />
+      </PersistGate>
+    </Provider>
   );
 };
 

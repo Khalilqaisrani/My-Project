@@ -15,7 +15,6 @@ const AdminDashboard = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   
-  
   const user = useSelector((state) => state.user);
 
   const menuItems = [
@@ -25,7 +24,6 @@ const AdminDashboard = () => {
     { id: "productList", label: "Product List", icon: "📋" },
   ];
 
-  
   const handleLogout = async () => {
     try {
       await signOut(auth); 
@@ -73,7 +71,6 @@ const AdminDashboard = () => {
             </button>
           ))}
 
-          
           <button
             onClick={handleLogout}
             className="w-full text-left px-5 py-4 rounded-1.5rem font-bold transition-all flex items-center gap-4 text-red-500 hover:bg-red-50 mt-10"
@@ -99,12 +96,16 @@ const AdminDashboard = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            
             <span className="text-sm font-bold text-gray-900 hidden sm:block">
               {user?.name || "Admin"}
             </span>
             <div className="w-10 h-10 bg-gray-200 rounded-full border-2 border-white shadow-sm overflow-hidden shrink-0">
-              <img src={`https://ui-avatars.com/api/?name=${user?.name || "Admin"}&background=000&color=fff`} alt="admin" />
+              
+              <img 
+                src={user?.photoURL || user?.profilePic || `https://ui-avatars.com/api/?name=${user?.name || "Admin"}&background=000&color=fff`} 
+                alt="admin" 
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </header>
