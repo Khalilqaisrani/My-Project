@@ -1,41 +1,40 @@
-
 import { useDispatch } from "react-redux";
-import { incrementQty,decrementQty,removeItem,} from "../../redux/reducer/cartReducer";
+import { incrementQty, decrementQty, removeItem } from "../../redux/reducer/cartReducer";
 import vector from "../../assets/vector1.png";
-
 const CartItem = ({ item }) => {
   const dispatch = useDispatch();
-
   return (
-    <div className="flex flex-col sm:flex-row justify-between p-4 gap-4 w-full">
-      <div className="flex gap-4 w-full items-stretch"> 
+    <div className="flex items-center justify-between p-3 sm:p-4 gap-3 sm:gap-4 w-full border-b border-gray-100 last:border-none">
+      <div className="flex gap-3 sm:gap-4 w-full items-stretch"> 
         <img
           src={item.img}
-          alt=""
-          className="w-24 h-24 object-cover flex-shrink-0" />
-        <div className="flex flex-col justify-between w-full h-24">
+          alt={item.name}
+          className=" w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-2xl flex-shrink-0 bg-[#F0EEED]" 
+        />
+        <div className="flex flex-col justify-between w-full h-24 sm:h-32 py-0.5">
            <div className="flex justify-between items-start w-full">
-            <h3 className="font-semibold">{item.name}</h3>
-            <button onClick={() => dispatch(removeItem(item.id))}>
-              <img src={vector} alt="" className="w-5 h-5" />
+            <h3 className="font-bold text-[13px] sm:text-xl text-black leading-tight truncate max-w-32 sm:max-w-none">
+              {item.name}
+            </h3>
+            <button onClick={() => dispatch(removeItem(item.id))} className="flex-shrink-0">
+              <img src={vector} alt="delete" className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
-
-          <div className="flex flex-col justify-between h-full">
-            <div>
-              <p className="text-sm text-gray-500">Size: {item.size}</p>
-              <p className="text-sm text-gray-500">Color: {item.color}</p>
+          <div className="flex flex-col justify-between flex-grow">
+            <div className="mt-0.5">
+              <p className="text-[10px] sm:text-sm text-gray-500">Size: <span className="text-gray-400">{item.size}</span></p>
+              <p className="text-[10px] sm:text-sm text-gray-500 leading-tight">Color: <span className="text-gray-400">{item.color}</span></p>
             </div>
-            <div className="flex justify-between items-center w-full mt-1">
-              <p className="font-bold">${item.price}</p>
-              <div className="flex items-center rounded-3xl gap-4 bg-gray-200 px-3 py-1">
-                <button onClick={() => dispatch(decrementQty(item.id))}>-</button>
-                <span>{item.qty}</span>
-                <button onClick={() => dispatch(incrementQty(item.id))}>+</button>
+            
+            <div className="flex justify-between items-center w-full mt-auto">
+              <p className="font-bold text-base sm:text-2xl text-black">${item.price}</p>
+              <div className="flex items-center rounded-full gap-3 sm:gap-6 bg-[#F0F0F0] px-3 py-1 sm:px-5 sm:py-2">
+                <button className="text-base sm:text-xl font-medium" onClick={() => dispatch(decrementQty(item.id))}>-</button>
+                <span className="text-[11px] sm:text-base font-medium">{item.qty}</span>
+                <button className="text-base sm:text-xl font-medium" onClick={() => dispatch(incrementQty(item.id))}>+</button>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </div>
@@ -43,6 +42,16 @@ const CartItem = ({ item }) => {
 };
 
 export default CartItem;
+
+
+
+
+
+
+
+
+
+
 
 
 
