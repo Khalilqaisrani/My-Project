@@ -87,9 +87,7 @@ const Navbar = () => {
           <div className="flex gap-4">
             <Search className="md:hidden" />
             <ShoppingCart className="cursor-pointer" />
-            <Link to="/login">
-              <CircleUserRound className="cursor-pointer hover:text-gray-600 transition-colors" />
-            </Link>
+            <CircleUserRound className="cursor-pointer hover:text-gray-600 transition-colors" />
           </div>
         </div>
 

@@ -15,6 +15,7 @@ const AdminDashboard = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   
+
   const user = useSelector((state) => state.user);
 
   const menuItems = [
@@ -45,6 +46,7 @@ const AdminDashboard = () => {
         ></div>
       )}
 
+      
       <aside className={`
         fixed inset-y-0 left-0 z-50 w-72 bg-white flex flex-col h-full border-r border-gray-100 shadow-xl transition-transform duration-300 ease-in-out
         lg:relative lg:translate-x-0 lg:shadow-sm
@@ -80,6 +82,7 @@ const AdminDashboard = () => {
         </nav>
       </aside>
 
+      
       <div className="flex-1 flex flex-col h-full overflow-hidden">
         <header className="h-20 bg-white/80 backdrop-blur-md flex items-center justify-between px-6 lg:px-10 border-b border-gray-100">
           
@@ -95,22 +98,25 @@ const AdminDashboard = () => {
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-bold text-gray-900 hidden sm:block">
-              {user?.name || "Admin"}
-            </span>
-            <div className="w-10 h-10 bg-gray-200 rounded-full border-2 border-white shadow-sm overflow-hidden shrink-0">
-              
-              <img 
-                src={user?.photoURL || user?.profilePic || `https://ui-avatars.com/api/?name=${user?.name || "Admin"}&background=000&color=fff`} 
-                alt="admin" 
-                className="w-full h-full object-cover"
-              />
+          
+          {user?.role === "admin" && (
+            <div className="flex items-center gap-3">
+              <div className="text-right hidden sm:block">
+                <p className="text-sm font-black text-gray-900 leading-none mb-1">{user?.name || "Admin"}</p>
+              </div>
+              <div className="w-10 h-10 bg-gray-200 rounded-full border-2 border-white shadow-sm overflow-hidden shrink-0 ring-1 ring-gray-100">
+                <img 
+                  src={user?.photoURL || user?.profilePic || `https://ui-avatars.com/api/?name=${user?.name || "Admin"}&background=000&color=fff`} 
+                  alt="admin" 
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
             </div>
-          </div>
+          )}
         </header>
 
-        <main className="flex-1 overflow-auto p-4 lg:p-10">
+        <main className="flex-1 overflow-auto p-4 lg:p-10 text-gray-900">
           <div className="max-w-6xl mx-auto">
             {activeTab === "addProduct" && <AddProducts />}
             {activeTab === "addCategory" && <AddCategory />}
