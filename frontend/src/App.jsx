@@ -1,9 +1,12 @@
 import React from "react";
-import { Routes, Route, useLocation } from "react-router-dom"; 
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Shop from "./pages/Shop";
 import Home from "./pages/Home";
+import NewArrivals from "./pages/NewArrivals";
+import OnSale from "./pages/OnSale";
+import Brands from "./pages/Brands";
 import AdminDashboard from "./components/AdminPanel/AdminDashboard/admindashboard";
 import AddProducts from "./components/AdminPanel/AddProducts/Addproducts";
 import AddCategory from "./components/AdminPanel/AddCategory/addcategory";
@@ -17,33 +20,50 @@ import Cart from "./pages/Cart"
 
 const  AppContent =()=>{
   const location = useLocation();
-  const hideLayout =[
+
+  const hideLayout = [
     "/login",
     "/signup",
     "/dashboard",
     "/add-product",
-    "/add-category"
-  ].some(path =>location.pathname.startsWith(path));
+    "/add-category",
+  ].some((path) => location.pathname.startsWith(path));
 
   return (
     <>
-      {!hideLayout && <Navbar />}
-
       <Routes>
-        <Route path="/shop" element={<Shop />} />
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/new-arrivals" element={<NewArrivals />} />
+        <Route path="/on-sale" element={<OnSale />} />
+        <Route path="/brands" element={<Brands />} />
+        <Route path="/categorypage" element={<CasualProducts />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/features" element={<Features />} />
+        <Route path="/works" element={<Works />} />
+        <Route path="/career" element={<Career />} />
+        <Route path="/support" element={<Support />} />
+        <Route path="/delivery" element={<Delivery />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/manage-deliveries" element={<ManageDeliveries />} />
+        <Route path="/orders" element={<Orders />} />
+        <Route path="/payments" element={<Payments />} />
+        <Route path="/ebooks" element={<Ebook />} />
+        <Route path="/tutorials" element={<Tutorial />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/playlist" element={<PlaylistPage />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<AdminDashboard />} />
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/add-category" element={<AddCategory />} />
-        <Route path='/categorypage' element={<CasualProducts/>}/>
-        
       </Routes>
       
       {!hideLayout && <Footer />}
-    </>
+     </>
   );
 };
 
