@@ -15,6 +15,8 @@ import Login from "./Auth/Login/Login";
 import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
 import Detailpage from "./pages/ProductDetailPage/Productpages/Detailpage";
 import FaqsPage from "./pages/ProductDetailPage/FAQs";
+import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview";
+import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard";
 
 const AppContent = () => {
   const location = useLocation();
@@ -26,10 +28,6 @@ const AppContent = () => {
     "/add-product", 
     "/add-category"
   ].some(path => location.pathname.startsWith(path));
-
-
-
-
 
   return (
     <>
@@ -46,6 +44,8 @@ const AppContent = () => {
         <Route path='/categorypage' element={<CasualProducts/>}/>
         <Route path="/productpages" element={<Detailpage />} />
         <Route path="/faqspage" element={<FaqsPage />} />
+        <Route path="/productreview" element={<ProductReview />} />
+        <Route path="/reviewcard" element={<ReviewCard />} />
         
       </Routes>
 
