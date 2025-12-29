@@ -32,15 +32,16 @@ const  AppContent =()=>{
       <Routes>
         <Route path="/shop" element={<Shop />} />
         <Route path="/" element={<Home />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<AdminDashboard />} />
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/add-category" element={<AddCategory />} />
         <Route path='/categorypage' element={<CasualProducts/>}/>
-        <Route path="cart" element={<Cart />} />
+        
       </Routes>
-
+      
       {!hideLayout && <Footer />}
     </>
   );
