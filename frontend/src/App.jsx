@@ -24,7 +24,7 @@ const  AppContent =()=>{
     "/add-product",
     "/add-category"
   ].some(path =>location.pathname.startsWith(path));
-}
+
   return (
     <>
       {!hideLayout && <Navbar />}
@@ -38,6 +38,7 @@ const  AppContent =()=>{
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/add-category" element={<AddCategory />} />
         <Route path='/categorypage' element={<CasualProducts/>}/>
+        <Route path="cart" element={<Cart />} />
       </Routes>
 
       {!hideLayout && <Footer />}
