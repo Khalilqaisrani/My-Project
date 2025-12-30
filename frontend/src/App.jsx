@@ -33,8 +33,6 @@ import Ebook from './pages/FooterPages/Ebook'
 import Tutorial from './pages/FooterPages/Tutorial'
 import Blog from './pages/FooterPages/Blog'
 import PlaylistPage from'./pages/FooterPages/Playlist'
-
-
 const  AppContent =()=>{
   const location = useLocation();
 
