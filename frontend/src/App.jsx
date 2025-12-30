@@ -60,6 +60,9 @@ const  AppContent =()=>{
         <Route path="/dashboard" element={<AdminDashboard />} />
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/add-category" element={<AddCategory />} />
+        <Route path='/categorypage' element={<CasualProducts/>}/>
+       <Route path="/category/:categoryName" element={<CasualProducts />} />
+
       </Routes>
       
       {!hideLayout && <Footer />}
