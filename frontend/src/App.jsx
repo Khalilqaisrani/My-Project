@@ -17,6 +17,23 @@ import Signup from "./Auth/Sign Up/Signup";
 import Login from "./Auth/Login/Login";
 import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
 import Cart from "./pages/Cart"
+import About from "./pages/FooterPages/About"
+import Features from "./pages/FooterPages/Features"
+import Works from "./pages/FooterPages/Works"
+import Career from "./pages/FooterPages/Career"
+import Support from "./pages/FooterPages/Support"
+import Delivery from './pages/FooterPages/Delivery'
+import Terms from './pages/FooterPages/Terms'
+import Privacy from './pages/FooterPages/Privacy'
+import Account from './pages/FooterPages/Account'
+import ManageDeliveries from './pages/FooterPages/ManageDeliveries'
+import Orders from './pages/FooterPages/Orders'
+import Payments from './pages/FooterPages/Payments'
+import Ebook from './pages/FooterPages/Ebook'
+import Tutorial from './pages/FooterPages/Tutorial'
+import Blog from './pages/FooterPages/Blog'
+import PlaylistPage from'./pages/FooterPages/Playlist'
+
 
 const  AppContent =()=>{
   const location = useLocation();
@@ -31,6 +48,8 @@ const  AppContent =()=>{
 
   return (
     <>
+          {!hideLayout && <Navbar />}
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
