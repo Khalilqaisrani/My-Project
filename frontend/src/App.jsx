@@ -36,8 +36,9 @@ import Detailpage from "./pages/ProductDetailPage/Productpages/Detailpage";
 import FaqsPage from "./pages/ProductDetailPage/FAQs";
 import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview";
 import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard";
+import Cart from "./pages/Cart"
 
-const AppContent = () => {
+const  AppContent =()=>{
   const location = useLocation();
 
   const hideLayout = [
@@ -50,10 +51,10 @@ const AppContent = () => {
 
   return (
     <>
-      {!hideLayout && <Navbar />}
-
+    {!hideLayout && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/new-arrivals" element={<NewArrivals />} />
         <Route path="/on-sale" element={<OnSale />} />
@@ -87,8 +88,10 @@ const AppContent = () => {
         <Route path="/reviewcard" element={<ReviewCard />} />
       </Routes>
 
+      
+      
       {!hideLayout && <Footer />}
-    </>
+     </>
   );
 };
 
