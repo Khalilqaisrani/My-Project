@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { SlidersHorizontal, ChevronRight, ChevronDown } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 
-// Local Mock Data
 const ALL_PRODUCTS = [
   { id: 1, name: "Gradient Graphic T-shirt", price: 145, rating: 3.5, img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500", category: "t-shirts" },
   { id: 2, name: "Polo with Tipping Details", price: 180, rating: 4.5, img: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=500", category: "t-shirts" },
@@ -20,43 +19,50 @@ const Shop = () => {
 
   const categories = ["All", "T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"];
 
-  const filteredProducts = activeCategory === 'all' 
-    ? ALL_PRODUCTS 
-    : ALL_PRODUCTS.filter(p => p.category === activeCategory.toLowerCase());
+  const filteredProducts =
+    activeCategory === 'all'
+      ? ALL_PRODUCTS
+      : ALL_PRODUCTS.filter(p => p.category === activeCategory.toLowerCase());
 
   return (
-    <div className="bg-white min-h-screen pb-20">
+    <div className="bg-white min-h-screen pb-20 overflow-x-hidden">
       <hr className="border-gray-100" />
-      
-      <div className="container mx-auto px-4 md:px-10 py-6">
+
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-4 md:px-10 py-6">
+        
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-gray-500 text-sm mb-8">
+        <nav className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-500 mb-6">
           <span className="cursor-pointer hover:text-black">Home</span>
           <ChevronRight size={14} />
           <span className="text-black font-medium">Shop</span>
         </nav>
 
-        <div className="flex flex-col md:flex-row gap-8">
-          
-          {/* --- SIDEBAR (Hidden on Mobile) --- */}
-          <aside className="hidden md:block w-72 border border-gray-200 rounded-[20px] p-6 h-fit">
+        <div className="flex flex-col md:flex-row gap-6 md:gap-8">
+
+          {/* Sidebar */}
+          <aside className="hidden md:block w-64 lg:w-72 border border-gray-200 rounded-2xl p-5 lg:p-6 h-fit">
             <div className="flex justify-between items-center mb-6 pb-4 border-b">
-              <h3 className="font-bold text-xl">Filters</h3>
+              <h3 className="font-bold text-lg lg:text-xl">Filters</h3>
               <SlidersHorizontal size={20} className="text-gray-400" />
             </div>
 
             {/* Categories */}
             <div className="space-y-4">
-              <div className="flex justify-between items-center cursor-pointer">
-                <h4 className="font-bold">Categories</h4>
+              <div className="flex justify-between items-center">
+                <h4 className="font-bold text-sm lg:text-base">Categories</h4>
                 <ChevronDown size={18} />
               </div>
-              <div className="flex flex-col gap-3">
+
+              <div className="flex flex-col gap-2">
                 {categories.map(cat => (
-                  <button 
+                  <button
                     key={cat}
                     onClick={() => setActiveCategory(cat.toLowerCase())}
-                    className={`text-left text-sm transition-colors ${activeCategory === cat.toLowerCase() ? 'text-black font-bold' : 'text-gray-500 hover:text-black'}`}
+                    className={`text-left text-xs lg:text-sm transition-colors ${
+                      activeCategory === cat.toLowerCase()
+                        ? 'text-black font-bold'
+                        : 'text-gray-500 hover:text-black'
+                    }`}
                   >
                     {cat}
                   </button>
@@ -64,63 +70,81 @@ const Shop = () => {
               </div>
             </div>
 
-            {/* Price Filter */}
+            {/* Price */}
             <div className="mt-8 pt-6 border-t">
               <div className="flex justify-between items-center mb-4">
-                <h4 className="font-bold">Price</h4>
+                <h4 className="font-bold text-sm lg:text-base">Price</h4>
                 <ChevronDown size={18} />
               </div>
-              <input type="range" className="w-full accent-black cursor-pointer" min="0" max="500" />
+
+              <input
+                type="range"
+                className="w-full accent-black cursor-pointer"
+                min="0"
+                max="500"
+              />
+
               <div className="flex justify-between text-xs font-bold mt-2">
                 <span>$0</span>
                 <span>$500</span>
               </div>
             </div>
 
-            <button className="w-full bg-black text-white mt-8 py-3 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors">
+            <button className="w-full bg-black text-white mt-8 py-3 rounded-full text-xs lg:text-sm font-medium hover:bg-gray-800 transition-colors">
               Apply Filter
             </button>
           </aside>
 
-          {/* --- MAIN CONTENT --- */}
+          {/* Main Content */}
           <main className="flex-1">
-            <div className="flex justify-between items-center mb-6">
-              <h1 className="text-2xl md:text-3xl font-bold uppercase font-display">Casual</h1>
-              
-              <div className="flex items-center gap-4">
+            <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase font-display">
+                Casual
+              </h1>
+
+              <div className="flex items-center gap-3">
                 <p className="hidden md:block text-sm text-gray-500">
                   Showing 1-{filteredProducts.length} of {ALL_PRODUCTS.length} Products
                 </p>
-                {/* Mobile Filter Trigger */}
+
                 <button className="md:hidden p-2 bg-gray-100 rounded-full">
-                  <SlidersHorizontal size={20} />
+                  <SlidersHorizontal size={18} />
                 </button>
-                <div className="flex items-center gap-1 text-sm font-medium cursor-pointer">
-                  Sort by: <span className="text-black flex items-center gap-1 font-bold">Most Popular <ChevronDown size={14}/></span>
+
+                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium cursor-pointer">
+                  Sort by:
+                  <span className="font-bold flex items-center gap-1">
+                    Most Popular <ChevronDown size={14} />
+                  </span>
                 </div>
               </div>
             </div>
 
             {/* Product Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 md:gap-8 lg:gap-10">
               {filteredProducts.map(product => (
                 <ProductCard key={product.id} data={product} />
               ))}
             </div>
 
             {/* Pagination */}
-            <div className="mt-16 pt-8 border-t border-gray-100 flex justify-between items-center">
-              <button className="px-4 py-2 border rounded-lg hover:bg-gray-50 text-sm font-medium transition-colors">
+            <div className="mt-12 pt-8 border-t border-gray-100 flex flex-wrap justify-between items-center gap-4">
+              <button className="px-4 py-2 border rounded-lg text-xs sm:text-sm hover:bg-gray-50">
                 Previous
               </button>
-              <div className="flex gap-1 md:gap-2">
-                <span className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center bg-gray-100 rounded-lg font-bold text-sm">1</span>
-                <span className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-gray-50 rounded-lg cursor-pointer text-sm">2</span>
-                <span className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-gray-50 rounded-lg cursor-pointer text-sm">3</span>
-                <span className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-sm">...</span>
-                <span className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-gray-50 rounded-lg cursor-pointer text-sm">10</span>
+
+              <div className="flex gap-1 sm:gap-2 flex-wrap justify-center">
+                {["1", "2", "3", "...", "10"].map((p) => (
+                  <span
+                    key={p}
+                    className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg text-xs sm:text-sm font-medium cursor-pointer hover:bg-gray-50"
+                  >
+                    {p}
+                  </span>
+                ))}
               </div>
-              <button className="px-4 py-2 border rounded-lg hover:bg-gray-50 text-sm font-medium transition-colors">
+
+              <button className="px-4 py-2 border rounded-lg text-xs sm:text-sm hover:bg-gray-50">
                 Next
               </button>
             </div>
