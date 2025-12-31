@@ -1,22 +1,25 @@
 
-import { createStore, combineReducers } from "redux";
-import { persistStore, persistReducer } from "redux-persist";
-import storage from "redux-persist/lib/storage";
-import cartReducer from "../reducer/cartReducer";
-const persistConfig = {
-  key: "root",
-  storage,
-};
+// import { createStore, combineReducers } from "redux";
+// import { persistStore, persistReducer } from "redux-persist";
+// import storage from "redux-persist/lib/storage";
+// import cartReducer from "../reducer/cartReducer";
+// const persistConfig = {
+//   key: "root",
+//   storage,
+// };
 
-const rootReducer = combineReducers({
-  cart: cartReducer,
-});
+// const rootReducer = combineReducers({
+//   cart: cartReducer,
+// });
 
-const persistedReducer = persistReducer(persistConfig, rootReducer);
+// const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-export const store = createStore(
-  persistedReducer,
-  window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
-);
+// export const store = createStore(
+//   persistedReducer,
+//   window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
+// );
 
-export const persistor = persistStore(store);
+// export const persistor = persistStore(store);
+
+
+

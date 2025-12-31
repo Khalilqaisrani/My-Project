@@ -46,10 +46,10 @@ const  AppContent =()=>{
 
   return (
     <>
-          {!hideLayout && <Navbar />}
-
-      <Routes>
-        <Route path="/" element={<Home />} />
+     {!hideLayout && <Navbar />}
+        <Routes>
+         
+         <Route path="/home" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/new-arrivals" element={<NewArrivals />} />
@@ -79,10 +79,11 @@ const  AppContent =()=>{
         <Route path="/add-category" element={<AddCategory />} />
         <Route path='/categorypage' element={<CasualProducts/>}/>
        <Route path="/category/:categoryName" element={<CasualProducts />} />
-
-      </Routes>
       
-      {!hideLayout && <Footer />}
+      </Routes>
+       {!hideLayout && <Footer />}
+      
+      
      </>
   );
 };

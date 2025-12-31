@@ -1,35 +1,43 @@
-import { createStore } from 'redux';
-import { persistStore, persistReducer } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
 
-// Initial State
-const initialState = {
+import { createStore, combineReducers } from "redux";
+import { persistStore, persistReducer } from "redux-persist";
+import storage from "redux-persist/lib/storage";
+import cartReducer from "./reducer/cartReducer";
+const initialUserState = {
   user: null,
 };
 
-// Simple Redux Reducer
-const reducer = (state = initialState, action) => {
+const userReducer = (state = initialUserState, action) => {
   switch (action.type) {
-    case 'SET_USER':
+    case "SET_USER":
       return { ...state, user: action.payload };
-    case 'LOGOUT':
+    case "LOGOUT":
       return { ...state, user: null };
     default:
       return state;
   }
 };
 
-// Persist Configuration
+const rootReducer = combineReducers({
+  user: userReducer,   
+  cart: cartReducer,   
+});
+
 const persistConfig = {
-  key: 'root',
+  key: "root",
   storage,
 };
 
-const persistedReducer = persistReducer(persistConfig, reducer);
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-// Create Store
-export const store = createStore(persistedReducer);
+export const store = createStore(
+  persistedReducer,
+  window.__REDUX_DEVTOOLS_EXTENSION__ &&
+    window.__REDUX_DEVTOOLS_EXTENSION__()
+);
+
 export const persistor = persistStore(store);
+
 
 
 
