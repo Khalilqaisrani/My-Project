@@ -33,6 +33,7 @@ import Tutorial from "./pages/FooterPages/Tutorial";
 import Blog from "./pages/FooterPages/Blog";
 import PlaylistPage from "./pages/FooterPages/Playlist";
 
+
 const AppContent = () => {
   const location = useLocation();
 
@@ -46,6 +47,7 @@ const AppContent = () => {
 
   return (
     <>
+      
       {!hideLayout && <Navbar />}
 
       <Routes>
@@ -79,6 +81,7 @@ const AppContent = () => {
       </Routes>
 
       {!hideLayout && <Footer />}
+      
     </>
   );
 };
