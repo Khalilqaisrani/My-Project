@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
-import CartItem from "../components/CartPage/CartItem";
-   import OrderSummary from "../components/CartPage/OrderSummery";
+import CartItem from "../../components/CartPage/CartItem";
+   import OrderSummary from "../../components/CartPage/OrderSummery";
 const Cart = () => {
   const items = useSelector((state) => state.cart.items);
 
