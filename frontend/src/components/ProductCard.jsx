@@ -21,7 +21,7 @@ const ProductCard = ({ data }) => {
           {data.title}
         </h3>
 
-        {/* Optional: if you have rating field */}
+        
         {data.rating && <StarRating rating={data.rating} />}
 
         <div className="flex items-center gap-3 mt-1">

@@ -16,6 +16,7 @@ import { store, persistor } from "./redux/store";
 import Signup from "./Auth/Sign Up/Signup";
 import Login from "./Auth/Login/Login";
 import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
+import Cart from "./pages/Cart";
 import About from "./pages/FooterPages/About";
 import Features from "./pages/FooterPages/Features";
 import Works from "./pages/FooterPages/Works";
@@ -33,7 +34,6 @@ import Tutorial from "./pages/FooterPages/Tutorial";
 import Blog from "./pages/FooterPages/Blog";
 import PlaylistPage from "./pages/FooterPages/Playlist";
 
-
 const AppContent = () => {
   const location = useLocation();
 
@@ -47,11 +47,11 @@ const AppContent = () => {
 
   return (
     <>
-      
       {!hideLayout && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/new-arrivals" element={<NewArrivals />} />
         <Route path="/on-sale" element={<OnSale />} />
@@ -78,10 +78,11 @@ const AppContent = () => {
         <Route path="/dashboard" element={<AdminDashboard />} />
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/add-category" element={<AddCategory />} />
+        <Route path="/categorypage" element={<CasualProducts />} />
+        <Route path="/category/:categoryName" element={<CasualProducts />} />
       </Routes>
 
       {!hideLayout && <Footer />}
-      
     </>
   );
 };

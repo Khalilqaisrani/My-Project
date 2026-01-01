@@ -1,28 +1,46 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ChevronRight, ChevronDown, Filter } from "lucide-react";
 import ProductCard from "../components/ProductCard";
-import { useProducts } from "../context/ProductContext";
+
+
+import { useDispatch, useSelector } from "react-redux";
+import {
+  listenToProducts,
+  stopProductsListener,
+} from "../redux/products/productActions";
 
 const NewArrivals = () => {
-  const { products, loading } = useProducts();
+  
+  const dispatch = useDispatch();
+  const { products, loading } = useSelector((state) => state.products);
+
   const [sortBy, setSortBy] = useState("Latest");
   const [showMobileFilter, setShowMobileFilter] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 12;
   const [activeCategory, setActiveCategory] = useState("all");
 
-  // Filter new arrivals (you can adjust based on a "new" field)
+  
+  useEffect(() => {
+    dispatch(listenToProducts());
+
+    return () => {
+      dispatch(stopProductsListener());
+    };
+  }, [dispatch]);
+
+  
   const newProducts = products.filter((p) => p.tag === "New");
 
-  // Sort products dynamically
+
   const sortedProducts = [...newProducts].sort((a, b) => {
     if (sortBy === "Price Low→High") return a.price - b.price;
     if (sortBy === "Price High→Low") return b.price - a.price;
     if (sortBy === "Rating") return b.rating - a.rating;
-    return b.createdAt?.seconds - a.createdAt?.seconds; // Latest first
+    return b.createdAt?.seconds - a.createdAt?.seconds; 
   });
 
-  // Pagination
+  
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
   const currentProducts = sortedProducts.slice(

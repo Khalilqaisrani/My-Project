@@ -1,32 +1,46 @@
-import { createStore } from 'redux';
-import { persistStore, persistReducer } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
+import { createStore, combineReducers, applyMiddleware, compose } from "redux";
+import { persistStore, persistReducer } from "redux-persist";
+import storage from "redux-persist/lib/storage";
+import { thunk } from "redux-thunk";
 
-// Initial State
-const initialState = {
+import cartReducer from "./reducer/cartReducer.js";
+
+import productReducer from "./products/productReducer.js";
+
+const initialUserState = {
   user: null,
 };
 
-// Simple Redux Reducer
-const reducer = (state = initialState, action) => {
+const userReducer = (state = initialUserState, action) => {
   switch (action.type) {
-    case 'SET_USER':
+    case "SET_USER":
       return { ...state, user: action.payload };
-    case 'LOGOUT':
+    case "LOGOUT":
       return { ...state, user: null };
     default:
       return state;
   }
 };
 
-// Persist Configuration
+const rootReducer = combineReducers({
+  user: userReducer,
+  cart: cartReducer,
+  products: productReducer,
+});
+
 const persistConfig = {
-  key: 'root',
+  key: "root",
   storage,
+  whitelist: ["user", "cart"],
 };
 
-const persistedReducer = persistReducer(persistConfig, reducer);
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-// Create Store
-export const store = createStore(persistedReducer);
+const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+
+export const store = createStore(
+  persistedReducer,
+  composeEnhancers(applyMiddleware(thunk))
+);
+
 export const persistor = persistStore(store);

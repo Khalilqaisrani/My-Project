@@ -1,14 +1,27 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ChevronRight, ExternalLink, Search } from "lucide-react";
-import { useProducts } from "../context/ProductContext"; // Assuming brands are part of products or separate context
+
+import { useDispatch, useSelector } from "react-redux";
+import { listenToProducts, stopProductsListener } from "../redux/products/productActions";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 const Brands = () => {
-  const { brands, loading } = useProducts(); // Fetch brands from context
+  const dispatch = useDispatch();
+
+  
+  const { brands, loading } = useSelector((state) => state.products);
+
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Filter brands based on search input
+  
+  useEffect(() => {
+    dispatch(listenToProducts());
+
+    return () => dispatch(stopProductsListener());
+  }, [dispatch]);
+
+  
   const filteredBrands = brands?.filter((b) =>
     b.name.toLowerCase().includes(searchTerm.toLowerCase())
   );

@@ -2,18 +2,33 @@ import React, { useState, useEffect } from "react";
 import { SlidersHorizontal, ChevronRight } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import FilterSidebar from "./ShopSidebar";
-import { useProducts } from "../context/ProductContext";
+
+
+import { useDispatch, useSelector } from "react-redux";
+import { listenToProducts, stopProductsListener } from "../redux/products/productActions";
 
 const Shop = () => {
-  const { products, loading } = useProducts();
+ 
+  const dispatch = useDispatch();
+  const { products, loading } = useSelector((state) => state.products);
+
   const [activeCategory, setActiveCategory] = useState("all");
   const [showMobileFilter, setShowMobileFilter] = useState(false);
 
-  // Pagination state
+  
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 12;
 
-  // Filter products by category
+  
+  useEffect(() => {
+    dispatch(listenToProducts());
+
+    return () => {
+      dispatch(stopProductsListener());
+    };
+  }, [dispatch]);
+
+ 
   const filteredProducts =
     activeCategory === "all"
       ? products
@@ -21,12 +36,12 @@ const Shop = () => {
           (p) => p.category?.toLowerCase() === activeCategory.toLowerCase()
         );
 
-  // Reset page to 1 when category changes
+  
   useEffect(() => {
     setCurrentPage(1);
   }, [activeCategory]);
 
-  // Pagination calculations
+  
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
   const currentProducts = filteredProducts.slice(
@@ -58,8 +73,9 @@ const Shop = () => {
             <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
               <h1 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase font-display">
                 {activeCategory === "all"
-    ? "All Products"
-    : activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)}
+                  ? "All Products"
+                  : activeCategory.charAt(0).toUpperCase() +
+                    activeCategory.slice(1)}
               </h1>
 
               <div className="flex items-center gap-2 sm:gap-3">
