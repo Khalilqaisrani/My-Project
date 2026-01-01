@@ -37,6 +37,7 @@ import Ebook from './pages/FooterPages/Ebook'
 import Tutorial from './pages/FooterPages/Tutorial'
 import Blog from './pages/FooterPages/Blog'
 import PlaylistPage from'./pages/FooterPages/Playlist'
+import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail";
 
 const  AppContent =()=>{
   const location = useLocation();
@@ -86,6 +87,7 @@ const  AppContent =()=>{
         <Route path="/faqspage" element={<FaqsPage />} />
         <Route path="/productreview" element={<ProductReview />} />
         <Route path="/reviewcard" element={<ReviewCard />} />
+        <Route path="/productdetail" element={<ProductDetail />} />
       </Routes>
       {!hideLayout && <Footer />}
 
