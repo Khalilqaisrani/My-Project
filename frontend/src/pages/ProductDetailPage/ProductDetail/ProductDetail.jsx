@@ -20,7 +20,6 @@ const ProductDetail = () => {
         "Dishwasher safe"
       ]
     },
-    // Mazeed products yahan add kar saktay hain
   };
 
   useEffect(() => {
@@ -35,22 +34,16 @@ const ProductDetail = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 py-10">
-      {/* 30px Side Padding as per your last code */}
+    
       <div className="w-full px-[30px]">
-        
-        {/* MEDIUM BLACK BORDER */}
         <div className="w-full border-[2px] border-black bg-white shadow-md">
-          
           <div className="p-6 md:p-12 font-sans text-gray-900">
-            
-            {/* 1. Header Section */}
             <div className="mb-10">
               <h1 className="text-3xl md:text-5xl font-black leading-none uppercase tracking-tighter mb-8">
                 {product.title}
               </h1>
               
               <div className="space-y-6">
-                {/* SIMPLE PARAGRAPH (Not Bold) */}
                 <p className="text-lg md:text-xl text-gray-600 leading-relaxed font-normal">
                   {product.description}
                 </p>
@@ -67,7 +60,6 @@ const ProductDetail = () => {
               </div>
             </div>
 
-            {/* 2. Features Grid (Border Top) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-5 pt-10 border-t-[3px] border-black">
               {product.features.map((feature, index) => (
                 <div key={index} className="flex items-center gap-4">

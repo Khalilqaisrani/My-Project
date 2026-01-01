@@ -8,7 +8,6 @@ import Frame34 from "../../../assets/Frame 34.png";
 import Frame38 from "../../../assets/Frame 38.png";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
 
-// FAQ Item Component for the FAQ Tab
 const FaqItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
