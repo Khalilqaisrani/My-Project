@@ -51,7 +51,7 @@ const  AppContent =()=>{
      {!hideLayout && <Navbar />}
         <Routes>
          
-         <Route path="/home" element={<Home />} />
+         <Route path="/" element={<Home />} />
          <Route path="/shiping" element={<Checkout />} />
          <Route path="/payment" element={<PaymentModal />} />
         <Route path="/cart" element={<Cart />} />
