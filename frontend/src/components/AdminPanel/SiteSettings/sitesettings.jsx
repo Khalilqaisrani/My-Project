@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from "react";
+// arrayUnion aur updateDoc ko text update ke liye use karenge
 import { db, doc, onSnapshot, setDoc, updateDoc, arrayUnion } from "../../../firebase";
 
 const SiteSettings = () => {
   const [loading, setLoading] = useState(false);
   const [resetKey, setResetKey] = useState(Date.now());
+  
+  // Nayi State: Text brand handle karne ke liye
+  const [brandText, setBrandText] = useState(""); 
+  
   const [heroHeadline, setHeroHeadline] = useState("");
   const [heroDescription, setHeroDescription] = useState("");
   const [sectionTitles, setSectionTitles] = useState({
@@ -15,7 +20,7 @@ const SiteSettings = () => {
 
   const [logoFile, setLogoFile] = useState(null);
   const [bannerFile, setBannerFile] = useState(null);
-  const [brandFile, setBrandFile] = useState(null);
+  // brandFile ki ab zaroorat nahi hai agar aap sirf text use kar rahe hain
   const [styleFiles, setStyleFiles] = useState({ casual: null, formal: null, party: null, gym: null });
   const [currentDB, setCurrentDB] = useState({});
 
@@ -34,6 +39,25 @@ const SiteSettings = () => {
     const res = await fetch("https://api.cloudinary.com/v1_1/dkjz9brjc/image/upload", { method: "POST", body: formData });
     const resData = await res.json();
     return resData.secure_url;
+  };
+
+  // --- Brand Logo upload ko replace kiya Brand Text add karne se ---
+  const addBrandText = async () => {
+    if (!brandText.trim()) return alert("Enter brand name");
+    setLoading(true);
+    try {
+      const docRef = doc(db, "site_content", "home_page");
+      // Firestore array mein text push kar rahe hain
+      await updateDoc(docRef, { 
+        brands: arrayUnion(brandText.toUpperCase()) 
+      });
+      setBrandText(""); // Input clear
+      alert("Brand Name Added!");
+    } catch (err) { 
+      console.error(err); 
+      alert("Error adding brand");
+    }
+    setLoading(false);
   };
 
   const handleSaveAll = async () => {
@@ -70,21 +94,9 @@ const SiteSettings = () => {
     setLoading(false);
   };
 
-  const addBrandLogo = async () => {
-    if (!brandFile) return alert("Select logo");
-    setLoading(true);
-    try {
-      const url = await uploadToCloudinary(brandFile);
-      await updateDoc(doc(db, "site_content", "home_page"), { brands: arrayUnion(url) });
-      setBrandFile(null);
-      setResetKey(Date.now());
-      alert("Brand Logo Added!");
-    } catch (err) { console.error(err); }
-    setLoading(false);
-  };
-
   return (
     <div className="max-w-7xl mx-auto p-4 md:p-10 space-y-10 pb-20 font-sans">
+      {/* Header logic same... */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
         <div>
           <h1 className="text-3xl font-black tracking-tighter uppercase italic">Master UI Controller</h1>
@@ -97,6 +109,7 @@ const SiteSettings = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-4 space-y-6">
+          {/* Branding & Headings Card same... */}
           <div className="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm">
             <h3 className="text-[10px] font-black uppercase text-gray-400 mb-6 tracking-widest italic border-b pb-2">Branding & Headings</h3>
             <div className="space-y-4">
@@ -110,18 +123,30 @@ const SiteSettings = () => {
             </div>
           </div>
 
+          {/* --- Updated Brand Partner Bar (Text Input) --- */}
           <div className="bg-black p-8 rounded-[2.5rem] text-white shadow-xl">
             <h3 className="text-[9px] font-black uppercase text-gray-500 mb-6 tracking-widest text-center italic">Brand Partner Bar</h3>
             <div className="space-y-4">
-              <div className="h-20 border border-white/10 rounded-2xl bg-white/5 flex items-center justify-center relative">
-                 <span className="text-[9px] font-bold text-gray-400 uppercase text-center px-4">{brandFile ? brandFile.name : "Choose PNG Logo"}</span>
-                 <input key={resetKey+2} type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e)=>setBrandFile(e.target.files[0])} />
+              <div className="h-20 border border-white/10 rounded-2xl bg-white/5 flex items-center justify-center relative px-4">
+                 <input 
+                    type="text" 
+                    className="w-full bg-transparent text-center outline-none text-[11px] font-bold text-white placeholder:text-gray-600 uppercase"
+                    placeholder="Type Brand Name (e.g. ZARA)"
+                    value={brandText}
+                    onChange={(e) => setBrandText(e.target.value)}
+                 />
               </div>
-              <button onClick={addBrandLogo} className="w-full bg-white text-black py-3 rounded-xl text-[10px] font-black uppercase hover:scale-105 transition-all">Add Brand</button>
+              <button 
+                onClick={addBrandText} 
+                className="w-full bg-white text-black py-3 rounded-xl text-[10px] font-black uppercase hover:scale-105 transition-all"
+              >
+                Add Brand Text
+              </button>
             </div>
           </div>
         </div>
 
+        {/* Hero Content and Style Images sections remain unchanged... */}
         <div className="lg:col-span-5 bg-gray-900 rounded-[3rem] p-10 text-white shadow-2xl space-y-8">
            <h3 className="text-[10px] font-black uppercase text-gray-500 tracking-[0.3em] italic">Hero Content</h3>
            <textarea className="w-full bg-white/5 border border-white/10 rounded-2xl p-6 text-xl font-bold outline-none focus:border-white/30" rows="3" placeholder="Headline..." value={heroHeadline} onChange={(e)=>setHeroHeadline(e.target.value)} />
