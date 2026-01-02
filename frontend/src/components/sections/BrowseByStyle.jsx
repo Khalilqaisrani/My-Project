@@ -1,24 +1,40 @@
 import React from "react";
-import { useNavigate } from "react-router-dom"; 
+import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 const BrowseByStyle = () => {
   const navigate = useNavigate();
-  
-  // Redux se homeData uthayen
-  const homeData = useSelector((state) => state.homeData);
 
-  // Debugging: Console mein check karein ke data aaya ya nahi
-  console.log("Store Data in BrowseByStyle:", homeData);
+  const homeData = useSelector((state) => state.homeData);
 
   const styles = homeData?.styles || {};
   const headings = homeData?.headings || {};
 
   const categories = [
-    { name: "Casual", img: styles.casual, colSpan: "md:col-span-1", path: "/categorypage" },
-    { name: "Formal", img: styles.formal, colSpan: "md:col-span-2", path: "/formal" },
-    { name: "Party", img: styles.party, colSpan: "md:col-span-2", path: "/party" },
-    { name: "Gym", img: styles.gym, colSpan: "md:col-span-1", path: "/gym" },
+    {
+      name: "Casual",
+      img: styles.casual,
+      colSpan: "md:col-span-1",
+      path: "/category/casual",
+    },
+    {
+      name: "Formal",
+      img: styles.formal,
+      colSpan: "md:col-span-2",
+      path: "/category/formal",
+    },
+    {
+      name: "Party",
+      img: styles.party,
+      colSpan: "md:col-span-2",
+      path: "/category/party",
+    },
+    {
+      name: "Gym",
+      img: styles.gym,
+      colSpan: "md:col-span-1",
+      path: "/category/gym",
+    },
   ];
 
   return (
@@ -38,8 +54,7 @@ const BrowseByStyle = () => {
               <span className="absolute top-6 left-6 font-bold text-2xl md:text-3xl z-10">
                 {cat.name}
               </span>
-              
-              {/* Image Logic */}
+
               {cat.img ? (
                 <img
                   src={cat.img}
@@ -48,8 +63,10 @@ const BrowseByStyle = () => {
                 />
               ) : (
                 <div className="w-full h-full bg-gray-200 flex flex-col items-center justify-center border-2 border-dashed border-gray-300">
-                  <span className="text-[10px] text-gray-400 uppercase font-bold tracking-widest">
-                    {homeData ? `${cat.name} URL Missing` : "Loading Store..."}
+                  <span className="text-[10px] text-gray-400 uppercase font-bold tracking-widest text-center px-4">
+                    {homeData
+                      ? `${cat.name} Image Missing in Firebase`
+                      : "Loading Styles..."}
                   </span>
                 </div>
               )}

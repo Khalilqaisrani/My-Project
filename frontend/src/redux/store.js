@@ -7,7 +7,7 @@ const initialState = {
   newArrivals: [],
   topSelling: [],
   reviews: [],
-  homeData: null, // This will store the home_page document
+  homeData: null,
 };
 
 const reducer = (state = initialState, action) => {
@@ -22,7 +22,12 @@ const reducer = (state = initialState, action) => {
   }
 };
 
-const persistConfig = { key: 'root', storage };
+const persistConfig = { 
+  key: 'root', 
+  storage,
+  blacklist: ['newArrivals', 'topSelling'] 
+};
+
 const persistedReducer = persistReducer(persistConfig, reducer);
 
 export const store = createStore(persistedReducer);
