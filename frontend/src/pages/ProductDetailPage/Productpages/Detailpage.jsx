@@ -45,19 +45,19 @@ export default function DetailPage() {
   ];
 
   const productDetailData = {
-    title: "Quencher H2.0 FlowState™ Tumbler",
-    description: "This Mother's Day we're celebrating Mom in style. Bursting with colorful floral designs and tropical hues, this exclusive new collection is the perfect way to treat the women in your life. Let her rest, recharge, and keep her hydration routine going all day, all month and all year long.",
-    longDescription: "Sip and relax with the 40-ounce Quencher H2.0 FlowState Tumbler. Take it everywhere, from morning walks, to the office, to afternoon yoga, and all the little moments of escape in between.",
-    blueDisclaimer: "*Not Eligible For Promotions or Resell.",
+   title: "One Life Graphic T-Shirt",
+    description: "Upgrade your casual wardrobe with our signature 'One Life' Graphic T-Shirt. This tee is designed for those who appreciate a blend of modern street style and effortless comfort. Whether you're heading out for a casual meet-up or just relaxing, its bold typography and minimalist design make it a versatile staple for any season.",
+    longDescription: "Crafted from 100% premium combed cotton, this fabric is exceptionally soft and breathable, ensuring you stay comfortable all day long. The high-quality graphic print is engineered to withstand multiple washes without fading or cracking. Featuring a relaxed fit and reinforced stitching, this t-shirt offers durability that matches its timeless style.",
+    blueDisclaimer: "*Limited Edition Design — Only available for a short time.",
     features: [
-      "18/8 recycled stainless steel, BPA-free",
-      "Double-wall vacuum insulation",
-      "FlowState™ 3-position lid",
-      "Reusable straw",
-      "Car cupholder compatible",
-      "Dishwasher safe"
+      "100% Premium Combed Cotton",
+      "Breathable & Lightweight Fabric",
+      "High-Definition Graphic Print",
+      "Reinforced Neck & Shoulder Seams",
+      "Pre-shrunk for a Perfect Fit",
+      "Machine Washable & Fade Resistant"
     ]
-  };
+  }
 
   const faqData = [
     { question: "What is the delivery time for my order?", answer: "Standard delivery typically takes 3-5 business days. Express shipping options are also available at checkout." },

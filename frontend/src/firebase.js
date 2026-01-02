@@ -1,7 +1,7 @@
 // firebase.js
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth"
-import { getFirestore, collection, addDoc, onSnapshot,doc,deleteDoc,updateDoc,setDoc,arrayUnion, arrayRemove, getDocs } from "firebase/firestore";
+import { getFirestore, collection, addDoc, onSnapshot,doc,deleteDoc,updateDoc,setDoc,arrayUnion, arrayRemove, getDocs} from "firebase/firestore";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
 const firebaseConfig = {

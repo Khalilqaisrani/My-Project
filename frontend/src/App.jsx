@@ -88,6 +88,7 @@ const  AppContent =()=>{
         <Route path="/productreview" element={<ProductReview />} />
         <Route path="/reviewcard" element={<ReviewCard />} />
         <Route path="/productdetail" element={<ProductDetail />} />
+        
       </Routes>
       {!hideLayout && <Footer />}
 
