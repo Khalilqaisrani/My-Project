@@ -132,4 +132,10 @@ export default function ProductGrid({ category = "casual", filters = {} }) {
       )}
     </div>
   );
+
 }
+
+
+
+
+

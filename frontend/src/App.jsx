@@ -16,6 +16,10 @@ import { store, persistor } from "./redux/store";
 import Signup from "./Auth/Sign Up/Signup";
 import Login from "./Auth/Login/Login";
 import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
+import Detailpage from "./pages/ProductDetailPage/Productpages/Detailpage";
+import FaqsPage from "./pages/ProductDetailPage/FAQs";
+import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview";
+import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard";
 import Cart from "./pages/Cart"
 import About from "./pages/FooterPages/About"
 import Features from "./pages/FooterPages/Features"
@@ -33,6 +37,7 @@ import Ebook from './pages/FooterPages/Ebook'
 import Tutorial from './pages/FooterPages/Tutorial'
 import Blog from './pages/FooterPages/Blog'
 import PlaylistPage from'./pages/FooterPages/Playlist'
+import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail";
 
 const  AppContent =()=>{
   const location = useLocation();
@@ -47,7 +52,7 @@ const  AppContent =()=>{
 
   return (
     <>
-     {!hideLayout && <Navbar />}
+    {!hideLayout && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
@@ -78,11 +83,15 @@ const  AppContent =()=>{
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/add-category" element={<AddCategory />} />
         <Route path='/categorypage' element={<CasualProducts/>}/>
-       <Route path="/category/:categoryName" element={<CasualProducts />} />
-
+        <Route path="/productpages" element={<Detailpage />} />
+        <Route path="/faqspage" element={<FaqsPage />} />
+        <Route path="/productreview" element={<ProductReview />} />
+        <Route path="/reviewcard" element={<ReviewCard />} />
+        <Route path="/productdetail" element={<ProductDetail />} />
+        
       </Routes>
-      
       {!hideLayout && <Footer />}
+
      </>
   );
 };
