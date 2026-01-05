@@ -5,11 +5,10 @@ import { useNavigate } from "react-router-dom";
 export default function FilterSidebar({ isMobile = false, onApply }) {
   const navigate = useNavigate();
 
-
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
-  const [minPrice, setMinPrice] = useState(50);
-  const [maxPrice, setMaxPrice] = useState(200);
+  const [minPrice, setMinPrice] = useState(5);   // Updated start
+  const [maxPrice, setMaxPrice] = useState(200); // Updated max
   const [selectedType, setSelectedType] = useState("");
   const [selectedStyle, setSelectedStyle] = useState("");
 
@@ -25,26 +24,15 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
     "#FFFFFF": "white",
     "#000000": "black",
   };
-  const colorList = [
-    "#00C12B",
-    "#F50606",
-    "#F5DD06",
-    "#F57906",
-    "#06CAF5",
-    "#063AF5",
-    "#7D06F5",
-    "#F506A4",
-    "#FFFFFF",
-    "#000000",
-  ];
-
-
+  const colorList = Object.keys(colorMap);
 
   const sizes = [
     "XX-Small", "X-Small", "Small", "Medium",
     "Large", "X-Large", "XX-Large", "3X-Large", "4X-Large"
   ];
 
+  const PRICE_MIN = 5;   // slider min
+  const PRICE_MAX = 200; // slider max
 
   const updateFilters = (newUpdate) => {
     const currentFilters = {
@@ -61,14 +49,13 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
 
   const handleStyleClick = (style) => {
     setSelectedStyle(style);
-
-
     const path = style.toLowerCase() === "casual" ? "/categorypage" : `/category/${style.toLowerCase()}`;
     navigate(path);
   };
 
-  const leftPos = (minPrice / 500) * 100;
-  const rightPos = 100 - (maxPrice / 500) * 100;
+  // Position calculation for slider fill
+  const leftPos = ((minPrice - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
+  const rightPos = 100 - ((maxPrice - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
 
   return (
     <aside className={`${isMobile ? "w-full" : "w-[295px] border border-[#0000001A] rounded-[20px] px-6"} py-5 flex flex-col bg-white shadow-sm`}>
@@ -82,7 +69,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
 
       <div className="flex-1 space-y-6">
 
-
+        {/* Type Filter */}
         <div className="border-b border-[#0000001A] pb-4">
           {["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"].map((item) => (
             <div
@@ -92,8 +79,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
                 setSelectedType(val);
                 updateFilters({ type: val });
               }}
-              className={`flex justify-between items-center py-2 cursor-pointer transition-colors ${selectedType === item ? "text-black font-semibold" : "text-[#00000099] hover:text-black"
-                }`}
+              className={`flex justify-between items-center py-2 cursor-pointer transition-colors ${selectedType === item ? "text-black font-semibold" : "text-[#00000099] hover:text-black"}`}
             >
               <span className="text-base">{item}</span>
               <ChevronRight size={16} />
@@ -101,7 +87,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           ))}
         </div>
 
-
+        {/* Price Filter */}
         <div className="border-b border-[#0000001A] pb-10">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-xl font-bold">Price</h3>
@@ -113,18 +99,18 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
               style={{ left: `${leftPos}%`, right: `${rightPos}%` }}
             />
             <input
-              type="range" min="0" max="500" value={minPrice}
+              type="range" min={PRICE_MIN} max={PRICE_MAX} value={minPrice}
               onChange={(e) => {
-                const val = Math.min(+e.target.value, maxPrice - 10);
+                const val = Math.min(+e.target.value, maxPrice - 5); // 5$ gap
                 setMinPrice(val);
                 updateFilters({ minPrice: val });
               }}
               className="absolute w-full -top-1 opacity-0 z-30 cursor-pointer"
             />
             <input
-              type="range" min="0" max="500" value={maxPrice}
+              type="range" min={PRICE_MIN} max={PRICE_MAX} value={maxPrice}
               onChange={(e) => {
-                const val = Math.max(+e.target.value, minPrice + 10);
+                const val = Math.max(+e.target.value, minPrice + 5); // 5$ gap
                 setMaxPrice(val);
                 updateFilters({ maxPrice: val });
               }}
@@ -140,7 +126,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           </div>
         </div>
 
-
+        {/* Color Filter */}
         <div className="border-b border-[#0000001A] pb-6">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-xl font-bold">Colors</h3>
@@ -148,7 +134,6 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           </div>
           <div className="grid grid-cols-5 gap-3">
             {colorList.map((color) => (
-
               <button
                 key={color}
                 onClick={() => {
@@ -156,9 +141,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
                   setSelectedColor(val); 
                   updateFilters({ color: val ? colorMap[val] : "" }); 
                 }}
-
-                className={`w-[37px] h-[37px] rounded-full border border-[#0000001A] flex items-center justify-center transition-all ${selectedColor === color ? "ring-2 ring-offset-2 ring-black scale-110" : ""
-                  }`}
+                className={`w-[37px] h-[37px] rounded-full border border-[#0000001A] flex items-center justify-center transition-all ${selectedColor === color ? "ring-2 ring-offset-2 ring-black scale-110" : ""}`}
                 style={{ backgroundColor: color }}
               >
                 {selectedColor === color && (
@@ -169,7 +152,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           </div>
         </div>
 
-  
+        {/* Size Filter */}
         <div className="border-b border-[#0000001A] pb-6">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-xl font-bold">Size</h3>
@@ -184,8 +167,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
                   setSelectedSize(val);
                   updateFilters({ size: val });
                 }}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${selectedSize === size ? "bg-black text-white" : "bg-[#F0F0F0] text-[#00000099] hover:bg-black hover:text-white"
-                  }`}
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${selectedSize === size ? "bg-black text-white" : "bg-[#F0F0F0] text-[#00000099] hover:bg-black hover:text-white"}`}
               >
                 {size}
               </button>
@@ -193,6 +175,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           </div>
         </div>
 
+        {/* Dress Style */}
         <div className="pb-4">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-xl font-bold">Dress Style</h3>
