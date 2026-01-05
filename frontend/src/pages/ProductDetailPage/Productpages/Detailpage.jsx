@@ -100,7 +100,6 @@ export default function DetailPage() {
         }
       } catch (err) { console.error(err); }
     };
-
     const fetchFaqs = async () => {
       try {
         const snapshot = await getDocs(collection(db, "faqs"));
@@ -321,6 +320,7 @@ export default function DetailPage() {
               </div>
             </div>
           ))}
+          
         </div>
       </div>
     </div>
