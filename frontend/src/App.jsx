@@ -33,10 +33,15 @@ import Ebook from "./pages/FooterPages/Ebook";
 import Tutorial from "./pages/FooterPages/Tutorial";
 import Blog from "./pages/FooterPages/Blog";
 import PlaylistPage from "./pages/FooterPages/Playlist";
+import DetailPage from "./pages/ProductDetailPage/Productpages/Detailpage";
+
+import FaqsPage from "./pages/ProductDetailPage/FAQs";
+import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview";
+import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard";
+import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail";
 
 const AppContent = () => {
   const location = useLocation();
-
   const hideLayout = [
     "/login",
     "/signup",
@@ -44,7 +49,6 @@ const AppContent = () => {
     "/add-product",
     "/add-category",
   ].some((path) => location.pathname.startsWith(path));
-
   return (
     <>
       {!hideLayout && <Navbar />}
@@ -79,14 +83,18 @@ const AppContent = () => {
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/add-category" element={<AddCategory />} />
         <Route path="/categorypage" element={<CasualProducts />} />
+        <Route path="/productpages" element={<DetailPage />} />
+        <Route path="/faqspage" element={<FaqsPage />} />
+        <Route path="/productreview" element={<ProductReview />} />
+        <Route path="/reviewcard" element={<ReviewCard />} />
+        <Route path="productdetail/" element={<ProductDetail />} />
+        <Route path="/product/:id" element={<DetailPage />} />
         <Route path="/category/:categoryName" element={<CasualProducts />} />
       </Routes>
-
       {!hideLayout && <Footer />}
     </>
   );
 };
-
 const App = () => {
   return (
     <Provider store={store}>
@@ -96,5 +104,4 @@ const App = () => {
     </Provider>
   );
 };
-
 export default App;

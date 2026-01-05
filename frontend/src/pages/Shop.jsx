@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import { SlidersHorizontal, ChevronRight } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import FilterSidebar from "./ShopSidebar";
-
-
 import { useDispatch, useSelector } from "react-redux";
 import { listenToProducts, stopProductsListener } from "../redux/products/productActions";
 
