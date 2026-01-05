@@ -92,3 +92,5 @@ export default function ProductGrid({ category = "casual" }) {
     </div>
   );
 }
+
+

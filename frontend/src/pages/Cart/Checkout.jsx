@@ -2,13 +2,8 @@ import React, { useState } from 'react';
 import PaymentModal from './PaymentModal'; 
 
 const Checkout = () => {
-  // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // Functionality: Country code state
   const [countryCode, setCountryCode] = useState("+91");
-
-  // Country Data Mapping
   const countryData = {
     IND: "+91",
     PAK: "+92",
@@ -26,8 +21,6 @@ const Checkout = () => {
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
-
-  // Handle Country Change
   const handleCountryChange = (e) => {
     const selected = e.target.value;
     setCountryCode(countryData[selected]);
@@ -35,13 +28,9 @@ const Checkout = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-10 font-sans text-gray-800">
-      
-      {/* Functionality: Modal component link */}
       <PaymentModal isOpen={isModalOpen} onClose={handleCloseModal} />
 
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        {/* LEFT COLUMN: Shipping Details */}
         <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
           <nav className="flex items-center space-x-2 text-sm text-gray-400 mb-8">
             <span className="text-blue-600 font-medium cursor-pointer">Cart</span>
@@ -69,7 +58,6 @@ const Checkout = () => {
             <div>
               <label className="block text-sm font-semibold mb-2">Phone number*</label>
               <div className="flex border rounded-lg bg-gray-50 overflow-hidden">
-                {/* Functionality: onChange added to handle code update */}
                 <select 
                   onChange={handleCountryChange}
                   className="bg-transparent p-3 border-r outline-none text-sm max-w-20 cursor-pointer"
@@ -82,7 +70,6 @@ const Checkout = () => {
                   <option value="CAN">CAN</option>
                   <option value="AUS">AUS</option>
                 </select>
-                {/* Functionality: Value linked to state */}
                 <input 
                   type="text" 
                   value={countryCode + " "} 
@@ -136,8 +123,6 @@ const Checkout = () => {
 </label>
           </div>
         </div>
-
-        {/* RIGHT COLUMN: Order Summary */}
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-fit">
           <h2 className="text-xl font-bold mb-6">Your Cart</h2>
           
