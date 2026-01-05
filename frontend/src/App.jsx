@@ -40,7 +40,7 @@ import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail
 import FaqsPage from "./pages/ProductDetailPage/FAQs"
 import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview"
 import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard"
-
+import DetailPage from "./pages/ProductDetailPage/ProductDetail/ProductDetail"
 
 const AppContent = () => {
   const location = useLocation();
@@ -91,8 +91,9 @@ const AppContent = () => {
         <Route path="/faqspage" element={<FaqsPage />} />
         <Route path="/productreview" element={<ProductReview />} />
         <Route path="/reviewcard" element={<ReviewCard />} />
-        <Route path="/productdetail" element={<ProductDetail />} />
-        
+        <Route path="productdetail/" element={<ProductDetail />} />
+        <Route path="/product/:id" element={<DetailPage />} />
+        <Route path="/category/:categoryName" element={<CasualProducts />} />
       </Routes>
       {!hideLayout && <Footer />}
 
