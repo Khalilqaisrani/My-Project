@@ -40,9 +40,8 @@ import PlaylistPage from'./pages/FooterPages/Playlist'
 import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail";
 import DetailPage from "./pages/ProductDetailPage/Productpages/Detailpage";
 
-const  AppContent =()=>{
+const AppContent = () => {
   const location = useLocation();
-
   const hideLayout = [
     "/login",
     "/signup",
@@ -50,7 +49,6 @@ const  AppContent =()=>{
     "/add-product",
     "/add-category",
   ].some((path) => location.pathname.startsWith(path));
-
   return (
     <>
     {!hideLayout && <Navbar />}
@@ -97,7 +95,6 @@ const  AppContent =()=>{
      </>
   );
 };
-
 const App = () => {
   return (
     <Provider store={store}>
@@ -107,5 +104,4 @@ const App = () => {
     </Provider>
   );
 };
-
 export default App;

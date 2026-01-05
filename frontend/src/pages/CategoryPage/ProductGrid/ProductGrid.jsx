@@ -55,12 +55,10 @@ export default function ProductGrid({ category = "casual", filters = {} }) {
     }
     return match;
   });
-
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage) || 1;
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredProducts.slice(indexOfFirstItem, indexOfLastItem);
-
   return (
     <div className="w-full px-0 md:px-0">
       {filteredProducts.length === 0 ? (
@@ -115,7 +113,6 @@ export default function ProductGrid({ category = "casual", filters = {} }) {
           ))}
         </div>
       )}
-
       {filteredProducts.length > 0 && (
         <div className="flex justify-between items-center mt-10 border-t pt-6">
           <button
