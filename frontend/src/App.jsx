@@ -37,6 +37,10 @@ import Checkout from "./pages/Cart/Checkout";
 import PaymentModal from "./pages/Cart/PaymentModal";
 import Detailpage from "../src/pages/ProductDetailPage/Productpages/Detailpage"
 import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail";
+import FaqsPage from "./pages/ProductDetailPage/FAQs"
+import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview"
+import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard"
+
 
 const AppContent = () => {
   const location = useLocation();
