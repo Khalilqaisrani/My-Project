@@ -5,6 +5,10 @@ import storage from "redux-persist/lib/storage";
 import cartReducer from "./reducer/cartReducer";
 const initialUserState = {
   user: null,
+  newArrivals: [],
+  topSelling: [],
+  reviews: [],
+  homeData: null,
 };
 
 const userReducer = (state = initialUserState, action) => {
@@ -26,6 +30,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
   key: "root",
   storage,
+  blacklist: ['newArrivals', 'topSelling'] 
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

@@ -37,12 +37,9 @@ import Checkout from "./pages/Cart/Checkout";
 import PaymentModal from "./pages/Cart/PaymentModal";
 import Detailpage from "../src/pages/ProductDetailPage/Productpages/Detailpage"
 import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail";
-import FaqsPage from "./pages/ProductDetailPage/FAQs"
-import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview"
-import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard"
-const  AppContent =()=>{
-  const location = useLocation();
 
+const AppContent = () => {
+  const location = useLocation();
   const hideLayout = [
     "/login",
     "/signup",
@@ -50,7 +47,6 @@ const  AppContent =()=>{
     "/add-product",
     "/add-category",
   ].some((path) => location.pathname.startsWith(path));
-
   return (
     <>
      {!hideLayout && <Navbar />}
@@ -99,7 +95,6 @@ const  AppContent =()=>{
      </>
   );
 };
-
 const App = () => {
   return (
     <Provider store={store}>
@@ -109,5 +104,4 @@ const App = () => {
     </Provider>
   );
 };
-
 export default App;
