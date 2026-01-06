@@ -9,7 +9,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
   const [selectedSize, setSelectedSize] = useState("");
   const [minPrice, setMinPrice] = useState(5);   // Updated start
   const [maxPrice, setMaxPrice] = useState(200); // Updated max
-  const [selectedType, setSelectedType] = useState("");
+  // const [selectedType, setSelectedType] = useState("");
   const [selectedStyle, setSelectedStyle] = useState("");
 
   const colorMap = {
@@ -36,7 +36,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
 
   const updateFilters = (newUpdate) => {
     const currentFilters = {
-      type: selectedType,
+      // type: selectedType,
       style: selectedStyle,
       color: selectedColor,
       size: selectedSize,
@@ -71,17 +71,13 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
 
         {/* Type Filter */}
         <div className="border-b border-[#0000001A] pb-4">
-          {["T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans"].map((item) => (
+          {[ "T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans","Kids","Men","Women"].map((style) => (
             <div
-              key={item}
-              onClick={() => {
-                const val = selectedType === item ? "" : item;
-                setSelectedType(val);
-                updateFilters({ type: val });
-              }}
-              className={`flex justify-between items-center py-2 cursor-pointer transition-colors ${selectedType === item ? "text-black font-semibold" : "text-[#00000099] hover:text-black"}`}
+              key={style}
+                 onClick={() => handleStyleClick(style)}
+              className={`flex justify-between items-center py-2 cursor-pointer transition-colors  "text-black font-semibold" : "text-[#00000099] hover:text-black"`}
             >
-              <span className="text-base">{item}</span>
+              <span className="text-base">{style}</span>
               <ChevronRight size={16} />
             </div>
           ))}
