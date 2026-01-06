@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import {
-  doc, getDoc, collection, getDocs, query, where
-} from "firebase/firestore";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { doc, getDoc, collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../../../firebase";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
+import { SlidersHorizontal } from "lucide-react";
 
 const FaqItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,6 +31,8 @@ const FaqItem = ({ question, answer }) => {
 export default function DetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
   const [product, setProduct] = useState({
     images: [],
     colors: [],
@@ -50,6 +52,7 @@ export default function DetailPage() {
   const [activeTab, setActiveTab] = useState("reviews");
   const [showModal, setShowModal] = useState(false);
   const [relatedProducts, setRelatedProducts] = useState([]);
+
 
   const defaultColors = [
     { name: "Black", value: "#000000" },
@@ -100,6 +103,7 @@ export default function DetailPage() {
         }
       } catch (err) { console.error(err); }
     };
+
     const fetchFaqs = async () => {
       try {
         const snapshot = await getDocs(collection(db, "faqs"));
@@ -135,10 +139,25 @@ export default function DetailPage() {
   }, [id]);
 
   const handleAddToCart = () => {
+    const cartItem = {
+      id: `${id}-${selectedSize}-${selectedColor}`,
+      productId: id,
+      title: product.title,
+      name: product.title,
+      price: product.price,
+      image: activeImage || product.images[0],
+      color: selectedColor,
+      size: selectedSize,
+      quantity: qty
+    };
 
+    dispatch(addToCart(cartItem));
+
+    navigate("/cart");
   };
 
-  if (!product.title && !product.images.length) return <p className="text-center py-20 font-bold">Loading Product Details...</p>;
+  if (!product.title && !product.images.length) return <p className="text-center py-20 font-bold">
+    Loading Product Details...</p>;
 
   const handleAddReview = (newReview) => {
     const formattedReview = {
@@ -155,7 +174,12 @@ export default function DetailPage() {
     <div className="max-w-7xl mx-auto px-4 py-6 md:py-10 relative">
       {showModal && <ReviewCard onClose={() => setShowModal(false)} onSubmit={handleAddReview} />}
 
-      <p className="text-sm text-gray-400 mb-6">Home / Shop / Men / T-shirts</p>
+      <p className="text-sm text-gray-400 mb-6">
+        <Link to="/" className="hover:text-black">Home</Link> /{" "}
+        <Link to="/shop" className="hover:text-black">Shop</Link> /{" "}
+        <Link to="/category/men" className="hover:text-black">Men</Link>
+      </p>
+
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
         <div className="flex flex-col-reverse md:flex-row gap-4">
@@ -210,8 +234,8 @@ export default function DetailPage() {
                 <button
                   key={s}
                   onClick={() => setSelectedSize(s)}
-                  className={`px-5 py-2 md:px-6 md:py-3 rounded-full border text-sm transition ${selectedSize === s ? "bg-black text-white" : "bg-[#F0EEED] text-gray-600 hover:bg-gray-200"}`}
-                >
+                  className={`px-5 py-2 md:px-6 md:py-3 rounded-full border text-sm transition 
+                  ${selectedSize === s ? "bg-black text-white" : "bg-[#F0EEED] text-gray-600 hover:bg-gray-200"}`}>
                   {s}
                 </button>
               ))}
@@ -224,7 +248,11 @@ export default function DetailPage() {
               <span className="font-medium">{qty}</span>
               <button className="text-xl" onClick={() => setQty(qty + 1)}>+</button>
             </div>
-            <button onClick={handleAddToCart} className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition">Add to Cart</button>
+            <button
+              onClick={() => navigate("/Cart")}
+              className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition">
+              Add to Cart
+            </button>
           </div>
         </div>
       </div>
@@ -235,8 +263,8 @@ export default function DetailPage() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`pb-4 capitalize whitespace-nowrap ${activeTab === tab ? "border-b-2 border-black text-black" : "text-gray-400"}`}
-            >
+              className={`pb-4 capitalize whitespace-nowrap ${activeTab === tab ?
+                "border-b-2 border-black text-black" : "text-gray-400"}`}>
               {tab === "details" ? "Product Details" : tab === "reviews" ? "Rating & Reviews" : "FAQs"}
             </button>
           ))}
@@ -267,7 +295,10 @@ export default function DetailPage() {
             <div className="flex items-center justify-between gap-4 mb-8">
               <h2 className="text-lg md:text-xl font-bold">All Reviews <span className="text-gray-400 text-sm font-normal">({reviewsList.length})</span></h2>
               <div className="flex items-center gap-2">
-                <button className="w-10 h-10 rounded-full bg-[#F0EEED] flex items-center justify-center">☰</button>
+
+                <button className="w-10 h-10 rounded-full bg-[#F0EEED] flex items-center justify-center">
+                  <SlidersHorizontal size={20} />
+                </button>
                 <select className="hidden md:block bg-[#F0EEED] border-none rounded-full px-4 py-2 text-sm"><option>Latest</option></select>
                 <button onClick={() => setShowModal(true)} className="bg-black text-white px-5 py-2 rounded-full text-sm hover:bg-gray-800 transition">Write a Review</button>
               </div>
@@ -320,7 +351,6 @@ export default function DetailPage() {
               </div>
             </div>
           ))}
-          
         </div>
       </div>
     </div>
