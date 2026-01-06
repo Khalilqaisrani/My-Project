@@ -7,8 +7,8 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
 
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
-  const [minPrice, setMinPrice] = useState(5);   // Updated start
-  const [maxPrice, setMaxPrice] = useState(200); // Updated max
+  const [minPrice, setMinPrice] = useState(5);   
+  const [maxPrice, setMaxPrice] = useState(200); 
   // const [selectedType, setSelectedType] = useState("");
   const [selectedStyle, setSelectedStyle] = useState("");
 
@@ -31,8 +31,8 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
     "Large", "X-Large", "XX-Large", "3X-Large", "4X-Large"
   ];
 
-  const PRICE_MIN = 5;   // slider min
-  const PRICE_MAX = 200; // slider max
+  const PRICE_MIN = 5;   
+  const PRICE_MAX = 200; 
 
   const updateFilters = (newUpdate) => {
     const currentFilters = {
@@ -53,7 +53,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
     navigate(path);
   };
 
-  // Position calculation for slider fill
+ 
   const leftPos = ((minPrice - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
   const rightPos = 100 - ((maxPrice - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
 
@@ -69,7 +69,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
 
       <div className="flex-1 space-y-6">
 
-        {/* Type Filter */}
+     
         <div className="border-b border-[#0000001A] pb-4">
           {[ "T-shirts", "Shorts", "Shirts", "Hoodie", "Jeans","Kids","Men","Women"].map((style) => (
             <div
@@ -83,7 +83,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           ))}
         </div>
 
-        {/* Price Filter */}
+  
         <div className="border-b border-[#0000001A] pb-10">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-xl font-bold">Price</h3>
@@ -122,7 +122,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           </div>
         </div>
 
-        {/* Color Filter */}
+       
         <div className="border-b border-[#0000001A] pb-6">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-xl font-bold">Colors</h3>
@@ -148,7 +148,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           </div>
         </div>
 
-        {/* Size Filter */}
+ 
         <div className="border-b border-[#0000001A] pb-6">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-xl font-bold">Size</h3>
@@ -171,7 +171,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
           </div>
         </div>
 
-        {/* Dress Style */}
+      
         <div className="pb-4">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-xl font-bold">Dress Style</h3>
