@@ -5,18 +5,34 @@ import { thunk } from "redux-thunk";
 import cartReducer from "./reducer/cartReducer.js";
 import productReducer from "./products/productReducer.js";
 
+
+
 const initialUserState = {
   user: null,
-  newArrivals: [],
-  topSelling: [],
-  reviews: [],
-  homeData: null,
 };
 
 const userReducer = (state = initialUserState, action) => {
   switch (action.type) {
     case "SET_USER":
       return { ...state, user: action.payload };
+    case "LOGOUT":
+      return { ...state, user: null };
+    default:
+      return state;
+  }
+};
+
+
+const initialHomeState = {
+  newArrivals: [],
+  topSelling: [],
+  reviews: [],
+  homeData: null,
+  brands: [],
+};
+
+const homeReducer = (state = initialHomeState, action) => {
+  switch (action.type) {
     case "SET_NEW_ARRIVALS":
       return { ...state, newArrivals: action.payload };
     case "SET_TOP_SELLING":
@@ -25,29 +41,33 @@ const userReducer = (state = initialUserState, action) => {
       return { ...state, reviews: action.payload };
     case "SET_HOME_DATA":
       return { ...state, homeData: action.payload };
-    case "LOGOUT":
-      return { ...state, user: null };
+    case "SET_BRANDS":
+      return { ...state, brands: action.payload };
     default:
       return state;
   }
 };
 
+
 const rootReducer = combineReducers({
   user: userReducer,
+  home: homeReducer,       
   cart: cartReducer,
   products: productReducer,
 });
 
+
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["user", "cart"],
-  blacklist: ["newArrivals", "topSelling"],
+  whitelist: ["user", "cart"], 
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+
+const composeEnhancers =
+  window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 
 export const store = createStore(
   persistedReducer,
@@ -55,6 +75,3 @@ export const store = createStore(
 );
 
 export const persistor = persistStore(store);
-
-
-

@@ -3,14 +3,20 @@ import { SlidersHorizontal, ChevronRight } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import FilterSidebar from "./ShopSidebar";
 import { useDispatch, useSelector } from "react-redux";
+import { useParams, useNavigate } from "react-router-dom";
 import { listenToProducts, stopProductsListener } from "../redux/products/productActions";
 
 const Shop = () => {
- 
+  const { categoryName } = useParams();
+  const navigate = useNavigate();
+
   const dispatch = useDispatch();
   const { products, loading } = useSelector((state) => state.products);
 
-  const [activeCategory, setActiveCategory] = useState("all");
+  const activeCategory = categoryName || "all";
+
+  // const [activeCategory, setActiveCategory] = useState("all");
+  
   const [showMobileFilter, setShowMobileFilter] = useState(false);
 
   
@@ -25,6 +31,15 @@ const Shop = () => {
       dispatch(stopProductsListener());
     };
   }, [dispatch]);
+
+  const handleCategoryChange = (category) => {
+    if (category === "all") {
+      navigate("/shop");
+    } else {
+      navigate(`/shop/${category.toLowerCase()}`);
+    }
+    setShowMobileFilter(false); // Close mobile menu on select
+  };
 
  
   const filteredProducts =
@@ -62,7 +77,9 @@ const Shop = () => {
         <div className="flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-8">
           {/* Sidebar */}
           <aside className="hidden md:block w-full md:w-[295px] flex-shrink-0">
-            <FilterSidebar setActiveCategory={setActiveCategory} />
+            <FilterSidebar setActiveCategory={handleCategoryChange} 
+            activeCategory={activeCategory}
+            />
           </aside>
 
           {/* Main Content */}
@@ -108,7 +125,8 @@ const Shop = () => {
 
                   <FilterSidebar
                     isMobile
-                    setActiveCategory={setActiveCategory}
+                    setActiveCategory={handleCategoryChange}
+                    activeCategory={activeCategory}
                   />
                 </div>
               </div>

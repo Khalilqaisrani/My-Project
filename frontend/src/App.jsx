@@ -34,7 +34,6 @@ import Tutorial from "./pages/FooterPages/Tutorial";
 import Blog from "./pages/FooterPages/Blog";
 import PlaylistPage from "./pages/FooterPages/Playlist";
 import DetailPage from "./pages/ProductDetailPage/Productpages/Detailpage";
-
 import FaqsPage from "./pages/ProductDetailPage/FAQs";
 import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview";
 import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard";
@@ -49,6 +48,7 @@ const AppContent = () => {
     "/add-product",
     "/add-category",
   ].some((path) => location.pathname.startsWith(path));
+
   return (
     <>
       {!hideLayout && <Navbar />}
@@ -57,6 +57,7 @@ const AppContent = () => {
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/shop/:categoryName" element={<Shop />} />
         <Route path="/new-arrivals" element={<NewArrivals />} />
         <Route path="/on-sale" element={<OnSale />} />
         <Route path="/brands" element={<Brands />} />

@@ -1,3 +1,4 @@
+
 import {
   PRODUCTS_LOADING,
   PRODUCTS_SUCCESS,
@@ -6,6 +7,7 @@ import {
 
 const initialState = {
   products: [],
+  brands: [],
   loading: true,
   error: null,
 };

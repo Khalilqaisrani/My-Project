@@ -1,15 +1,11 @@
 import { useState, useEffect } from "react";
 import { ChevronRight, ChevronDown, Filter } from "lucide-react";
 import ProductCard from "../components/ProductCard";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  listenToProducts,
-  stopProductsListener,
-} from "../redux/products/productActions";
+import { useSelector } from "react-redux";
 
 const NewArrivals = () => {
-  const dispatch = useDispatch();
-  const { products, loading } = useSelector((state) => state.products);
+ 
+  const { newArrivals } = useSelector((state) => state.home);
 
   const [sortBy, setSortBy] = useState("Latest");
   const [showMobileFilter, setShowMobileFilter] = useState(false);
@@ -17,23 +13,18 @@ const NewArrivals = () => {
 
   const productsPerPage = 12;
 
-  useEffect(() => {
-    dispatch(listenToProducts());
+ 
+  const products = newArrivals || [];
 
-    return () => {
-      dispatch(stopProductsListener());
-    };
-  }, [dispatch]);
-
-  const newProducts = products.filter((p) => p.tag === "new");
-
-  const sortedProducts = [...newProducts].sort((a, b) => {
+  
+  const sortedProducts = [...products].sort((a, b) => {
     if (sortBy === "Price Low→High") return a.price - b.price;
     if (sortBy === "Price High→Low") return b.price - a.price;
-    if (sortBy === "Rating") return b.rating - a.rating;
-    return b.createdAt?.seconds - a.createdAt?.seconds;
+    if (sortBy === "Rating") return (b.rating || 0) - (a.rating || 0);
+    return (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
   });
 
+  
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
   const currentProducts = sortedProducts.slice(
@@ -81,7 +72,7 @@ const NewArrivals = () => {
             </button>
 
             <p className="text-sm text-gray-500">
-              Showing {currentProducts.length} of {newProducts.length} products
+              Showing {currentProducts.length} of {products.length} products
             </p>
           </div>
 
@@ -119,14 +110,16 @@ const NewArrivals = () => {
         )}
 
         {/* Products */}
-        {loading ? (
-          <p className="text-center text-gray-500 py-10">Loading products...</p>
+        {products.length === 0 ? (
+          <p className="text-center text-gray-500 py-10">
+            Loading products...
+          </p>
         ) : currentProducts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {currentProducts.map((product) => (
               <div key={product.id} className="relative">
                 <div className="absolute top-3 left-3 z-10 bg-black text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">
-                  {product.tag}
+                  {product.tag || "new"}
                 </div>
                 <ProductCard data={product} />
               </div>
@@ -167,7 +160,9 @@ const NewArrivals = () => {
             </div>
 
             <button
-              onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
+              onClick={() =>
+                setCurrentPage((p) => Math.min(p + 1, totalPages))
+              }
               className="px-4 py-2 border rounded text-sm"
             >
               Next

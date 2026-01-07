@@ -1,13 +1,14 @@
 import { ChevronRight, SlidersHorizontal, ChevronUp, Check } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { db, collection, getDocs } from "../firebase";
+import { useNavigate } from "react-router-dom"; // 🔥 Added import
 
 export default function FilterSidebar({ isMobile = false, setActiveCategory }) {
   const [categories, setCategories] = useState([]);
   const [dressStyles, setDressStyles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate(); // 🔥 Initialized navigate
 
-  // Fetch categories and dress styles from Firebase
   useEffect(() => {
     const fetchFilters = async () => {
       try {
@@ -15,11 +16,9 @@ export default function FilterSidebar({ isMobile = false, setActiveCategory }) {
         const snapshot = await getDocs(productsRef);
         const allProducts = snapshot.docs.map(doc => doc.data());
 
-        // Get unique categories
         const uniqueCategories = Array.from(new Set(allProducts.map(p => p.category)));
         setCategories(uniqueCategories);
 
-        // Optional: Get unique dress styles if stored in products (replace "style" with your field)
         const uniqueStyles = Array.from(new Set(allProducts.map(p => p.style).filter(Boolean)));
         setDressStyles(uniqueStyles);
 
@@ -32,6 +31,18 @@ export default function FilterSidebar({ isMobile = false, setActiveCategory }) {
 
     fetchFilters();
   }, []);
+
+  // 🔥 Created a handler to manage both state and routing
+  const handleCategoryClick = (category) => {
+    const catFormatted = category.toLowerCase();
+    setActiveCategory(catFormatted);
+    
+    if (catFormatted === "all") {
+      navigate("/shop");
+    } else {
+      navigate(`/shop/${catFormatted}`);
+    }
+  };
 
   if (loading) return <p className="text-gray-500">Loading filters...</p>;
 
@@ -56,7 +67,7 @@ export default function FilterSidebar({ isMobile = false, setActiveCategory }) {
               <div
                 key={item}
                 className="flex justify-between items-center text-[#00000099] cursor-pointer hover:text-black text-sm py-2"
-                onClick={() => setActiveCategory(item.toLowerCase())}
+                onClick={() => handleCategoryClick(item)} // 🔥 Updated onClick
               >
                 {item}
                 <ChevronRight size={16} className="text-[#00000066]" />
