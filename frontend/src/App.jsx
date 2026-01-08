@@ -16,7 +16,6 @@ import { store, persistor } from "./redux/store";
 import Signup from "./Auth/Sign Up/Signup";
 import Login from "./Auth/Login/Login";
 import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
-
 import Cart from "./pages/Cart/Cart";
 import About from "./pages/FooterPages/About";
 import Features from "./pages/FooterPages/Features";
@@ -92,7 +91,7 @@ const AppContent = () => {
         <Route path="/faqspage" element={<FaqsPage />} />
         <Route path="/productreview" element={<ProductReview />} />
         <Route path="/reviewcard" element={<ReviewCard />} />
-        <Route path="productdetail/" element={<ProductDetail />} />
+        <Route path="/productdetail" element={<ProductDetail />} />
         <Route path="/product/:id" element={<DetailPage />} />
         <Route path="/category/:categoryName" element={<CasualProducts />} />
       </Routes>

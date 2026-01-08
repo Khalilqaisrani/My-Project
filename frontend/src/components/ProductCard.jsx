@@ -1,7 +1,9 @@
-import React from "react";
+import React  from "react";
 import StarRating from "./StarRating";
+import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ data }) => {
+  const navigate = useNavigate();
   if (!data) return null;
 
   const name = data.title || data.name;
@@ -13,8 +15,12 @@ const ProductCard = ({ data }) => {
       ? `-${Math.round(((oldPrice - price) / oldPrice) * 100)}%`
       : null;
 
+    const handleClick = () => {
+      navigate(`/product/${data.id}`);
+    }  
+
   return (
-    <div className="flex flex-col gap-3 min-w-[200px] md:min-w-full snap-start">
+    <div onClick={handleClick} className="flex flex-col gap-3 min-w-[200px] md:min-w-full snap-start">
       <div className="bg-[#F0EEED] rounded-[20px] aspect-square overflow-hidden hover:scale-[1.02] transition-transform cursor-pointer">
         <img
           src={img}
