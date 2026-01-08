@@ -13,6 +13,24 @@ const Checkout = () => {
     CAN: "+1",
     AUS: "+61"
   };
+  const handleContinue = (e) => {
+  const form = e.target.closest('form') || e.target.closest('.grid').parentElement;
+  const inputs = form.querySelectorAll('input[required], textarea[required]');
+  
+  let allValid = true;
+  inputs.forEach(input => {
+    if (!input.value.trim()) {
+      allValid = false;
+      input.focus(); // Khali field par focus le jayega
+    }
+  });
+
+  if (allValid) {
+    handleOpenModal();
+  } else {
+    alert("Please fill all required fields before continuing.");
+  }
+};
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -41,63 +59,94 @@ const Checkout = () => {
           </nav>
 
           <h2 className="text-2xl font-bold mb-6">Shipping Address</h2>
-          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <div>
-              <label className="block text-sm font-semibold mb-2">First Name*</label>
-              <input type="text" placeholder="Divyansh" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold mb-2">Last Name*</label>
-              <input type="text" placeholder="Agarwal" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold mb-2">Email*</label>
-              <input type="email" placeholder="divyansh@webyansh.com" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold mb-2">Phone number*</label>
-              <div className="flex border rounded-lg bg-gray-50 overflow-hidden">
-                <select 
-                  onChange={handleCountryChange}
-                  className="bg-transparent p-3 border-r outline-none text-sm max-w-20 cursor-pointer"
-                >
-                  <option value="IND">IND</option>
-                  <option value="PAK">PAK</option>
-                  <option value="USA">USA</option>
-                  <option value="UAE">UAE</option>
-                  <option value="UK">UK</option>
-                  <option value="CAN">CAN</option>
-                  <option value="AUS">AUS</option>
-                </select>
-                <input 
-                  type="text" 
-                  value={countryCode + " "} 
-                  onChange={(e) => setCountryCode(e.target.value)}
-                  className="w-full p-3 bg-transparent outline-none" 
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-4 md:col-span-2">
-              <div className="col-span-1">
-                <label className="block text-sm font-semibold mb-2">City*</label>
-                <input type="text" placeholder="Bangalore" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
-              </div>
-              <div className="col-span-1">
-                <label className="block text-sm font-semibold mb-2">State*</label>
-                <input type="text" placeholder="Karnataka" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
-              </div>
-              <div className="col-span-1">
-                <label className="block text-sm font-semibold mb-2">Zip Code*</label>
-                <input type="text" placeholder="560021" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
-              </div>
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-semibold mb-2">Description*</label>
-              <textarea placeholder="Enter a description..." className="w-full p-3 border rounded-lg bg-gray-50 h-32 outline-none resize-none"></textarea>
-            </div>
-          </div>
-
+          <div>
+    <label className="block text-sm font-semibold mb-2">First Name*</label>
+    <input 
+      type="text" 
+      required 
+      onBlur={(e) => !e.target.value && e.target.focus()} 
+      placeholder="Divyansh" 
+      className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+    />
+  </div>
+  <div>
+    <label className="block text-sm font-semibold mb-2">Last Name*</label>
+    <input 
+      type="text" 
+      required 
+      onBlur={(e) => !e.target.value && e.target.focus()} 
+      placeholder="Agarwal" 
+      className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+    />
+  </div>
+  <div>
+    <label className="block text-sm font-semibold mb-2">Email*</label>
+    <input 
+      type="email" 
+      required 
+      onBlur={(e) => !e.target.value && e.target.focus()} 
+      placeholder="divyansh@webyansh.com" 
+      className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+    />
+  </div>
+  <div>
+    <label className="block text-sm font-semibold mb-2">Phone number*</label>
+    <div className="flex border rounded-lg bg-gray-50 overflow-hidden">
+      <select 
+        onChange={handleCountryChange}
+        className="bg-transparent p-3 border-r outline-none text-sm max-w-20 cursor-pointer"
+      >
+        <option value="IND">IND</option>
+        <option value="PAK">PAK</option>
+        <option value="USA">USA</option>
+        <option value="UAE">UAE</option>
+        <option value="UK">UK</option>
+        <option value="CAN">CAN</option>
+        <option value="AUS">AUS</option>
+      </select>
+      <input 
+        type="text" 
+        required 
+        onBlur={(e) => !e.target.value.trim() && e.target.focus()} 
+        value={countryCode + " "} 
+        onChange={(e) => setCountryCode(e.target.value)}
+        className="w-full p-3 bg-transparent outline-none" 
+      />
+    </div>
+  </div>
+  <div className="grid grid-cols-3 gap-4 md:col-span-2">
+    <div className="col-span-1">
+      <label className="block text-sm font-semibold mb-2">City*</label>
+      <input 
+        type="text" 
+        required 
+        onBlur={(e) => !e.target.value && e.target.focus()} 
+        placeholder="Bangalore" 
+        className="w-full p-3 border rounded-lg bg-gray-50 outline-none" 
+      />
+    </div>
+    <div className="col-span-1">
+      <label className="block text-sm font-semibold mb-2">State*</label>
+      <input 
+        type="text" 
+        required 
+        onBlur={(e) => !e.target.value && e.target.focus()} 
+        placeholder="Karnataka" 
+        className="w-full p-3 border rounded-lg bg-gray-50 outline-none" 
+      />
+    </div>
+    <div className="col-span-1">
+      <label className="block text-sm font-semibold mb-2">Zip Code*</label>
+      <input 
+        type="text" 
+        required 
+        onBlur={(e) => !e.target.value && e.target.focus()} 
+        placeholder="560021" 
+        className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
+      </div>
+     </div>
+     </div>
           <h2 className="text-xl font-bold mb-4">Shipping Method</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <label className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-black transition-all">
@@ -171,9 +220,12 @@ const Checkout = () => {
             <span className="text-2xl font-black">$2213.00</span>
           </div>
 
-          <button 
-            onClick={handleOpenModal}
-            className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition shadow-lg active:scale-95">Continue to Payment</button>
+       <button 
+  onClick={handleContinue}
+  className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition shadow-lg active:scale-95"
+>
+  Continue to Payment
+</button>
         </div>
 
       </div>
