@@ -6,9 +6,6 @@ import { db } from "../../../firebase";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
 import { SlidersHorizontal } from "lucide-react";
 
-
-
-
 const FaqItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (

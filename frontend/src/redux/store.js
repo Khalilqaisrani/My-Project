@@ -7,7 +7,7 @@ const initialState = {
   topSelling: [],
   reviews: [],
   homeData: null,
-  items: [], // Cart items yahan manage honge
+  items: [], 
 };
 const reducer = (state = initialState, action) => {
   switch (action.type) {
@@ -17,7 +17,7 @@ const reducer = (state = initialState, action) => {
     case 'SET_REVIEWS': return { ...state, reviews: action.payload };
     case 'SET_HOME_DATA': return { ...state, homeData: action.payload };
     case 'LOGOUT': return { ...state, user: null };
-    // --- Cart Cases ---
+
     case 'SET_CART_ITEMS':
       return { ...state, items: action.payload };
     case 'INCREMENT_QTY':
