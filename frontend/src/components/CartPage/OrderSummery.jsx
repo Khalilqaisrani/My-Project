@@ -1,6 +1,8 @@
 import { useSelector } from "react-redux";
 import Vector from '../../assets/Vector.png'
+import { useNavigate } from 'react-router-dom'; // 1. Import hook
 const OrderSummary = () => {
+  const navigate = useNavigate();
   const items = useSelector(state => state.cart.items);
   const subtotal = items.reduce(
     (acc, item) => acc + item.price * item.qty,
@@ -46,10 +48,7 @@ const OrderSummary = () => {
         </div>
         <button className="px-4 bg-black rounded-3xl text-white ">Apply</button>
       </div>
-
-      <button className="w-full bg-black text-white py-3 rounded-3xl">
-        Go to Checkout →
-      </button>
+      <button onClick={() => navigate('/shiping')} className="w-full bg-black text-white py-3 rounded-3xl">Go to Checkout →</button>
     </div>
   );
 };

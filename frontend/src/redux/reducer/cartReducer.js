@@ -1,13 +1,16 @@
 
 import cartData from "../../components/Data/cartData";
+
 const initialState = {
   items: cartData,
 };
 
+// Action types
 const INCREMENT_QTY = "INCREMENT_QTY";
 const DECREMENT_QTY = "DECREMENT_QTY";
 const REMOVE_ITEM = "REMOVE_ITEM";
 
+// Action creators
 export const incrementQty = (id) => ({
   type: INCREMENT_QTY,
   payload: id,
@@ -23,6 +26,7 @@ export const removeItem = (id) => ({
   payload: id,
 });
 
+// Reducer
 export default function cartReducer(state = initialState, action) {
   switch (action.type) {
     case INCREMENT_QTY: {
