@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from "react";
-import tshirt1 from "../../../assets/tshirt-1.png";
-import tshirt2 from "../../../assets/tshirt-2.png";
-import tshirt3 from "../../../assets/tshirt-3.png";
-import Frame31 from "../../../assets/Frame 31.png";
-import Frame33 from "../../../assets/Frame 33.png";
-import Frame34 from "../../../assets/Frame 34.png";
-import Frame38 from "../../../assets/Frame 38.png";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { doc, getDoc, collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../../../firebase";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
+import { SlidersHorizontal } from "lucide-react";
 
 const FaqItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,60 +29,143 @@ const FaqItem = ({ question, answer }) => {
 };
 
 export default function DetailPage() {
-  const colors = [
-    { name: "Black", value: "#000000" },
-    { name: "Green", value: "#15803d" },
-    { name: "Blue", value: "#1e3a8a" },
-  ];
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const products = [
-    { id: 1, title: "Polo with Contrast Trims", price: 212, oldPrice: null, rating: 4.5, reviews: "4.5/5", discount: "-20%", img: Frame31 },
-    { id: 2, title: "Gradient Graphic T-shirt", price: 145, oldPrice: null, rating: 4.0, reviews: "3.5/5", discount: null, img: Frame33 },
-    { id: 3, title: "Polo with Tipping Details", price: 180, oldPrice: null, rating: 4.5, reviews: "4.5/5", discount: null, img: Frame34 },
-    { id: 4, title: "Black Striped T-shirt", price: 120, oldPrice: 160, rating: 5.0, reviews: "5.0/5", discount: "-30%", img: Frame38 },
-  ];
+  const [product, setProduct] = useState({
+    images: [],
+    colors: [],
+    features: [],
+    title: "",
+    price: "",
+    description: "",
+    rating: 0
+  });
 
-  const productDetailData = {
-   title: "One Life Graphic T-Shirt",
-    description: "Upgrade your casual wardrobe with our signature 'One Life' Graphic T-Shirt. This tee is designed for those who appreciate a blend of modern street style and effortless comfort. Whether you're heading out for a casual meet-up or just relaxing, its bold typography and minimalist design make it a versatile staple for any season.",
-    longDescription: "Crafted from 100% premium combed cotton, this fabric is exceptionally soft and breathable, ensuring you stay comfortable all day long. The high-quality graphic print is engineered to withstand multiple washes without fading or cracking. Featuring a relaxed fit and reinforced stitching, this t-shirt offers durability that matches its timeless style.",
-    blueDisclaimer: "*Limited Edition Design — Only available for a short time.",
-    features: [
-      "100% Premium Combed Cotton",
-      "Breathable & Lightweight Fabric",
-      "High-Definition Graphic Print",
-      "Reinforced Neck & Shoulder Seams",
-      "Pre-shrunk for a Perfect Fit",
-      "Machine Washable & Fade Resistant"
-    ]
-  }
-
-  const faqData = [
-    { question: "What is the delivery time for my order?", answer: "Standard delivery typically takes 3-5 business days. Express shipping options are also available at checkout." },
-    { question: "How can I track my package?", answer: "Once your order is shipped, you will receive an email with a tracking link to monitor your package in real-time." },
-    { question: "What is your return policy?", answer: "We offer a 30-day return policy for all unworn and unwashed items with original tags attached." },
-    { question: "Do you offer international shipping?", answer: "Yes, we ship to over 50 countries worldwide. Shipping costs and delivery times vary by location." },
-  ];
-
-  const images = [tshirt3, tshirt1, tshirt2];
-  const [activeImage, setActiveImage] = useState(images[0]);
-  const [selectedColor, setSelectedColor] = useState(colors[0].value);
+  const [reviewsList, setReviewsList] = useState([]);
+  const [faqData, setFaqData] = useState([]);
+  const [activeImage, setActiveImage] = useState(null);
+  const [selectedColor, setSelectedColor] = useState("");
+  const [selectedSize, setSelectedSize] = useState("Medium");
   const [qty, setQty] = useState(1);
   const [activeTab, setActiveTab] = useState("reviews");
   const [showModal, setShowModal] = useState(false);
+  const [relatedProducts, setRelatedProducts] = useState([]);
 
-  const [reviewsList, setReviewsList] = useState([
-    { name: "Samantha D.", date: "August 14, 2023", heading: "Great quality & fit.", rating: 5, text: "I absolutely love this t-shirt! The design is unique and the fabric feels so comfortable." },
-    { name: "Alex M.", date: "August 15, 2023", heading: "Perfect for daily wear.", rating: 4, text: "The fit is perfect and it looks even better in person." },
-    { name: "Ethan R.", date: "August 16, 2023", heading: "Loved the fabric feel.", rating: 5, text: "As a fellow designer, I appreciate the attention to detail. It's become my favorite go-to shirt." },
-    { name: "Olivia P.", date: "August 17, 2023", heading: "Stylish and comfortable.", rating: 5, text: "Top notch quality. Highly recommended!" },
-    { name: "Liam K.", date: "August 18, 2023", heading: "Value for money.", rating: 4, text: "Great price for such a premium feel." },
-    { name: "Ava H.", date: "August 19, 2023", heading: "Highly recommended.", rating: 5, text: "Will definitely buy again in different colors." },
-  ]);
+
+  const defaultColors = [
+    { name: "Black", value: "#000000" },
+    { name: "White", value: "#314F4A" },
+    { name: "Red", value: "#31344F" },
+  ];
+
+  useEffect(() => {
+    if (!id) return;
+
+    const fetchProduct = async () => {
+      try {
+        const docRef = doc(db, "products", id);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          const imagesArray = Array.isArray(data.images) ? data.images : data.image ? [data.image] : [];
+          setProduct({
+            ...data,
+            images: imagesArray,
+            colors: Array.isArray(data.colors) ? data.colors : [],
+            features: Array.isArray(data.features) ? data.features : [],
+          });
+          if (imagesArray.length > 0) setActiveImage(imagesArray[0]);
+          if (data.colors && data.colors.length > 0) setSelectedColor(data.colors[0].value);
+        }
+      } catch (err) {
+        console.error("Error fetching product:", err);
+      }
+    };
+
+    const fetchReviews = async () => {
+      try {
+        const q = query(collection(db, "reviews"), where("productId", "==", id));
+        const snapshot = await getDocs(q);
+        const fetchedReviews = snapshot.docs.map(doc => doc.data());
+        if (fetchedReviews.length === 0) {
+          setReviewsList([
+            { name: "Samantha D.", date: "August 14, 2023", heading: "Great quality & fit.", rating: 5, text: "I absolutely love this t-shirt! The design is unique and the fabric feels so comfortable." },
+            { name: "Alex M.", date: "August 15, 2023", heading: "Perfect for daily wear.", rating: 4, text: "The fit is perfect and it looks even better in person." },
+            { name: "Ethan R.", date: "August 16, 2023", heading: "Loved the fabric feel.", rating: 5, text: "As a fellow designer, I appreciate the attention to detail." },
+            { name: "Olivia P.", date: "August 17, 2023", heading: "Stylish and comfortable.", rating: 5, text: "Top notch quality. Highly recommended!" },
+            { name: "Liam K.", date: "August 18, 2023", heading: "Value for money.", rating: 4, text: "Great price for such a premium feel." },
+            { name: "Ava H.", date: "August 19, 2023", heading: "Highly recommended.", rating: 5, text: "Will definitely buy again in different colors." }
+          ]);
+        } else {
+          setReviewsList(fetchedReviews);
+        }
+      } catch (err) { console.error(err); }
+    };
+
+    const fetchFaqs = async () => {
+      try {
+        const snapshot = await getDocs(collection(db, "faqs"));
+        const fetchedFaqs = snapshot.docs.map(doc => doc.data());
+        if (fetchedFaqs.length === 0) {
+          setFaqData([
+            { question: "What is the delivery time for my order?", answer: "Standard delivery typically takes 3-5 business days." },
+            { question: "How can I track my package?", answer: "Once your order is shipped, you will receive an email with a tracking link." },
+            { question: "What is your return policy?", answer: "We offer a 30-day return policy for all unworn items." },
+            { question: "Do you offer international shipping?", answer: "Yes, we ship to over 50 countries worldwide." },
+          ]);
+        } else { setFaqData(fetchedFaqs); }
+      } catch (err) { console.error(err); }
+    };
+
+    const fetchRelatedProducts = async () => {
+      try {
+        const snapshot = await getDocs(collection(db, "products"));
+        const products = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data(),
+          images: Array.isArray(doc.data().images) ? doc.data().images : [doc.data().image]
+        }));
+        setRelatedProducts(products.filter(p => p.id !== id).slice(0, 4));
+      } catch (err) { console.error(err); }
+    };
+
+    fetchProduct();
+    fetchReviews();
+    fetchFaqs();
+    fetchRelatedProducts();
+    window.scrollTo(0, 0);
+  }, [id]);
+
+  const handleAddToCart = () => {
+    const cartItem = {
+      id: `${id}-${selectedSize}-${selectedColor}`,
+      productId: id,
+      title: product.title,
+      name: product.title,
+      price: product.price,
+      image: activeImage || product.images[0],
+      color: selectedColor,
+      size: selectedSize,
+      quantity: qty
+    };
+
+    dispatch(addToCart(cartItem));
+
+    navigate("/cart");
+  };
+
+  if (!product.title && !product.images.length) return <p className="text-center py-20 font-bold">
+    Loading Product Details...</p>;
 
   const handleAddReview = (newReview) => {
     const formattedReview = {
-      name: newReview.name, date: newReview.date, heading: newReview.title, rating: newReview.rating, text: newReview.comment
+      name: newReview.name,
+      date: new Date().toLocaleDateString(),
+      heading: newReview.title,
+      rating: newReview.rating,
+      text: newReview.comment
     };
     setReviewsList([formattedReview, ...reviewsList]);
   };
@@ -93,41 +174,51 @@ export default function DetailPage() {
     <div className="max-w-7xl mx-auto px-4 py-6 md:py-10 relative">
       {showModal && <ReviewCard onClose={() => setShowModal(false)} onSubmit={handleAddReview} />}
 
-      <p className="text-sm text-gray-400 mb-6">Home / Shop / Men / T-shirts</p>
+      <p className="text-sm text-gray-400 mb-6">
+        <Link to="/" className="hover:text-black">Home</Link> /{" "}
+        <Link to="/shop" className="hover:text-black">Shop</Link> /{" "}
+        <Link to="/category/men" className="hover:text-black">Men</Link>
+      </p>
+
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
         <div className="flex flex-col-reverse md:flex-row gap-4">
           <div className="flex flex-row md:flex-col gap-3 overflow-x-auto md:overflow-visible">
-            {images.map((img, index) => (
+            {product.images?.map((image, index) => (
               <img
-                key={index} src={img} onClick={() => setActiveImage(img)}
-                className={`w-24 h-24 md:w-40 md:h-40 rounded-xl border object-cover cursor-pointer flex-shrink-0 ${activeImage === img ? "border-black" : "border-gray-300"}`}
-                alt={`tshirt-${index + 1}`}
+                key={index}
+                src={image}
+                onClick={() => setActiveImage(image)}
+                className={`w-24 h-24 md:w-40 md:h-40 rounded-xl border object-cover cursor-pointer flex-shrink-0 ${activeImage === image ? "border-black" : "border-gray-300"}`}
+                alt={`thumb-${index}`}
               />
             ))}
           </div>
           <div className="flex-1">
-            <img src={activeImage} className="w-full h-[350px] md:h-[540px] object-contain bg-[#F0EEED] rounded-2xl" alt="product" />
+            <img src={activeImage || product.images?.[0]} className="w-full h-[350px] md:h-[540px] object-contain bg-[#F0EEED] rounded-2xl" alt="product" />
           </div>
         </div>
 
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold mb-2 uppercase">ONE LIFE GRAPHIC T-SHIRT</h1>
+          <h1 className="text-2xl md:text-3xl font-bold mb-2 uppercase">{product.title}</h1>
           <div className="flex items-center gap-2 mb-4">
-            <div className="text-yellow-400">★★★★★</div>
-            <span className="text-sm text-gray-500">4.8/5</span>
+            <div className="text-yellow-400">{"★".repeat(Math.floor(product.rating || 5))}</div>
+            <span className="text-sm text-gray-500">{(product.rating || 4.8).toFixed(1)}/5</span>
           </div>
+
           <div className="flex items-center gap-4 mb-4">
-            <span className="text-2xl font-bold">$260</span>
-            <span className="text-2xl line-through text-gray-400">$300</span>
-            <span className="bg-red-100 text-red-500 px-3 py-1 rounded-full text-xs font-medium">-40%</span>
+            <span className="text-2xl font-bold">${product.price}</span>
+            {product.oldPrice && <span className="text-2xl line-through text-gray-400 ml-2">${product.oldPrice}</span>}
+            {product.discount && <span className="bg-red-100 text-red-500 px-3 py-1 rounded-full text-xs font-medium ml-2">{product.discount}</span>}
           </div>
-          <p className="text-gray-500 mb-6 text-sm md:text-base">This graphic t-shirt which is perfect for any occasion. Crafted from a soft and breathable fabric, it offers superior comfort and style.</p>
+          <p className="text-gray-500 mb-6 text-sm md:text-base">{product.description}</p>
+
           <p className="font-medium mb-3">Select Colour</p>
           <div className="flex gap-4 mb-6">
-            {colors.map((color) => (
+            {(product.colors?.length > 0 ? product.colors : defaultColors).map((color) => (
               <button
-                key={color.name} onClick={() => setSelectedColor(color.value)}
+                key={color.name}
+                onClick={() => setSelectedColor(color.value)}
                 className={`w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center ${selectedColor === color.value ? "ring-2 ring-black ring-offset-2" : ""}`}
                 style={{ backgroundColor: color.value }}
               >
@@ -135,21 +226,33 @@ export default function DetailPage() {
               </button>
             ))}
           </div>
+
           <div className="mb-6">
             <p className="font-medium mb-3">Choose Size</p>
             <div className="flex flex-wrap gap-3">
               {["Small", "Medium", "Large", "X-Large"].map((s) => (
-                <button key={s} className="px-5 py-2 md:px-6 md:py-3 rounded-full border text-sm bg-[#F0EEED] text-gray-600 hover:bg-black hover:text-white transition">{s}</button>
+                <button
+                  key={s}
+                  onClick={() => setSelectedSize(s)}
+                  className={`px-5 py-2 md:px-6 md:py-3 rounded-full border text-sm transition 
+                  ${selectedSize === s ? "bg-black text-white" : "bg-[#F0EEED] text-gray-600 hover:bg-gray-200"}`}>
+                  {s}
+                </button>
               ))}
             </div>
           </div>
+
           <div className="flex gap-4 items-center">
             <div className="flex items-center justify-between w-32 md:w-40 bg-[#F0EEED] rounded-full px-4 py-2 md:py-3">
-              <button className="text-xl" onClick={() => setQty(qty > 1 ? qty - 1 : 1)}>-</button>
+              <button className="text-xl" onClick={() => setQty(qty > 1 ? qty - 1 : 1)}>−</button>
               <span className="font-medium">{qty}</span>
               <button className="text-xl" onClick={() => setQty(qty + 1)}>+</button>
             </div>
-            <button className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium">Add to Cart</button>
+            <button
+              onClick={() => navigate("/Cart")}
+              className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition">
+              Add to Cart
+            </button>
           </div>
         </div>
       </div>
@@ -158,94 +261,94 @@ export default function DetailPage() {
         <div className="flex justify-between md:justify-around text-xs md:text-sm font-medium">
           {["details", "reviews", "faqs"].map((tab) => (
             <button
-              key={tab} onClick={() => setActiveTab(tab)}
-              className={`pb-4 capitalize whitespace-nowrap ${activeTab === tab ? "border-b-2 border-black text-black" : "text-gray-400"}`}
-            >
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-4 capitalize whitespace-nowrap ${activeTab === tab ?
+                "border-b-2 border-black text-black" : "text-gray-400"}`}>
               {tab === "details" ? "Product Details" : tab === "reviews" ? "Rating & Reviews" : "FAQs"}
             </button>
           ))}
         </div>
       </div>
 
-      {activeTab === "details" && (
-        <div className="mt-10 animate-fadeIn">
-          <div className="w-full border-[2px] border-black bg-white shadow-md">
-            <div className="p-6 md:p-12 font-sans text-gray-900">
-              <div className="mb-10">
-                <h1 className="text-3xl md:text-5xl font-black leading-none uppercase tracking-tighter mb-8">{productDetailData.title}</h1>
-                <div className="space-y-6">
-                  <p className="text-lg md:text-xl text-gray-600 leading-relaxed font-normal">{productDetailData.description}</p>
-                  <p className="text-lg md:text-xl text-gray-600 leading-relaxed font-normal">{productDetailData.longDescription}</p>
-                  <div className="h-[2px] w-16 bg-blue-600 my-4"></div>
-                  <p className="text-blue-600 italic font-bold text-sm tracking-wide">{productDetailData.blueDisclaimer}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-5 pt-10 border-t-[3px] border-black">
-                {productDetailData.features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-4">
-                    <div className="w-2 h-2 bg-black shrink-0"></div>
-                    <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-black">{feature}</span>
+      <div className="mt-10">
+        {activeTab === "details" && (
+          <div className="animate-fadeIn">
+            <div className="w-full border-[2px] border-black bg-white shadow-md p-6 md:p-12">
+              <h1 className="text-3xl md:text-5xl font-black mb-8 uppercase tracking-tighter">{product.title}</h1>
+              <p className="text-lg text-gray-600 mb-6">{product.description}</p>
+              <p className="text-lg text-gray-600 mb-10">{product.longDescription || "Crafted from premium heavy-weight cotton, this piece features a modern silhouette designed for everyday versatility."}</p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-10 border-t-[3px] border-black">
+                {product.features?.map((f, i) => (
+                  <div key={i} className="flex items-center gap-4">
+                    <div className="w-2 h-2 bg-black"></div>
+                    <span className="text-xs font-bold uppercase tracking-widest">{f}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {activeTab === "reviews" && (
-        <>
-          <div className="mt-10 flex items-center justify-between gap-4">
-            <h2 className="text-lg md:text-xl font-bold">All Reviews <span className="text-gray-400 text-sm font-normal">({reviewsList.length})</span></h2>
-            <div className="flex items-center gap-2">
-              <button className="w-10 h-10 rounded-full bg-[#F0EEED] flex items-center justify-center">☰</button>
-              <select className="hidden md:block bg-[#F0EEED] border-none rounded-full px-4 py-2 text-sm"><option>Latest</option><option>Oldest</option></select>
-              <button onClick={() => setShowModal(true)} className="bg-black text-white px-5 py-2 rounded-full text-sm hover:bg-gray-800 transition">Write a Review</button>
+        {activeTab === "reviews" && (
+          <>
+            <div className="flex items-center justify-between gap-4 mb-8">
+              <h2 className="text-lg md:text-xl font-bold">All Reviews <span className="text-gray-400 text-sm font-normal">({reviewsList.length})</span></h2>
+              <div className="flex items-center gap-2">
+
+                <button className="w-10 h-10 rounded-full bg-[#F0EEED] flex items-center justify-center">
+                  <SlidersHorizontal size={20} />
+                </button>
+                <select className="hidden md:block bg-[#F0EEED] border-none rounded-full px-4 py-2 text-sm"><option>Latest</option></select>
+                <button onClick={() => setShowModal(true)} className="bg-black text-white px-5 py-2 rounded-full text-sm hover:bg-gray-800 transition">Write a Review</button>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+              {reviewsList.map((review, i) => (
+                <div key={i} className="border rounded-2xl p-5 md:p-6 relative">
+                  <div className="text-yellow-400 mb-2">{"★".repeat(Math.floor(review.rating || 5))}</div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="font-bold text-base md:text-lg">{review.name}</span>
+                    <div className="w-4 h-4 rounded-full bg-green-500 flex items-center justify-center">
+                      <svg width="8" height="6" viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4.33333 7.5L11 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </div>
+                  </div>
+                  <p className="text-gray-800 font-bold text-sm">"{review.heading}"</p>
+                  <p className="text-gray-500 text-sm mt-3 leading-relaxed">{review.text}</p>
+                  <p className="text-xs font-medium text-gray-400 mt-4">Posted on {review.date}</p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {activeTab === "faqs" && (
+          <div className="max-w-4xl mx-auto py-12">
+            <h2 className="text-3xl md:text-5xl font-black text-center mb-10 uppercase italic">Frequently Asked Questions</h2>
+            <div className="bg-white rounded-2xl border p-6 md:p-10 shadow-sm">
+              {faqData.map((item, index) => <FaqItem key={index} question={item.question} answer={item.answer} />)}
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-8">
-            {reviewsList.map((review, i) => (
-              <div key={i} className="border rounded-2xl p-5 md:p-6 relative">
-                <button className="absolute top-6 right-6 text-gray-400 hover:text-black"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-ellipsis"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg></button>
-                <div className="text-yellow-400 mb-2 text-lg md:text-xl">{"★".repeat(Math.floor(review.rating))}{review.rating % 1 !== 0 && "★"}</div>
-                <div className="flex items-center gap-1 mb-2">
-                  <span className="font-bold text-base md:text-lg">{review.name}</span>
-                  <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-green-500 flex items-center justify-center"><svg width="10" height="8" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 4.5L4.33333 7.5L11 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
-                </div>
-                <p className="text-gray-800 font-bold text-sm">"{review.heading}"</p>
-                <p className="text-gray-500 text-sm mt-3 leading-relaxed">{review.text}</p>
-                <p className="text-xs md:text-sm font-medium text-gray-400 mt-4">Posted on {review.date}</p>
-              </div>
-            ))}
-          </div>
-          <div className="flex justify-center mt-10"><button className="border border-gray-300 px-8 py-3 rounded-full text-sm font-medium hover:bg-black hover:text-white transition w-full md:w-auto">Load More Reviews</button></div>
-        </>
-      )}
-
-      {activeTab === "faqs" && (
-        <div className="max-w-4xl mx-auto px-4 py-12">
-          <h2 className="text-3xl md:text-5xl font-black text-center mb-10 uppercase italic">Frequently Asked Questions</h2>
-          <div className="bg-white rounded-2xl border p-6 md:p-10 shadow-sm">
-            {faqData.map((item, index) => (
-              <FaqItem key={index} question={item.question} answer={item.answer} />
-            ))}
-          </div>
-          <div className="mt-12 text-center">
-            <p className="text-gray-500 mb-4">Still have questions?</p>
-            <button className="bg-black text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800 transition">Customer Support</button>
-          </div>
-        </div>
-      )}
+        )}
+      </div>
 
       <div className="mt-20">
-        <h2 className="text-2xl md:text-4xl font-black text-center mb-10 uppercase">YOU MIGHT ALSO LIKE</h2>
+        <h2 className="text-2xl md:text-4xl font-black text-center mb-10 uppercase tracking-tighter italic">YOU MIGHT ALSO LIKE</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {products.map((item) => (
-            <div key={item.id} className="group cursor-pointer">
-              <div className="bg-[#F0EEED] rounded-2xl mb-4 overflow-hidden"><img src={item.img} alt={item.title} className="w-full h-auto group-hover:scale-105 transition duration-300" /></div>
+          {relatedProducts.map((item) => (
+            <div key={item.id} className="group cursor-pointer" onClick={() => navigate(`/product/${item.id}`)}>
+              <div className="bg-[#F0EEED] rounded-2xl mb-4 overflow-hidden">
+                <img src={item.images?.[0]} alt={item.title} className="w-full h-[200px] object-cover group-hover:scale-105 transition duration-300" />
+              </div>
               <h4 className="font-bold text-sm md:text-base mb-1 truncate">{item.title}</h4>
-              <div className="flex items-center gap-2 mb-1"><div className="text-yellow-400 text-xs md:text-sm">★★★★★</div><span className="text-xs text-gray-500">{item.reviews}</span></div>
-              <div className="flex items-center gap-2"><span className="text-lg font-bold">${item.price}</span>{item.oldPrice && <span className="line-through text-gray-400 font-bold">${item.oldPrice}</span>}{item.discount && <span className="text-red-500 bg-red-100 px-2 py-0.5 rounded-full text-xs font-medium">{item.discount}</span>}</div>
+              <div className="flex items-center gap-2 mb-1">
+                <div className="text-yellow-400 text-xs">★★★★★</div>
+                <span className="text-xs text-gray-500">{(item.rating || 4.5)}/5</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-lg font-bold">${item.price}</span>
+                {item.oldPrice && <span className="line-through text-gray-400 font-bold">${item.oldPrice}</span>}
+              </div>
             </div>
           ))}
         </div>
