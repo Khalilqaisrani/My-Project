@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams,Link } from "react-router-dom";
 import { SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import FilterSidebar from "../CategoryPage/FilterSidebar/FilterSidebar";
 import ProductGrid from "../CategoryPage/ProductGrid/ProductGrid";
@@ -39,7 +39,11 @@ export default function CasualProducts() {
 
       <main className="w-full max-w-[1240px] mt-[60px] px-4">
         <nav className="text-sm text-gray-500 mb-6">
-          Home / <span className="text-black font-medium">{currentTitle}</span>
+          <Link to="/" className="hover:text-black">
+            Home
+          </Link>
+          {" / "}
+          <span className="text-black font-medium">{currentTitle}</span>
         </nav>
         <div className="flex gap-8">
           <div className="hidden lg:block shrink-0">
