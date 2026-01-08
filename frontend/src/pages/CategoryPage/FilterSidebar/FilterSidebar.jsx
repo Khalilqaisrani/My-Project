@@ -9,7 +9,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
   const [selectedSize, setSelectedSize] = useState("");
   const [minPrice, setMinPrice] = useState(5);   
   const [maxPrice, setMaxPrice] = useState(200); 
-  // const [selectedType, setSelectedType] = useState("");
+  
   const [selectedStyle, setSelectedStyle] = useState("");
 
   const colorMap = {
@@ -36,7 +36,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
 
   const updateFilters = (newUpdate) => {
     const currentFilters = {
-      // type: selectedType,
+     
       style: selectedStyle,
       color: selectedColor,
       size: selectedSize,
@@ -97,7 +97,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
             <input
               type="range" min={PRICE_MIN} max={PRICE_MAX} value={minPrice}
               onChange={(e) => {
-                const val = Math.min(+e.target.value, maxPrice - 5); // 5$ gap
+                const val = Math.min(+e.target.value, maxPrice - 5); 
                 setMinPrice(val);
                 updateFilters({ minPrice: val });
               }}
@@ -106,7 +106,7 @@ export default function FilterSidebar({ isMobile = false, onApply }) {
             <input
               type="range" min={PRICE_MIN} max={PRICE_MAX} value={maxPrice}
               onChange={(e) => {
-                const val = Math.max(+e.target.value, minPrice + 5); // 5$ gap
+                const val = Math.max(+e.target.value, minPrice + 5); 
                 setMaxPrice(val);
                 updateFilters({ maxPrice: val });
               }}
