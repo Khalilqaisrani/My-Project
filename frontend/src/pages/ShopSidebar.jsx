@@ -1,13 +1,13 @@
 import { ChevronRight, SlidersHorizontal, ChevronUp, Check } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { db, collection, getDocs } from "../firebase";
-import { useNavigate } from "react-router-dom"; // 🔥 Added import
+import { useNavigate } from "react-router-dom";
 
 export default function FilterSidebar({ isMobile = false, setActiveCategory }) {
   const [categories, setCategories] = useState([]);
   const [dressStyles, setDressStyles] = useState([]);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate(); // 🔥 Initialized navigate
+  const navigate = useNavigate(); 
 
   useEffect(() => {
     const fetchFilters = async () => {
@@ -32,7 +32,7 @@ export default function FilterSidebar({ isMobile = false, setActiveCategory }) {
     fetchFilters();
   }, []);
 
-  // 🔥 Created a handler to manage both state and routing
+  
   const handleCategoryClick = (category) => {
     const catFormatted = category.toLowerCase();
     setActiveCategory(catFormatted);
@@ -67,7 +67,7 @@ export default function FilterSidebar({ isMobile = false, setActiveCategory }) {
               <div
                 key={item}
                 className="flex justify-between items-center text-[#00000099] cursor-pointer hover:text-black text-sm py-2"
-                onClick={() => handleCategoryClick(item)} // 🔥 Updated onClick
+                onClick={() => handleCategoryClick(item)} 
               >
                 {item}
                 <ChevronRight size={16} className="text-[#00000066]" />

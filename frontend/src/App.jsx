@@ -16,7 +16,8 @@ import { store, persistor } from "./redux/store";
 import Signup from "./Auth/Sign Up/Signup";
 import Login from "./Auth/Login/Login";
 import CasualProducts from "./pages/CasulaProducts/CasulaProducts";
-import Cart from "./pages/Cart";
+
+import Cart from "./pages/Cart/Cart";
 import About from "./pages/FooterPages/About";
 import Features from "./pages/FooterPages/Features";
 import Works from "./pages/FooterPages/Works";
@@ -38,6 +39,8 @@ import FaqsPage from "./pages/ProductDetailPage/FAQs";
 import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview";
 import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard";
 import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail";
+import Checkout from "./pages/Cart/Checkout";
+import PaymentModal from "./pages/Cart/PaymentModal";
 
 const AppContent = () => {
   const location = useLocation();
@@ -52,9 +55,10 @@ const AppContent = () => {
   return (
     <>
       {!hideLayout && <Navbar />}
-
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/shiping" element={<Checkout />} />
+        <Route path="/payment" element={<PaymentModal />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/:categoryName" element={<Shop />} />
