@@ -6,6 +6,9 @@ import { db } from "../../../firebase";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
 import { SlidersHorizontal } from "lucide-react";
 
+
+
+
 const FaqItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
@@ -153,7 +156,7 @@ export default function DetailPage() {
 
     dispatch(addToCart(cartItem));
 
-    navigate("/cart");
+    navigate("/Cart");
   };
 
   if (!product.title && !product.images.length) return <p className="text-center py-20 font-bold">
@@ -297,7 +300,7 @@ export default function DetailPage() {
               <div className="flex items-center gap-2">
 
                 <button className="w-10 h-10 rounded-full bg-[#F0EEED] flex items-center justify-center">
-                  <SlidersHorizontal size={20} />
+                  <SlidersHorizontal   size={20} /> 
                 </button>
                 <select className="hidden md:block bg-[#F0EEED] border-none rounded-full px-4 py-2 text-sm"><option>Latest</option></select>
                 <button onClick={() => setShowModal(true)} className="bg-black text-white px-5 py-2 rounded-full text-sm hover:bg-gray-800 transition">Write a Review</button>
@@ -336,7 +339,7 @@ export default function DetailPage() {
         <h2 className="text-2xl md:text-4xl font-black text-center mb-10 uppercase tracking-tighter italic">YOU MIGHT ALSO LIKE</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {relatedProducts.map((item) => (
-            <div key={item.id} className="group cursor-pointer" onClick={() => navigate(`/product/${item.id}`)}>
+            <div key={item.id} className="group cursor-pointer" onClick={() => navigate(`/productpages/${item.id}`)}>
               <div className="bg-[#F0EEED] rounded-2xl mb-4 overflow-hidden">
                 <img src={item.images?.[0]} alt={item.title} className="w-full h-[200px] object-cover group-hover:scale-105 transition duration-300" />
               </div>

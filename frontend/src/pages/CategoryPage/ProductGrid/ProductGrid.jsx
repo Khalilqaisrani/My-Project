@@ -70,7 +70,7 @@ export default function ProductGrid({ category = "casual", filters = {} }) {
           {currentItems.map(item => (
             <div
               key={item.id}
-              onClick={() => navigate(`/product/${item.id}`)}
+              onClick={() => navigate(`/productpages/${item.id}`)}
               className="bg-white rounded-[20px] cursor-pointer"
             >
               <div className="aspect-square bg-[#F0EEED] rounded-[20px] overflow-hidden mb-4">
