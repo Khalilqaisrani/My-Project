@@ -5,6 +5,7 @@ import { doc, getDoc, collection, getDocs, query, where } from "firebase/firesto
 import { db } from "../../../firebase";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
 import { SlidersHorizontal } from "lucide-react";
+import addToCart from "../../Cart/addToCart";
 
 const FaqItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -138,23 +139,23 @@ export default function DetailPage() {
     window.scrollTo(0, 0);
   }, [id]);
 
-  const handleAddToCart = () => {
-    const cartItem = {
-      id: `${id}-${selectedSize}-${selectedColor}`,
-      productId: id,
-      title: product.title,
-      name: product.title,
-      price: product.price,
-      image: activeImage || product.images[0],
-      color: selectedColor,
-      size: selectedSize,
-      quantity: qty
-    };
+  // const handleAddToCart = () => {
+  //   const cartItem = {
+  //     id: `${id}-${selectedSize}-${selectedColor}`,
+  //     productId: id,
+  //     title: product.title,
+  //     name: product.title,
+  //     price: product.price,
+  //     image: activeImage || product.images[0],
+  //     color: selectedColor,
+  //     size: selectedSize,
+  //     quantity: qty
+  //   };
 
-    dispatch(addToCart(cartItem));
+  //   dispatch(addToCart(cartItem));
 
-    navigate("/cart");
-  };
+  //   navigate("/cart");
+  // };
 
   if (!product.title && !product.images.length) return <p className="text-center py-20 font-bold">
     Loading Product Details...</p>;
@@ -248,11 +249,23 @@ export default function DetailPage() {
               <span className="font-medium">{qty}</span>
               <button className="text-xl" onClick={() => setQty(qty + 1)}>+</button>
             </div>
-            <button
+            {/* <button
               onClick={() => navigate("/Cart")}
               className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition">
               Add to Cart
-            </button>
+            </button> */}
+   <button
+  type="button"
+  onClick={async () => {
+    await addToCart(product);
+    navigate("/Cart");
+  }}
+  className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
+>
+  Add to Cart
+</button>
+
+
           </div>
         </div>
       </div>

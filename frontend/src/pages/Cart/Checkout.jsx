@@ -15,13 +15,13 @@ const Checkout = () => {
   };
   const handleContinue = (e) => {
   const form = e.target.closest('form') || e.target.closest('.grid').parentElement;
-  const inputs = form.querySelectorAll('input[required], textarea[required]');
+  const inputs = form.querySelectorAll('input[required]');
   
   let allValid = true;
   inputs.forEach(input => {
     if (!input.value.trim()) {
       allValid = false;
-      input.focus(); // Khali field par focus le jayega
+      input.focus(); 
     }
   });
 
@@ -95,8 +95,7 @@ const Checkout = () => {
     <div className="flex border rounded-lg bg-gray-50 overflow-hidden">
       <select 
         onChange={handleCountryChange}
-        className="bg-transparent p-3 border-r outline-none text-sm max-w-20 cursor-pointer"
-      >
+        className="bg-transparent p-3 border-r outline-none text-sm max-w-20 cursor-pointer">
         <option value="IND">IND</option>
         <option value="PAK">PAK</option>
         <option value="USA">USA</option>

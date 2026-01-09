@@ -7,19 +7,16 @@ import OrderSummary from "../../components/CartPage/OrderSummery";
 const Cart = () => {
   const dispatch = useDispatch();
   
-  // Pehle yahan state.cart.items tha, ab direct state.items hai
+ 
   const items = useSelector((state) => state.items || []);
 
   useEffect(() => {
-    // Firebase real-time connection
     const cartCollection = collection(db, "cart"); 
     const unsubscribe = onSnapshot(cartCollection, (snapshot) => {
       const cartData = snapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
       }));
-      
-      // Database se data milte hi store update karein
       dispatch({ type: 'SET_CART_ITEMS', payload: cartData });
     });
 
@@ -47,8 +44,6 @@ const Cart = () => {
             </div>
           )}
         </div>
-
-        {/* Note: OrderSummary ke andar bhi useSelector ko state.items par update karna hoga */}
         <OrderSummary />
       </div>
     </div>
