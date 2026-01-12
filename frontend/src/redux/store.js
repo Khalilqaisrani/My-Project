@@ -1,8 +1,5 @@
 
 
-
-
-
 import { createStore, combineReducers, applyMiddleware, compose } from "redux";
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
@@ -55,16 +52,12 @@ const homeReducer = (state = initialHomeState, action) => {
   }
 };
 
-
-
 const rootReducer = combineReducers({
   user: userReducer,
   home: homeReducer,
   cart: cartReducer,
   products: productReducer,
 });
-
-
 
 const persistConfig = {
   key: "root",

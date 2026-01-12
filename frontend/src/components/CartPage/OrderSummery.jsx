@@ -5,7 +5,6 @@ import { useNavigate } from 'react-router-dom';
 const OrderSummary = () => {
   const navigate = useNavigate();
   
-  // FIX: state.cart.items ki jagah ab direct state.items use hoga
   const items = useSelector(state => state.items || []);
 
   const subtotal = items.reduce(
@@ -14,7 +13,7 @@ const OrderSummary = () => {
   );
 
   const discount = subtotal * 0.2;
-  const delivery = subtotal > 0 ? 15 : 0; // Agar cart khali ho to delivery 0 dikhaye
+  const delivery = subtotal > 0 ? 15 : 0; 
   const total = subtotal - discount + delivery;
 
   return (
@@ -56,7 +55,7 @@ const OrderSummary = () => {
       <button 
         onClick={() => navigate('/shiping')} 
         className="w-full bg-black text-white py-3 rounded-3xl"
-        disabled={items.length === 0} // Cart khali ho to checkout disable rahay
+        disabled={items.length === 0} 
       >
         Go to Checkout →
       </button>
@@ -65,3 +64,7 @@ const OrderSummary = () => {
 };
 
 export default OrderSummary;
+
+
+
+

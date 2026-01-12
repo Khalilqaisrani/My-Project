@@ -1,13 +1,12 @@
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { db, collection, onSnapshot } from "../../firebase"; // Path check karlein
+import { db, collection, onSnapshot } from "../../firebase";
 import CartItem from "../../components/CartPage/CartItem";
 import OrderSummary from "../../components/CartPage/OrderSummery";
 
 const Cart = () => {
   const dispatch = useDispatch();
-  
- 
+
   const items = useSelector((state) => state.items || []);
 
   useEffect(() => {
@@ -51,6 +50,18 @@ const Cart = () => {
 };
 
 export default Cart;
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
