@@ -1,9 +1,24 @@
 import React, { useState } from 'react';
 import PaymentModal from './PaymentModal'; 
+import { useSelector } from 'react-redux'; 
+import { useNavigate } from 'react-router-dom';
 
 const Checkout = () => {
+  const user = useSelector((state) => state.user);
+  const navigate = useNavigate();
+
+
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
+  const [zipCode, setZipCode] = useState("");
+
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [countryCode, setCountryCode] = useState("+91");
+  const [countryCode, setCountryCode] = useState("+92");
+  
   const countryData = {
     IND: "+91",
     PAK: "+92",
@@ -33,12 +48,23 @@ const Checkout = () => {
 };
 
   const handleOpenModal = () => {
-    setIsModalOpen(true);
+
+    if (!firstName || !lastName || !email || !phone || !city || !state || !zipCode) {
+      alert("Please fill all required fields (*)");
+      return;
+    }
+
+    if (user) {
+      setIsModalOpen(true);
+    } else {
+      navigate("/login");
+    }
   };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
+
   const handleCountryChange = (e) => {
     const selected = e.target.value;
     setCountryCode(countryData[selected]);
@@ -159,18 +185,19 @@ const Checkout = () => {
               <span className="font-bold">$0</span>
             </label>
 
-           <label className="flex items-center justify-between p-4 border-2 border-gray-200 hover:border-black rounded-xl cursor-pointer bg-gray-50 transition-all duration-200">
-  <div className="flex items-center">
-    <input type="radio" name="shipping" defaultChecked className="w-4 h-4 text-black focus:ring-black" />
-    <div className="ml-3">
-      <p className="font-bold">Express Shipping</p>
-      <p className="text-sm text-gray-500">1-3 Days</p>
-    </div>
-  </div>
-  <span className="font-bold">$9</span>
-</label>
+            <label className="flex items-center justify-between p-4 border-2 border-gray-200 hover:border-black rounded-xl cursor-pointer bg-gray-50 transition-all duration-200">
+              <div className="flex items-center">
+                <input type="radio" name="shipping" defaultChecked className="w-4 h-4 text-black focus:ring-black" />
+                <div className="ml-3">
+                  <p className="font-bold">Express Shipping</p>
+                  <p className="text-sm text-gray-500">1-3 Days</p>
+                </div>
+              </div>
+              <span className="font-bold">$9</span>
+            </label>
           </div>
         </div>
+
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-fit">
           <h2 className="text-xl font-bold mb-6">Your Cart</h2>
           
@@ -178,7 +205,7 @@ const Checkout = () => {
             <div className="flex items-center gap-4">
               <div className="relative">
                 <div className="w-16 h-16 bg-gray-200 rounded-lg overflow-hidden">
-                  <img src="https://via.placeholder.com/100" className="object-cover w-full h-full" />
+                  <img src="https://via.placeholder.com/100" className="object-cover w-full h-full" alt="product" />
                 </div>
                 <span className="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">1</span>
               </div>
@@ -187,19 +214,6 @@ const Checkout = () => {
                 <p className="text-xs text-gray-500">Men's Black</p>
               </div>
               <p className="font-bold">$999.00</p>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <div className="w-16 h-16 bg-gray-200 rounded-lg overflow-hidden">
-                  <img src="https://via.placeholder.com/100" className="object-cover w-full h-full" />
-                </div>
-                <span className="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">1</span>
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-bold">Women Jacket</p>
-                <p className="text-xs text-gray-500">Women top</p>
-              </div>
-              <p className="font-bold">$1200.00</p>
             </div>
           </div>
 
@@ -226,7 +240,6 @@ const Checkout = () => {
   Continue to Payment
 </button>
         </div>
-
       </div>
     </div>
   );

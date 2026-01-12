@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import ProductCard from "../ProductCard";
+import { Link } from "react-router-dom"; // Link import kiya
 
 const ProductSection = ({ title, products = [] }) => {
   const [showAll, setShowAll] = useState(false);
@@ -17,7 +18,14 @@ const ProductSection = ({ title, products = [] }) => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {displayedProducts.length > 0 ? (
             displayedProducts.map((product) => (
-              <ProductCard key={product.id} data={product} />
+              /* --- Link Add Kiya --- */
+              <Link 
+                key={product.id} 
+                to={`/productpages/${product.id}`} 
+                className="block hover:no-underline"
+              >
+                <ProductCard data={product} />
+              </Link>
             ))
           ) : (
             <div className="col-span-4 text-center py-10 text-gray-400">
