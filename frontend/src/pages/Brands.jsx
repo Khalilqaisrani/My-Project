@@ -6,6 +6,8 @@ import { doc, getDoc } from "firebase/firestore";
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 const Brands = () => {
+  // const dispatch = useDispatch();
+  // const { brands } = useSelector((state) => state.home); 
   const [searchTerm, setSearchTerm] = useState("");
   const [brands, setBrands] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -57,7 +59,7 @@ const Brands = () => {
             <span>Home</span> <ChevronRight size={14} />{" "}
             <span className="text-black font-medium">Brands</span>
           </nav>
-          <h1 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter">
+          <h1 className="font-display text-4xl md:text-6xl font-bold uppercase tracking-tighter">
             Our Brands
           </h1>
         </div>

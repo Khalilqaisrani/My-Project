@@ -1,7 +1,9 @@
-import React from "react";
+import React  from "react";
 import StarRating from "./StarRating";
+import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ data }) => {
+  const navigate = useNavigate();
   if (!data) return null;
 
   const name = data.title || data.name;
@@ -13,8 +15,12 @@ const ProductCard = ({ data }) => {
       ? `-${Math.round(((oldPrice - price) / oldPrice) * 100)}%`
       : null;
 
+    const handleClick = () => {
+      navigate(`/product/${data.id}`);
+    }  
+
   return (
-    <div className="flex flex-col gap-3 min-w-[200px] md:min-w-full snap-start">
+    <div onClick={handleClick} className="flex flex-col gap-3 min-w-[200px] md:min-w-full snap-start">
       <div className="bg-[#F0EEED] rounded-[20px] aspect-square overflow-hidden hover:scale-[1.02] transition-transform cursor-pointer">
         <img
           src={img}
@@ -22,6 +28,7 @@ const ProductCard = ({ data }) => {
           className="w-full h-full object-cover mix-blend-multiply"
         />
       </div>
+
       <div className="flex flex-col gap-1">
         <h3 className="font-bold text-base md:text-lg truncate">{name}</h3>
         <StarRating rating={data.rating || 4.5} />
@@ -36,6 +43,11 @@ const ProductCard = ({ data }) => {
               <span className="bg-red-100 text-red-500 text-xs font-medium px-3 py-1 rounded-full">
                 {discount}
               </span>
+              {discount && (
+                <span className="bg-red-100 text-red-500 text-xs font-medium px-3 py-1 rounded-full">
+                  {discount}
+                </span>
+              )}
             </>
           )}
         </div>
@@ -45,3 +57,4 @@ const ProductCard = ({ data }) => {
 };
 
 export default ProductCard;
+
