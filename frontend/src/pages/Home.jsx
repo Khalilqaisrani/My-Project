@@ -6,8 +6,8 @@ import BrowseByStyle from "../components/sections/BrowseByStyle";
 import Reviews from "../components/sections/Reviews";
 
 const Home = () => {
-  const newArrivals = useSelector((state) => state.newArrivals) || [];
-  const topSelling = useSelector((state) => state.topSelling) || [];
+  const newArrivals = useSelector((state) => state.home.newArrivals) 
+  const topSelling = useSelector((state) => state.home.topSelling) 
 
   return (
     <div className="font-sans text-black bg-white min-h-screen">
