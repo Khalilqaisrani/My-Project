@@ -249,16 +249,11 @@ export default function DetailPage() {
               <span className="font-medium">{qty}</span>
               <button className="text-xl" onClick={() => setQty(qty + 1)}>+</button>
             </div>
-            {/* <button
-              onClick={() => navigate("/Cart")}
-              className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition">
-              Add to Cart
-            </button> */}
-   <button
-  type="button"
-  onClick={async () => {
-    await addToCart(product);
-    navigate("/Cart");
+            <button
+             type="button"
+             onClick={async () => {
+              await addToCart(product);
+        navigate("/Cart");
   }}
   className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
 >

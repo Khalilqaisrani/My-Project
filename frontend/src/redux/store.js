@@ -1,4 +1,4 @@
-import { createStore } from "redux";
+import { createStore, compose } from "redux";
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
@@ -8,7 +8,7 @@ const initialState = {
   topSelling: [],
   reviews: [],
   homeData: null,
-  items: [], // Cart items yahan manage honge
+  items: [], 
 };
 
 const reducer = (state = initialState, action) => {
@@ -55,10 +55,14 @@ const reducer = (state = initialState, action) => {
 const persistConfig = {
   key: "root",
   storage,
-  blacklist: ['newArrivals', 'topSelling'] 
+  whitelist: ["user", "items"], 
 };
 
 const persistedReducer = persistReducer(persistConfig, reducer);
+
+
+const composeEnhancers =
+  window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 
 export const store = createStore(
   persistedReducer,
@@ -66,3 +70,7 @@ export const store = createStore(
 );
 
 export const persistor = persistStore(store);
+
+
+
+
