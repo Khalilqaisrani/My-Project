@@ -1,9 +1,24 @@
 import React, { useState } from 'react';
 import PaymentModal from './PaymentModal'; 
+import { useSelector } from 'react-redux'; 
+import { useNavigate } from 'react-router-dom';
 
 const Checkout = () => {
+  const user = useSelector((state) => state.user);
+  const navigate = useNavigate();
+
+
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
+  const [zipCode, setZipCode] = useState("");
+
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [countryCode, setCountryCode] = useState("+91");
+  const [countryCode, setCountryCode] = useState("+92");
+  
   const countryData = {
     IND: "+91",
     PAK: "+92",
@@ -15,12 +30,23 @@ const Checkout = () => {
   };
 
   const handleOpenModal = () => {
-    setIsModalOpen(true);
+
+    if (!firstName || !lastName || !email || !phone || !city || !state || !zipCode) {
+      alert("Please fill all required fields (*)");
+      return;
+    }
+
+    if (user) {
+      setIsModalOpen(true);
+    } else {
+      navigate("/login");
+    }
   };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
+
   const handleCountryChange = (e) => {
     const selected = e.target.value;
     setCountryCode(countryData[selected]);
@@ -45,15 +71,15 @@ const Checkout = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div>
               <label className="block text-sm font-semibold mb-2">First Name*</label>
-              <input type="text" placeholder="Divyansh" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="Enter First Name" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-sm font-semibold mb-2">Last Name*</label>
-              <input type="text" placeholder="Agarwal" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="Enter Last Name" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-sm font-semibold mb-2">Email*</label>
-              <input type="email" placeholder="divyansh@webyansh.com" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="user@shop.com" className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-sm font-semibold mb-2">Phone number*</label>
@@ -62,8 +88,8 @@ const Checkout = () => {
                   onChange={handleCountryChange}
                   className="bg-transparent p-3 border-r outline-none text-sm max-w-20 cursor-pointer"
                 >
-                  <option value="IND">IND</option>
                   <option value="PAK">PAK</option>
+                  <option value="IND">IND</option>
                   <option value="USA">USA</option>
                   <option value="UAE">UAE</option>
                   <option value="UK">UK</option>
@@ -72,8 +98,8 @@ const Checkout = () => {
                 </select>
                 <input 
                   type="text" 
-                  value={countryCode + " "} 
-                  onChange={(e) => setCountryCode(e.target.value)}
+                  value={countryCode + " " + phone} 
+                  onChange={(e) => setPhone(e.target.value.replace(countryCode + " ", ""))}
                   className="w-full p-3 bg-transparent outline-none" 
                 />
               </div>
@@ -81,19 +107,19 @@ const Checkout = () => {
             <div className="grid grid-cols-3 gap-4 md:col-span-2">
               <div className="col-span-1">
                 <label className="block text-sm font-semibold mb-2">City*</label>
-                <input type="text" placeholder="Bangalore" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
+                <input type="text" value={city} onChange={(e) => setCity(e.target.value)} placeholder="Bahawalpur" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
               </div>
               <div className="col-span-1">
                 <label className="block text-sm font-semibold mb-2">State*</label>
-                <input type="text" placeholder="Karnataka" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
+                <input type="text" value={state} onChange={(e) => setState(e.target.value)} placeholder="Punjab" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
               </div>
               <div className="col-span-1">
                 <label className="block text-sm font-semibold mb-2">Zip Code*</label>
-                <input type="text" placeholder="560021" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
+                <input type="text" value={zipCode} onChange={(e) => setZipCode(e.target.value)} placeholder="560021" className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
               </div>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-semibold mb-2">Description*</label>
+              <label className="block text-sm font-semibold mb-2">Description</label>
               <textarea placeholder="Enter a description..." className="w-full p-3 border rounded-lg bg-gray-50 h-32 outline-none resize-none"></textarea>
             </div>
           </div>
@@ -111,18 +137,19 @@ const Checkout = () => {
               <span className="font-bold">$0</span>
             </label>
 
-           <label className="flex items-center justify-between p-4 border-2 border-gray-200 hover:border-black rounded-xl cursor-pointer bg-gray-50 transition-all duration-200">
-  <div className="flex items-center">
-    <input type="radio" name="shipping" defaultChecked className="w-4 h-4 text-black focus:ring-black" />
-    <div className="ml-3">
-      <p className="font-bold">Express Shipping</p>
-      <p className="text-sm text-gray-500">1-3 Days</p>
-    </div>
-  </div>
-  <span className="font-bold">$9</span>
-</label>
+            <label className="flex items-center justify-between p-4 border-2 border-gray-200 hover:border-black rounded-xl cursor-pointer bg-gray-50 transition-all duration-200">
+              <div className="flex items-center">
+                <input type="radio" name="shipping" defaultChecked className="w-4 h-4 text-black focus:ring-black" />
+                <div className="ml-3">
+                  <p className="font-bold">Express Shipping</p>
+                  <p className="text-sm text-gray-500">1-3 Days</p>
+                </div>
+              </div>
+              <span className="font-bold">$9</span>
+            </label>
           </div>
         </div>
+
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-fit">
           <h2 className="text-xl font-bold mb-6">Your Cart</h2>
           
@@ -130,7 +157,7 @@ const Checkout = () => {
             <div className="flex items-center gap-4">
               <div className="relative">
                 <div className="w-16 h-16 bg-gray-200 rounded-lg overflow-hidden">
-                  <img src="https://via.placeholder.com/100" className="object-cover w-full h-full" />
+                  <img src="https://via.placeholder.com/100" className="object-cover w-full h-full" alt="product" />
                 </div>
                 <span className="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">1</span>
               </div>
@@ -139,19 +166,6 @@ const Checkout = () => {
                 <p className="text-xs text-gray-500">Men's Black</p>
               </div>
               <p className="font-bold">$999.00</p>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <div className="w-16 h-16 bg-gray-200 rounded-lg overflow-hidden">
-                  <img src="https://via.placeholder.com/100" className="object-cover w-full h-full" />
-                </div>
-                <span className="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">1</span>
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-bold">Women Jacket</p>
-                <p className="text-xs text-gray-500">Women top</p>
-              </div>
-              <p className="font-bold">$1200.00</p>
             </div>
           </div>
 
@@ -173,9 +187,10 @@ const Checkout = () => {
 
           <button 
             onClick={handleOpenModal}
-            className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition shadow-lg active:scale-95">Continue to Payment</button>
+            className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition shadow-lg active:scale-95">
+            Continue to Payment
+          </button>
         </div>
-
       </div>
     </div>
   );
