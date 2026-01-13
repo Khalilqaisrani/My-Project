@@ -4,8 +4,8 @@ import StarRating from "../StarRating";
 import { useSelector } from "react-redux";
 
 const Reviews = () => {
-  const reviews = useSelector((state) => state.reviews) 
-  const homeData = useSelector((state) => state.homeData) 
+  const reviews = useSelector((state) => state.home.reviews) 
+  const homeData = useSelector((state) => state.home.homeData) 
 
   const scrollRef = useRef(null);
 
