@@ -1,39 +1,22 @@
-import { createStore, combineReducers, applyMiddleware, compose } from "redux";
+import { createStore, compose } from "redux";
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import {thunk} from "redux-thunk"; 
-import cartReducer from "./reducer/cartReducer.js";
-import productReducer from "./products/productReducer.js";
 
 
-const initialUserState = {
+const initialState = {
   user: null,
-};
-
-const userReducer = (state = initialUserState, action) => {
-  switch (action.type) {
-    case "SET_USER":
-      return { ...state, user: action.payload };
-
-    case "LOGOUT":
-      return { ...state, user: null };
-
-    default:
-      return state;
-  }
-};
-
-
-const initialHomeState = {
   newArrivals: [],
   topSelling: [],
   reviews: [],
   homeData: null,
-  brands: [],
+  items: [], 
 };
 
-const homeReducer = (state = initialHomeState, action) => {
+const reducer = (state = initialState, action) => {
   switch (action.type) {
+    case "SET_USER":
+      return { ...state, user: action.payload };
+
     case "SET_NEW_ARRIVALS":
       return { ...state, newArrivals: action.payload };
 
@@ -46,29 +29,53 @@ const homeReducer = (state = initialHomeState, action) => {
     case "SET_HOME_DATA":
       return { ...state, homeData: action.payload };
 
-    case "SET_BRANDS":
-      return { ...state, brands: action.payload };
+    case "LOGOUT":
+      return { ...state, user: null };
+
+  
+    case "SET_CART_ITEMS":
+      return { ...state, items: action.payload };
+
+    case "INCREMENT_QTY":
+      return {
+        ...state,
+        items: state.items.map((item) =>
+          item.id === action.payload
+            ? { ...item, qty: item.qty + 1 }
+            : item
+        ),
+      };
+
+    case "DECREMENT_QTY":
+      return {
+        ...state,
+        items: state.items.map((item) =>
+          item.id === action.payload && item.qty > 1
+            ? { ...item, qty: item.qty - 1 }
+            : item
+        ),
+      };
+
+    case "REMOVE_ITEM":
+      return {
+        ...state,
+        items: state.items.filter(
+          (item) => item.id !== action.payload
+        ),
+      };
 
     default:
       return state;
   }
 };
 
-const rootReducer = combineReducers({
-  user: userReducer,
-  home: homeReducer,
-  cart: cartReducer,
-  products: productReducer,
-});
-
-
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["user", "cart"], 
+  whitelist: ["user", "items"], 
 };
 
-const persistedReducer = persistReducer(persistConfig, rootReducer);
+const persistedReducer = persistReducer(persistConfig, reducer);
 
 
 const composeEnhancers =
@@ -76,7 +83,7 @@ const composeEnhancers =
 
 export const store = createStore(
   persistedReducer,
-  composeEnhancers(applyMiddleware(thunk))
+  composeEnhancers()
 );
 
 export const persistor = persistStore(store);
