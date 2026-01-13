@@ -6,9 +6,11 @@ import { db } from "../../../firebase";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
 import { SlidersHorizontal } from "lucide-react";
 import addToCart from "../../Cart/addToCart";
+import { addToCartAction } from "../../../redux/action/CartAction";
 
 const FaqItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
+
   return (
     <div className="border-b border-gray-200 py-4">
       <button
@@ -139,24 +141,6 @@ export default function DetailPage() {
     window.scrollTo(0, 0);
   }, [id]);
 
-  // const handleAddToCart = () => {
-  //   const cartItem = {
-  //     id: `${id}-${selectedSize}-${selectedColor}`,
-  //     productId: id,
-  //     title: product.title,
-  //     name: product.title,
-  //     price: product.price,
-  //     image: activeImage || product.images[0],
-  //     color: selectedColor,
-  //     size: selectedSize,
-  //     quantity: qty
-  //   };
-
-  //   dispatch(addToCart(cartItem));
-
-  //   navigate("/cart");
-  // };
-
   if (!product.title && !product.images.length) return <p className="text-center py-20 font-bold">
     Loading Product Details...</p>;
 
@@ -253,13 +237,11 @@ export default function DetailPage() {
              type="button"
              onClick={async () => {
               await addToCart(product);
-        navigate("/Cart");
+               dispatch(addToCartAction(product));
+               navigate("/cart");
         }}
         className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
-        >
-  Add to Cart
-</button>
-
+        >Add to Cart</button>
 
           </div>
         </div>
