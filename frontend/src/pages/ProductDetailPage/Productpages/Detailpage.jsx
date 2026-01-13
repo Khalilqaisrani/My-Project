@@ -254,9 +254,9 @@ export default function DetailPage() {
              onClick={async () => {
               await addToCart(product);
         navigate("/Cart");
-  }}
-  className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
->
+        }}
+        className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
+        >
   Add to Cart
 </button>
 
