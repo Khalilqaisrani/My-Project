@@ -3,7 +3,7 @@ import Vector from '../../assets/Vector.png'
 import { useNavigate } from 'react-router-dom'; // 1. Import hook
 const OrderSummary = () => {
   const navigate = useNavigate();
-  const items = useSelector(state => state.cart.items);
+  const items = useSelector(state => state.items);
   const subtotal = items.reduce(
     (acc, item) => acc + item.price * item.qty,
     0

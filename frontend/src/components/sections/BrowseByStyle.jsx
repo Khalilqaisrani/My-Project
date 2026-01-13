@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 const BrowseByStyle = () => {
   const navigate = useNavigate();
 
-  const homeData = useSelector((state) => state.home.homeData);
+  const homeData = useSelector((state) => state.homeData);
 
   const styles = homeData?.styles || {};
   const headings = homeData?.headings || {};

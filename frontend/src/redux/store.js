@@ -1,103 +1,94 @@
-import {createStore,combineReducers, applyMiddleware,compose,} from "redux";
+import { createStore, compose } from "redux";
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import { thunk } from "redux-thunk";
-import cartReducer from "./reducer/cartReducer.js";
-import productReducer from "./products/productReducer.js";
 
-
-const initialUserState = {
+// Initial State
+const initialState = {
   user: null,
-};
-
-const userReducer = (state = initialUserState, action) => {
-  switch (action.type) {
-    case "SET_USER":
-      return {
-        ...state,
-        user: action.payload,
-      };
-
-    case "LOGOUT":
-      return {
-        ...state,
-        user: null,
-      };
-
-    default:
-      return state;
-  }
-};
-
-const initialHomeState = {
   newArrivals: [],
   topSelling: [],
   reviews: [],
   homeData: null,
-  brands: [],
+  items: [],
 };
 
-const homeReducer = (state = initialHomeState, action) => {
+// Reducer
+const reducer = (state = initialState, action) => {
   switch (action.type) {
+    case "SET_USER":
+      return { ...state, user: action.payload };
+
     case "SET_NEW_ARRIVALS":
-      return {
-        ...state,
-        newArrivals: action.payload,
-      };
+      return { ...state, newArrivals: action.payload };
 
     case "SET_TOP_SELLING":
-      return {
-        ...state,
-        topSelling: action.payload,
-      };
+      return { ...state, topSelling: action.payload };
 
     case "SET_REVIEWS":
-      return {
-        ...state,
-        reviews: action.payload,
-      };
+      return { ...state, reviews: action.payload };
 
     case "SET_HOME_DATA":
+      return { ...state, homeData: action.payload };
+
+    case "SET_CART_ITEMS":
+      return { ...state, items: action.payload };
+
+    case "INCREMENT_QTY":
       return {
         ...state,
-        homeData: action.payload,
+        items: state.items.map(item =>
+          item.id === action.payload
+            ? { ...item, qty: item.qty + 1 }
+            : item
+        ),
       };
 
-    case "SET_BRANDS":
+    case "DECREMENT_QTY":
       return {
         ...state,
-        brands: action.payload,
+        items: state.items.map(item =>
+          item.id === action.payload && item.qty > 1
+            ? { ...item, qty: item.qty - 1 }
+            : item
+        ),
       };
+
+    case "REMOVE_ITEM":
+      return {
+        ...state,
+        items: state.items.filter(
+          item => item.id !== action.payload
+        ),
+      };
+
+    case "LOGOUT":
+      return { ...state, user: null, items: [] };
 
     default:
       return state;
   }
 };
 
-const rootReducer = combineReducers({
-  user: userReducer,
-  home: homeReducer,
-  cart: cartReducer,
-  products: productReducer,
-});
-
+// Persist Config
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["user", "cart"],
+  whitelist: ["user", "items"],
 };
 
-const persistedReducer = persistReducer(
-  persistConfig,
-  rootReducer
-);
+const persistedReducer = persistReducer(persistConfig, reducer);
 
+// Redux DevTools Safe Setup
 const composeEnhancers =
-  window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+  typeof window !== "undefined" &&
+  window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
+    ? window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
+    : compose;
 
+// Store
 export const store = createStore(
   persistedReducer,
-  composeEnhancers(applyMiddleware(thunk))
+  composeEnhancers()
 );
 
 export const persistor = persistStore(store);
