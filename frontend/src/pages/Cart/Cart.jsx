@@ -2,7 +2,7 @@ import { useSelector } from "react-redux";
 import CartItem from "../../components/CartPage/CartItem";
 import OrderSummary from "../../components/CartPage/OrderSummery";
 const Cart = () => {
-  const items = useSelector((state) => state.items);
+  const items = useSelector((state) => state.cart.items);
 
   return (
     <div className="max-w-6xl mx-auto p-4">
