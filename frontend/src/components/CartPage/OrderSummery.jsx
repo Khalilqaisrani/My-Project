@@ -1,9 +1,9 @@
 import { useSelector } from "react-redux";
 import Vector from '../../assets/Vector.png'
-import { useNavigate } from 'react-router-dom'; // 1. Import hook
+import { useNavigate } from 'react-router-dom'; 
 const OrderSummary = () => {
   const navigate = useNavigate();
-  const items = useSelector(state => state.items);
+  const items = useSelector(state => state.cart.items);
   const subtotal = items.reduce(
     (acc, item) => acc + item.price * item.qty,
     0
