@@ -6,6 +6,7 @@ import storage from "redux-persist/lib/storage";
 import { thunk } from "redux-thunk";
 
 import cartReducer from "./reducer/cartReducer";
+
 import productReducer from "./products/productReducer";
 
 

@@ -24,6 +24,7 @@ const Navbar = () => {
   
   const searchRef = useRef(null);
   const navigate = useNavigate();
+  
 
   useEffect(() => {
     setShowBanner(true);
@@ -157,17 +158,14 @@ const Navbar = () => {
 
           <div className="flex items-center gap-4">
             <Search className="md:hidden cursor-pointer" />
-            {/* <div className="relative cursor-pointer" onClick={() => navigate('/cart')}>
-              <ShoppingCart size={24} />
-              </div> */}
                  <div className="relative cursor-pointer" onClick={() => navigate('/cart')}>
-      <ShoppingCart size={24} />
-      {cartCount > 0 && (
-        <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full px-2">
-          {cartCount}
-        </span>
-      )}
-    </div>
+                 <ShoppingCart size={24} />
+                  {cartCount > 0 && (
+                 <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full px-2">
+                  {cartCount}
+                 </span>
+                 )}
+                </div>
             <div onClick={() => user ? navigate("/account") : navigate("/login")} className="w-9 h-9 rounded-full overflow-hidden border border-gray-200 flex items-center justify-center cursor-pointer hover:shadow-md transition-all">
               {user?.photoURL ? <img src={user.photoURL} alt="User" className="w-full h-full object-cover" /> : <CircleUserRound size={24} />}
             </div>
