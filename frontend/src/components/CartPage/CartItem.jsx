@@ -7,14 +7,14 @@ const CartItem = ({ item, onIncrement, onDecrement, onRemove }) => {
     <div className="flex items-center justify-between p-3 sm:p-4 gap-3 sm:gap-4 w-full border-b border-gray-100 last:border-none">
       <div className="flex gap-3 sm:gap-4 w-full items-stretch"> 
         <img
-          src={item.img}
+          src={item.image}
           alt={item.name}
           className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-2xl flex-shrink-0 bg-[#F0EEED]" 
         />
         <div className="flex flex-col justify-between w-full h-24 sm:h-32 py-0.5">
           <div className="flex justify-between items-start w-full">
             <h3 className="font-bold text-[13px] sm:text-xl text-black leading-tight truncate max-w-32 sm:max-w-none">
-              {item.name}
+              {item.title}
             </h3>
             <button onClick={onRemove} className="flex-shrink-0">
               <img src={vector} alt="delete" className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -62,12 +62,6 @@ const CartItem = ({ item, onIncrement, onDecrement, onRemove }) => {
 };
 
 export default CartItem;
-
-
-
-
-
-
 
 
 
