@@ -4,7 +4,10 @@ import ProductCard from "../components/ProductCard";
 import FilterSidebar from "./ShopSidebar";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams, useNavigate } from "react-router-dom";
-import { listenToProducts, stopProductsListener } from "../redux/products/productActions";
+import {
+  listenToProducts,
+  stopProductsListener,
+} from "../redux/products/productActions";
 
 const Shop = () => {
   const { categoryName } = useParams();
@@ -15,15 +18,16 @@ const Shop = () => {
 
   const activeCategory = categoryName || "all";
 
-  // const [activeCategory, setActiveCategory] = useState("all");
-  
+  const [priceRange, setPriceRange] = useState({
+    min: 0,
+    max: 500,
+  });
+
   const [showMobileFilter, setShowMobileFilter] = useState(false);
 
-  
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 12;
 
-  
   useEffect(() => {
     dispatch(listenToProducts());
 
@@ -38,23 +42,24 @@ const Shop = () => {
     } else {
       navigate(`/shop/${category.toLowerCase()}`);
     }
-    setShowMobileFilter(false); // Close mobile menu on select
+    setShowMobileFilter(false);
   };
 
- 
-  const filteredProducts =
-    activeCategory === "all"
-      ? products
-      : products.filter(
-          (p) => p.category?.toLowerCase() === activeCategory.toLowerCase()
-        );
+  const filteredProducts = products.filter((product) => {
+    const categoryMatch =
+      activeCategory === "all" ||
+      product.category?.toLowerCase() === activeCategory.toLowerCase();
 
-  
+    const priceMatch =
+      product.price >= priceRange.min && product.price <= priceRange.max;
+
+    return categoryMatch && priceMatch;
+  });
+
   useEffect(() => {
     setCurrentPage(1);
-  }, [activeCategory]);
+  }, [activeCategory, priceRange]);
 
-  
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
   const currentProducts = filteredProducts.slice(
@@ -77,8 +82,12 @@ const Shop = () => {
         <div className="flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-8">
           {/* Sidebar */}
           <aside className="hidden md:block w-full md:w-[295px] flex-shrink-0">
-            <FilterSidebar setActiveCategory={handleCategoryChange} 
-            activeCategory={activeCategory}
+            <FilterSidebar
+              setActiveCategory={handleCategoryChange}
+              activeCategory={activeCategory}
+              minPrice={priceRange.min}
+              maxPrice={priceRange.max}
+              setPriceRange={setPriceRange}
             />
           </aside>
 
@@ -127,6 +136,9 @@ const Shop = () => {
                     isMobile
                     setActiveCategory={handleCategoryChange}
                     activeCategory={activeCategory}
+                    minPrice={priceRange.min}
+                    maxPrice={priceRange.max}
+                    setPriceRange={setPriceRange}
                   />
                 </div>
               </div>
@@ -176,9 +188,7 @@ const Shop = () => {
                 <button
                   className="px-4 py-2 border rounded-lg text-xs sm:text-sm hover:bg-gray-50"
                   onClick={() =>
-                    setCurrentPage((prev) =>
-                      Math.min(prev + 1, totalPages)
-                    )
+                    setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                   }
                 >
                   Next
