@@ -9,7 +9,8 @@ const DECREMENT_QTY = "DECREMENT_QTY";
 const REMOVE_ITEM = "REMOVE_ITEM";
 const ADD_TO_CART = "ADD_TO_CART";
 
-// Action Creators
+
+
 export const incrementQty = (cartId) => ({ type: INCREMENT_QTY, payload: cartId });
 export const decrementQty = (cartId) => ({ type: DECREMENT_QTY, payload: cartId });
 export const removeItem = (cartId) => ({ type: REMOVE_ITEM, payload: cartId });

@@ -23,7 +23,7 @@ const Cart = () => {
             cartItems.map((item) => (
               <CartItem
                 key={item.cartId}
-                item={item} // Pura item pass ho raha hai (image, title included)
+                item={item} 
                 onRemove={() => dispatch(removeItem(item.cartId))}
                 onIncrement={() => dispatch(incrementQty(item.cartId))}
                 onDecrement={() => dispatch(decrementQty(item.cartId))}
@@ -38,6 +38,7 @@ const Cart = () => {
 };
 
 export default Cart;
+
 
 
 

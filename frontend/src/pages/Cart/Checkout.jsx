@@ -91,6 +91,8 @@ const Checkout = () => {
     <input 
       type="text" 
       required 
+      value={firstName}
+      onChange={(e) => setFirstName(e.target.value)}
       onBlur={(e) => !e.target.value && e.target.focus()} 
       placeholder="Divyansh" 
       className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" 
@@ -101,6 +103,8 @@ const Checkout = () => {
     <input 
       type="text" 
       required 
+      value={lastName}
+       onChange={(e) => setLastName(e.target.value)}
       onBlur={(e) => !e.target.value && e.target.focus()} 
       placeholder="Agarwal" 
       className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" 
@@ -111,6 +115,8 @@ const Checkout = () => {
     <input 
       type="email" 
       required 
+      value={email}
+       onChange={(e) => setEmail(e.target.value)}
       onBlur={(e) => !e.target.value && e.target.focus()} 
       placeholder="divyansh@webyansh.com" 
       className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500" 
@@ -146,6 +152,8 @@ const Checkout = () => {
       <input 
         type="text" 
         required 
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
         onBlur={(e) => !e.target.value && e.target.focus()} 
         placeholder="Bangalore" 
         className="w-full p-3 border rounded-lg bg-gray-50 outline-none" 
@@ -156,6 +164,8 @@ const Checkout = () => {
       <input 
         type="text" 
         required 
+        value={state}
+        onChange={(e)=> setState(e.target.value)}
         onBlur={(e) => !e.target.value && e.target.focus()} 
         placeholder="Karnataka" 
         className="w-full p-3 border rounded-lg bg-gray-50 outline-none" 
@@ -165,7 +175,9 @@ const Checkout = () => {
       <label className="block text-sm font-semibold mb-2">Zip Code*</label>
       <input 
         type="text" 
-        required 
+        required
+         value={zipCode}
+        onChange={(e)=> setZipCode(e.target.value)} 
         onBlur={(e) => !e.target.value && e.target.focus()} 
         placeholder="560021" 
         className="w-full p-3 border rounded-lg bg-gray-50 outline-none" />
@@ -234,11 +246,11 @@ const Checkout = () => {
           </div>
 
        <button 
-  onClick={handleContinue}
-  className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition shadow-lg active:scale-95"
->
-  Continue to Payment
-</button>
+       onClick={handleContinue}
+       className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition shadow-lg active:scale-95"
+       >
+       Continue to Payment
+       </button>
         </div>
       </div>
     </div>
@@ -246,3 +258,9 @@ const Checkout = () => {
 };
 
 export default Checkout;
+
+
+
+
+
+
