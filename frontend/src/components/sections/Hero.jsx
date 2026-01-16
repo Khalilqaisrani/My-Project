@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import {Link} from "react-router-dom";
 import { Star } from "lucide-react";
 import { db } from "../../firebase";
 import { doc, onSnapshot } from "firebase/firestore";
@@ -39,9 +40,11 @@ const Hero = () => {
             {content.heroDescription}
           </p>
 
-          <button className="bg-black text-white w-full md:w-auto px-16 py-4 rounded-full text-base font-medium hover:bg-gray-900 transition-colors">
-            Shop Now
-          </button>
+          <Link to="/shop">
+            <button className="bg-black text-white w-full md:w-auto px-16 py-4 rounded-full text-base font-medium hover:bg-gray-900 transition-colors cursor-pointer">
+              Shop Now
+            </button>
+          </Link>
 
           <div className="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12 pt-6">
             <div>
