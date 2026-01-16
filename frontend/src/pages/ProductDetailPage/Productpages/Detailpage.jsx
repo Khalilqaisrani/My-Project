@@ -326,7 +326,7 @@ export default function DetailPage() {
         <h2 className="text-2xl md:text-4xl font-black text-center mb-10 uppercase tracking-tighter italic">YOU MIGHT ALSO LIKE</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {relatedProducts.map((item) => (
-            <div key={item.id} className="group cursor-pointer" onClick={() => navigate(`/product/${item.id}`)}>
+            <div key={item.id} className="group cursor-pointer" onClick={() => navigate(`/productpages/${item.id}`)}>
               <div className="bg-[#F0EEED] rounded-2xl mb-4 overflow-hidden">
                 <img src={item.images?.[0]} alt={item.title} className="w-full h-[200px] object-cover group-hover:scale-105 transition duration-300" />
               </div>

@@ -11,6 +11,7 @@ const firebaseConfig = {
   storageBucket: "multi-markets.firebasestorage.app",
   messagingSenderId: "212908643354",
   appId: "1:212908643354:web:60aab7858f076736626da3"
+  
 };
 
 const app = initializeApp(firebaseConfig);

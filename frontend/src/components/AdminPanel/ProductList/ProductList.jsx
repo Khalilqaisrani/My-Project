@@ -8,6 +8,18 @@ const ProductList = () => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [currentProduct, setCurrentProduct] = useState(null);
   const [uploading, setUploading] = useState(false);
+ const colorMap = {
+  "#00C12B": "green",
+  "#F50606": "red",
+  "#F5DD06": "yellow",
+  "#F57906": "orange",
+  "#06CAF5": "cyan",
+  "#063AF5": "blue",
+  "#7D06F5": "purple",
+  "#F506A4": "pink",
+  "#FFFFFF": "white",
+  "#000000": "black",
+};
 
   useEffect(() => {
     const unsubProducts = onSnapshot(collection(db, "products"), (snap) => {
@@ -53,6 +65,7 @@ const ProductList = () => {
         oldPrice: currentProduct.oldPrice ? Number(currentProduct.oldPrice) : null,
         stock: Number(currentProduct.stock || 0),
         image: currentProduct.image,
+          color: currentProduct.color || "",
       });
       alert("Updated Successfully!");
       setIsEditModalOpen(false);
@@ -153,7 +166,6 @@ const ProductList = () => {
                   <label className="text-[9px] font-black uppercase text-gray-400 ml-2">Price ($)</label>
                   <input type="number" className="w-full bg-gray-50 border-none rounded-2xl p-3.5 text-xs font-bold"
                     value={currentProduct.price} onChange={(e) => setCurrentProduct({ ...currentProduct, price: e.target.value })} />
-
                 </div>
                 
                 <div className="space-y-1">
@@ -162,6 +174,32 @@ const ProductList = () => {
                     value={currentProduct.oldPrice || ""} onChange={(e) => setCurrentProduct({ ...currentProduct, oldPrice: e.target.value })} />
                 </div>
               </div>
+              {/* Color Selection */}
+              <div className="space-y-1">
+                <label className="text-[9px] font-black uppercase text-gray-400 ml-2">
+                  Color
+                </label>
+
+                <div className="flex flex-wrap gap-2 p-3 bg-gray-50 rounded-2xl">
+                  {Object.entries(colorMap).map(([hex, name]) => (
+                    <button
+                      key={hex}
+                      type="button"
+                      onClick={() =>
+                        setCurrentProduct({ ...currentProduct, color: hex })
+                      }
+                      className={`w-7 h-7 rounded-full border-2 transition-all
+          ${currentProduct.color === hex
+                          ? "border-black scale-110"
+                          : "border-gray-200"
+                        }`}
+                      style={{ backgroundColor: hex }}
+                      title={name}
+                    />
+                  ))}
+                </div>
+              </div>
+
 
               <div className="flex gap-3 pt-3">
                 <button type="button" onClick={() => setIsEditModalOpen(false)} className="flex-1 py-4 bg-gray-100 text-gray-500 rounded-2xl font-black text-[10px] uppercase">Cancel</button>

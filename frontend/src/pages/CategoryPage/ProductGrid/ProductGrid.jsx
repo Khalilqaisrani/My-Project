@@ -45,8 +45,25 @@ export default function ProductGrid({ category = "casual", filters = {} }) {
       match = match && item.style?.toLowerCase() === filters.style.toLowerCase();
     }
     if (filters.color) {
-      match = match && item.color?.toLowerCase() === filters.color.toLowerCase();
+      // Color map to convert hex codes to names (same as your FilterSidebar)
+      const colorMap = {
+        "#00C12B": "green",
+        "#F50606": "red",
+        "#F5DD06": "yellow",
+        "#F57906": "orange",
+        "#06CAF5": "cyan",
+        "#063AF5": "blue",
+        "#7D06F5": "purple",
+        "#F506A4": "pink",
+        "#FFFFFF": "white",
+        "#000000": "black",
+      };
+
+      // item.color could be name or hex
+      const itemColorName = colorMap[item.color?.toUpperCase()] || item.color;
+      match = match && itemColorName?.toLowerCase() === filters.color.toLowerCase();
     }
+
     if (filters.size) {
       match = match && item.size?.toLowerCase() === filters.size.toLowerCase();
     }
@@ -55,6 +72,9 @@ export default function ProductGrid({ category = "casual", filters = {} }) {
     }
     return match;
   });
+  console.log("Filter color:", filters.color);
+console.log("Products colors:", products.map(p => p.color));
+
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage) || 1;
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
