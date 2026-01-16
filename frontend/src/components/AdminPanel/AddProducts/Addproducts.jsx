@@ -1,6 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { db, collection, addDoc, onSnapshot } from "../../../firebase";
 
+const colorMap = {
+  "#00C12B": "green",
+  "#F50606": "red",
+  "#F5DD06": "yellow",
+  "#F57906": "orange",
+  "#06CAF5": "cyan",
+  "#063AF5": "blue",
+  "#7D06F5": "purple",
+  "#F506A4": "pink",
+  "#FFFFFF": "white",
+  "#000000": "black",
+};
+
 const AddProducts = () => {
   const [categories, setCategories] = useState([]);
   const [title, setTitle] = useState("");
@@ -8,9 +21,9 @@ const AddProducts = () => {
   const [price, setPrice] = useState("");
   const [oldPrice, setOldPrice] = useState("");
   const [stock, setStock] = useState("");
-  const [rating, setRating] = useState(5);
   const [categoryName, setCategoryName] = useState("");
   const [imageFile, setImageFile] = useState(null);
+  const [selectedColor, setSelectedColor] = useState("");
   const [loading, setLoading] = useState(false);
   const [resetKey, setResetKey] = useState(Date.now());
 
@@ -23,8 +36,8 @@ const AddProducts = () => {
 
   const handleAddProduct = async (e) => {
     e.preventDefault();
-    if (!title || !price || !categoryName || !imageFile)
-      return alert("Please fill important fields!");
+    if (!title || !price || !categoryName || !imageFile || !selectedColor)
+      return alert("Please fill all important fields, including color!");
 
     setLoading(true);
     try {
@@ -44,12 +57,14 @@ const AddProducts = () => {
         oldPrice: oldPrice ? Number(oldPrice) : null,
         stock: Number(stock),
         category: categoryName,
+        color: selectedColor, 
         image: data.secure_url,
         createdAt: new Date(),
       });
 
       alert(`Product Added to ${categoryName}!`);
 
+    
       setTitle("");
       setDescription("");
       setPrice("");
@@ -57,6 +72,7 @@ const AddProducts = () => {
       setStock("");
       setCategoryName("");
       setImageFile(null);
+      setSelectedColor("");
       setResetKey(Date.now());
     } catch (err) {
       console.error(err);
@@ -131,6 +147,34 @@ const AddProducts = () => {
               </option>
             ))}
           </select>
+        </div>
+
+      
+        <div>
+          <p className="text-[9px] font-black uppercase text-gray-400 mb-1">
+            Select Color
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {Object.entries(colorMap).map(([hex, name]) => (
+              <button
+                key={hex}
+                type="button"
+                onClick={() => setSelectedColor(name)}
+                className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all ${
+                  selectedColor === name ? "ring-2 ring-black ring-offset-2" : ""
+                }`}
+                style={{ backgroundColor: hex }}
+              >
+                {selectedColor === name && (
+                  <span
+                    className={`block w-3 h-3 rounded-full ${
+                      hex === "#FFFFFF" ? "bg-black" : "bg-white"
+                    }`}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="flex justify-center">
