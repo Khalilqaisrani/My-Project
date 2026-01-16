@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import Vector from '../../assets/Vector.png'
-import { useNavigate } from 'react-router-dom'; // 1. Import hook
+import { useNavigate } from 'react-router-dom'; 
 const OrderSummary = () => {
   const navigate = useNavigate();
   const items = useSelector(state => state.cart.items);
