@@ -52,16 +52,23 @@ export default function DetailPage() {
   const [activeTab, setActiveTab] = useState("reviews");
   const [showModal, setShowModal] = useState(false);
   const [relatedProducts, setRelatedProducts] = useState([]);
-  
-  // New States for Sorting
   const [sortOpen, setSortOpen] = useState(false);
   const [sortBy, setSortBy] = useState("Latest");
 
   const defaultColors = [
-    { name: "Black", value: "#000000" },
-    { name: "White", value: "#314F4A" },
-    { name: "Red", value: "#31344F" },
+    { name: "Olive Green", value: "#4B5320" },
+    { name: "Navy Blue", value: "#1A2B44" },
+    { name: "Charcoal", value: "#36454F" },
   ];
+
+  const getAdjustedPrice = () => {
+    let basePrice = parseFloat(product.price) || 0;
+    if (selectedSize === "Small") return basePrice - 10;  
+    if (selectedSize === "Medium") return basePrice;       
+    if (selectedSize === "Large") return basePrice + 10;    
+    if (selectedSize === "X-Large") return basePrice + 20;  
+    return basePrice;
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -80,7 +87,11 @@ export default function DetailPage() {
             features: Array.isArray(data.features) ? data.features : [],
           });
           if (imagesArray.length > 0) setActiveImage(imagesArray[0]);
-          if (data.colors && data.colors.length > 0) setSelectedColor(data.colors[0].value);
+          if (data.colors && data.colors.length > 0) {
+            setSelectedColor(data.colors[0].value);
+          } else {
+            setSelectedColor(defaultColors[0].value);
+          }
         }
       } catch (err) {
         console.error("Error fetching product:", err);
@@ -147,14 +158,12 @@ export default function DetailPage() {
       productId: id,
       title: product.title,
       name: product.title,
-      price: product.price,
+      price: getAdjustedPrice(),
       image: activeImage || product.images[0],
       color: selectedColor,
       size: selectedSize,
       quantity: qty
     };
-    // Note: ensure addToCart is imported or available via dispatch
-    // dispatch(addToCart(cartItem)); 
     navigate("/Cart");
   };
 
@@ -171,7 +180,6 @@ export default function DetailPage() {
     setReviewsList([formattedReview, ...reviewsList]);
   };
 
-  // Sorting Logic for Reviews
   const getSortedReviews = () => {
     let sorted = [...reviewsList];
     if (sortBy === "Latest Reviews") {
@@ -179,7 +187,7 @@ export default function DetailPage() {
     } else if (sortBy === "Old Reviews") {
       return sorted.sort((a, b) => new Date(a.date) - new Date(b.date));
     }
-    return sorted; // "All Reviews" returns default
+    return sorted; 
   };
 
   return (
@@ -218,7 +226,7 @@ export default function DetailPage() {
           </div>
 
           <div className="flex items-center gap-4 mb-4">
-            <span className="text-2xl font-bold">${product.price}</span>
+            <span className="text-2xl font-bold">${getAdjustedPrice()}</span>
             {product.oldPrice && <span className="text-2xl line-through text-gray-400 ml-2">${product.oldPrice}</span>}
             {product.discount && <span className="bg-red-100 text-red-500 px-3 py-1 rounded-full text-xs font-medium ml-2">{product.discount}</span>}
           </div>
@@ -306,19 +314,13 @@ export default function DetailPage() {
             <div className="flex items-center justify-between gap-4 mb-8">
               <h2 className="text-lg md:text-xl font-bold">All Reviews <span className="text-gray-400 text-sm font-normal">({reviewsList.length})</span></h2>
               <div className="flex items-center gap-2 relative">
-                
-                {/* Updated Dropdown Section */}
                 <button 
                   onClick={() => setSortOpen(!sortOpen)}
                   className="w-10 h-10 rounded-full bg-[#F0EEED] flex items-center justify-center hover:bg-gray-200 transition"
                 >
                   <SlidersHorizontal size={20} /> 
                 </button>
-                
-                <div className="hidden md:block bg-[#F0EEED] border-none rounded-full px-6 py-2 text-sm font-medium">
-                  {sortBy}
-                </div>
-
+                <div className="hidden md:block bg-[#F0EEED] border-none rounded-full px-6 py-2 text-sm font-medium">{sortBy}</div>
                 {sortOpen && (
                   <div className="absolute top-12 left-0 z-50 w-44 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden animate-fadeIn">
                     <ul className="py-1">
@@ -335,7 +337,6 @@ export default function DetailPage() {
                     </ul>
                   </div>
                 )}
-
                 <button onClick={() => setShowModal(true)} className="bg-black text-white px-5 py-2 rounded-full text-sm hover:bg-gray-800 transition">Write a Review</button>
               </div>
             </div>
