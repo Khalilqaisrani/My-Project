@@ -63,10 +63,12 @@ export default function DetailPage() {
 
   const getAdjustedPrice = () => {
     let basePrice = parseFloat(product.price) || 0;
-    if (selectedSize === "Small") return basePrice - 10;  
-    if (selectedSize === "Medium") return basePrice;       
-    if (selectedSize === "Large") return basePrice + 10;    
-    if (selectedSize === "X-Large") return basePrice + 20;  
+    
+    if (selectedSize === "Small") return basePrice - 10;   
+    if (selectedSize === "Medium") return basePrice - 5;  
+    if (selectedSize === "Large") return basePrice;       
+    if (selectedSize === "X-Large") return basePrice + 2; 
+    
     return basePrice;
   };
 
