@@ -35,7 +35,7 @@ import Blog from './pages/FooterPages/Blog'
 import PlaylistPage from'./pages/FooterPages/Playlist'
 import Checkout from "./pages/Cart/Checkout";
 import PaymentModal from "./pages/Cart/PaymentModal";
-import ProductDetail from "./pages/ProductDetailPage/ProductDetail/ProductDetail";
+import ProductDetail from "./pages/ProductDetailPage/Productpages/Detailpage"
 import FaqsPage from "./pages/ProductDetailPage/FAQs"
 import ProductReview from "./pages/ProductDetailPage/Rating&Review/ProductReview"
 import ReviewCard from "./pages/ProductDetailPage/Rating&Review/ReviewCard"
@@ -87,7 +87,6 @@ const AppContent = () => {
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/add-category" element={<AddCategory />} />
         <Route path='/categorypage' element={<CasualProducts/>}/>
-     
         <Route path="/faqspage" element={<FaqsPage />} />
         <Route path="/productreview" element={<ProductReview />} />
         <Route path="/reviewcard" element={<ReviewCard />} />
