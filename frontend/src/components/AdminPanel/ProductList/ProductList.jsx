@@ -167,6 +167,7 @@ const ProductList = () => {
                   <input type="number" className="w-full bg-gray-50 border-none rounded-2xl p-3.5 text-xs font-bold"
                     value={currentProduct.price} onChange={(e) => setCurrentProduct({ ...currentProduct, price: e.target.value })} />
                 </div>
+                
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase text-gray-400 ml-2">Old Price ($)</label>
                   <input type="number" className="w-full bg-gray-50 border-none rounded-2xl p-3.5 text-xs text-red-400 font-bold"
