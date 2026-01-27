@@ -156,7 +156,7 @@ const Navbar = () => {
                     {searchResults.map((p) => (
                       <Link
                         key={p.id}
-                        to={`/product/${p.id}`}
+                        to={`/productpages/${p.id}`}
                         onClick={() => setShowDropdown(false)}
                         className="flex items-center gap-4 p-4 hover:bg-gray-50 border-b last:border-0"
                       >
