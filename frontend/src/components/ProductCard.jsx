@@ -16,7 +16,7 @@ const ProductCard = ({ data }) => {
       : null;
 
     const handleClick = () => {
-      navigate(`/product/${data.id}`);
+      navigate(`/productpages/${data.id}`);
     }  
 
   return (

@@ -61,6 +61,7 @@ const AppContent = () => {
          <Route path="/payment" element={<PaymentModal />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/shop/:categoryName" element={<Shop />} />
         <Route path="/new-arrivals" element={<NewArrivals />} />
         <Route path="/on-sale" element={<OnSale />} />
         <Route path="/brands" element={<Brands />} />
