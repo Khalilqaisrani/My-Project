@@ -76,7 +76,7 @@ const Login = () => {
         const userData = userDoc.data();
         dispatch({ type: "SET_USER", payload: userData });
 
-        // --- ROLE BASED NAVIGATION ---
+
         if (userData.role === "admin") {
           navigate("/dashboard");
         } else {
