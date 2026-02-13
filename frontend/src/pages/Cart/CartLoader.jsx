@@ -9,14 +9,12 @@ const CartLoader = () => {
 
   useEffect(() => {
     const cartCollection = collection(db, "cart");
-
+    
     const unsubscribe = onSnapshot(cartCollection, (snapshot) => {
       const cartData = snapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
       }));
-
-      // Only set Redux state if items array is empty
       if (!items || items.length === 0) {
         dispatch({ type: "SET_CART_ITEMS", payload: cartData });
       }
@@ -25,7 +23,7 @@ const CartLoader = () => {
     return () => unsubscribe();
   }, [dispatch, items]);
 
-  return null; // Component renders nothing
+  return null; 
 };
 
 export default CartLoader;
