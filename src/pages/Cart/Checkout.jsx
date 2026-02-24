@@ -1,11 +1,13 @@
-// import { clearCart } from '../redux/cartSlice';
+
+import { clearCart } from '../../redux/reducer/cartReducer';
 import PaymentModal from './PaymentModal'; 
-import { useSelector } from 'react-redux'; 
+import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
 const Checkout = () => {
   const user = useSelector((state) => state.user);
+  const dispatch = useDispatch(); 
   const navigate = useNavigate();
 
   const countryData = {
@@ -18,7 +20,6 @@ const Checkout = () => {
     AUS: "+61"
   };
 
-  // Initial state define ki taake reset asani se ho saky
   const initialFormState = {
     firstName: "",
     lastName: "",
@@ -35,11 +36,10 @@ const Checkout = () => {
   const [formData, setFormData] = useState(initialFormState);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Modal close hotay hi data reset ho jaye ga
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setFormData(initialFormState);
-    dispatch(clearCart()); // Form data yahan khatam ho jaye ga
+    dispatch(clearCart());
   };
 
   const handleInputChange = (e) => {
@@ -130,7 +130,7 @@ const Checkout = () => {
                 value={formData.firstName}
                 onChange={handleInputChange}
                 onBlur={(e) => !e.target.value && e.target.focus()}
-                placeholder="Khalil UR"
+                placeholder="Enter First Name"
                 className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -143,7 +143,7 @@ const Checkout = () => {
                 value={formData.lastName}
                 onChange={handleInputChange}
                 onBlur={(e) => !e.target.value && e.target.focus()}
-                placeholder="Rehman"
+                placeholder="Enter Last Name"
                 className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -156,7 +156,7 @@ const Checkout = () => {
                 value={formData.email}
                 onChange={handleInputChange}
                 onBlur={(e) => !e.target.value && e.target.focus()}
-                placeholder="khalilqaisrani1215@gmail.com"
+                placeholder="user123@gmail.com"
                 className="w-full p-3 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -193,7 +193,7 @@ const Checkout = () => {
                   value={formData.phone}
                   onChange={handleInputChange}
                   onBlur={(e) => !e.target.value && e.target.focus()}
-                  placeholder="3402847854"
+                  placeholder="300000000"
                   className="flex-1 p-3 bg-transparent outline-none placeholder:text-gray-400"
                 />
               </div>
@@ -327,6 +327,7 @@ const Checkout = () => {
 
           <button
             onClick={handleContinue}
+            type="button"
             disabled={cartItems.length === 0}
             className="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition shadow-lg active:scale-95 disabled:bg-gray-300 disabled:cursor-not-allowed"
           >

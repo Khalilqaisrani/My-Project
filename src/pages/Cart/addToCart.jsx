@@ -32,12 +32,12 @@ const handleAddToCart = (product, dispatch) => {
     qty: product.qty || 1
   };
 
-  // 1. LocalStorage update karein (taake refresh par data na jaye)
+ 
   const cart = JSON.parse(localStorage.getItem("cart")) || [];
   cart.push(cartItem);
   localStorage.setItem("cart", JSON.stringify(cart));
 
-  // 2. Redux state update karein (taake UI foran change ho)
+
   dispatch(addToCartAction(cartItem)); 
 };
 
