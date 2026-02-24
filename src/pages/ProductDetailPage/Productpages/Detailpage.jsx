@@ -5,7 +5,8 @@ import { doc, getDoc, collection, getDocs, query, where } from "firebase/firesto
 import { db } from "../../../firebase";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
 import { SlidersHorizontal } from "lucide-react";
-import addToCart from "../../Cart/addToCart";
+// import addToCart from "../../Cart/addToCart";
+import { addToCart } from "../../../redux/reducer/cartReducer";
 import { addToCartAction } from "../../../redux/action/CartAction";
 
 const FaqItem = ({ question, answer }) => {
@@ -259,14 +260,30 @@ export default function DetailPage() {
               <button className="text-xl" onClick={() => setQty(qty + 1)}>+</button>
             </div>
             <button
-             type="button"
-             onClick={async () => {
-              await addToCart(product);
-               dispatch(addToCartAction(product));
+            type="button"
+            onClick={async () => {
+            const adjustedPrice = getAdjustedPrice();
+            const colorObj = (product.colors?.length > 0 ? product.colors : defaultColors)
+            .find(c => c.value === selectedColor);
+
+             const productWithSelection = {
+             ...product,
+             id: id,
+             title: product.title,
+             image: activeImage || product.images?.[0],
+             price: adjustedPrice, 
+             size: selectedSize,   
+             color: colorObj ? colorObj.name : "Default Color", 
+             qty: qty              
+              };
+              await addToCart(productWithSelection);
+              dispatch(addToCartAction(productWithSelection));
                navigate("/cart");
-        }}
-        className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
-        >Add to Cart</button>
+               }}
+               className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
+               >
+                Add to Cart
+              </button>
 
           </div>
         </div>

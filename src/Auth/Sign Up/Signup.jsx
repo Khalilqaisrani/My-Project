@@ -18,7 +18,6 @@ const Signup = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  
   const handleGoogleSignup = async () => {
     const provider = new GoogleAuthProvider();
     try {
@@ -51,7 +50,6 @@ const Signup = () => {
     }
   };
 
-  
   const handleSignup = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -84,6 +82,29 @@ const Signup = () => {
     <div className="h-screen w-full bg-[#F3F4F6] flex items-center justify-center p-4 font-sans overflow-hidden">
       
       <div className="bg-white w-full max-w-[420px] p-8 md:p-10 rounded-[2.5rem] shadow-sm border border-gray-100 relative">
+        
+        {/* Home Icon Button */}
+        <button 
+          onClick={() => navigate("/")}
+          className="absolute top-7 left-7 p-2 hover:bg-gray-100 rounded-full transition-all group"
+          title="Go to Home"
+        >
+          <svg 
+            width="20" 
+            height="20" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            strokeWidth="2.5" 
+            strokeLinecap="round" 
+            strokeLinejoin="round" 
+            className="text-gray-400 group-hover:text-black"
+          >
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </button>
+
         <h1 className="text-3xl font-black text-center tracking-tighter mb-1 italic uppercase">SHOP.CO</h1>
         <p className="text-gray-400 text-center font-bold text-[10px] uppercase tracking-widest mb-6">Create your account</p>
         

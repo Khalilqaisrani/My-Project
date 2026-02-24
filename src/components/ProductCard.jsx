@@ -20,7 +20,7 @@ const ProductCard = ({ data }) => {
     }  
 
   return (
-    <div onClick={handleClick} className="flex flex-col gap-3 min-w-[200px] md:min-w-full snap-start">
+    <div onClick={handleClick} className="flex flex-col gap-3 min-w-[140px] md:min-w-full snap-start">
       <div className="bg-[#F0EEED] rounded-[20px] aspect-square overflow-hidden hover:scale-[1.02] transition-transform cursor-pointer">
         <img
           src={img}
@@ -43,11 +43,7 @@ const ProductCard = ({ data }) => {
               <span className="bg-red-100 text-red-500 text-xs font-medium px-3 py-1 rounded-full">
                 {discount}
               </span>
-              {discount && (
-                <span className="bg-red-100 text-red-500 text-xs font-medium px-3 py-1 rounded-full">
-                  {discount}
-                </span>
-              )}
+              
             </>
           )}
         </div>
