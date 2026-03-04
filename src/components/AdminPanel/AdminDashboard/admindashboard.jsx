@@ -7,6 +7,11 @@ import AddProducts from "../AddProducts/Addproducts";
 import AddCategory from "../AddCategory/addcategory";
 import ProductList from "../ProductList/ProductList";
 import SiteSettings from "../SiteSettings/sitesettings";
+import FooterEditor from "../FooterEditor/FooterEditor";
+import NavbarEditor from "../NavbarEditor/NavbarEditor";
+
+import PageContentEditor from "../PageContentEditor/PageContentEditor";
+import Orders from "../../AdminPanel/OrderDetails/Orders";
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("siteSettings");
@@ -22,6 +27,10 @@ const AdminDashboard = () => {
     { id: "addProduct", label: "Add Product", icon: "➕" },
     { id: "addCategory", label: "Add Category", icon: "📁" },
     { id: "productList", label: "Product List", icon: "📋" },
+    { id: "navbarEditor", label: "Navbar Editor", icon: "💎" },
+    { id: "footerEditor", label: "Footer Editor", icon: "🧱" },
+    { id: "pageEditor", label: "Page Content Editor", icon: "📄" },
+    { id: "customerOrders", label: "Customer Orders", icon: "🛍️" },
   ];
 
   const handleLogout = async () => {
@@ -51,8 +60,9 @@ const AdminDashboard = () => {
         ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
       `}
       >
-        <div className="p-8 flex justify-between items-center">
-          <h1 className="text-2xl font-black tracking-tighter text-gray-900 italic">
+
+        <div className="p-6 flex justify-between items-center shrink-0">
+          <h1 className="text-xl font-black tracking-tighter text-gray-900 italic">
             Admin Panel
           </h1>
           <button
@@ -63,7 +73,8 @@ const AdminDashboard = () => {
           </button>
         </div>
 
-        <nav className="flex-1 px-4 space-y-2">
+     
+        <nav className="flex-1 px-3 space-y-1 overflow-hidden">
           {menuItems.map((item) => (
             <button
               key={item.id}
@@ -71,23 +82,25 @@ const AdminDashboard = () => {
                 setActiveTab(item.id);
                 setIsSidebarOpen(false);
               }}
-              className={`w-full text-left px-5 py-4 rounded-1.5rem font-bold transition-all flex items-center gap-4 ${
-                activeTab === item.id
-                  ? "bg-black text-white shadow-xl"
+              className={`w-full text-left px-4 py-3 rounded-[1.2rem] text-sm font-bold transition-all flex items-center gap-3 ${activeTab === item.id
+                  ? "bg-black text-white shadow-lg"
                   : "text-gray-400 hover:bg-gray-50"
-              }`}
+                }`}
             >
-              <span className="text-lg">{item.icon}</span> {item.label}
+              <span className="text-base">{item.icon}</span> {item.label}
             </button>
           ))}
+        </nav>
 
+      
+        <div className="p-3 border-t border-gray-50 shrink-0">
           <button
             onClick={handleLogout}
-            className="w-full text-left px-5 py-4 rounded-1.5rem font-bold transition-all flex items-center gap-4 text-red-500 hover:bg-red-50 mt-10"
+            className="w-full text-left px-4 py-3 rounded-[1.2rem] text-sm font-bold transition-all flex items-center gap-3 text-red-500 hover:bg-red-50"
           >
-            <span className="text-lg">🚪</span> Logout
+            <span className="text-base">🚪</span> Logout
           </button>
-        </nav>
+        </div>
       </aside>
 
       <div className="flex-1 flex flex-col h-full overflow-hidden">
@@ -116,8 +129,7 @@ const AdminDashboard = () => {
                   src={
                     user?.photoURL ||
                     user?.profilePic ||
-                    `https://ui-avatars.com/api/?name=${
-                      user?.name || "Admin"
+                    `https://ui-avatars.com/api/?name=${user?.name || "Admin"
                     }&background=000&color=fff`
                   }
                   alt="admin"
@@ -135,6 +147,10 @@ const AdminDashboard = () => {
             {activeTab === "addCategory" && <AddCategory />}
             {activeTab === "productList" && <ProductList />}
             {activeTab === "siteSettings" && <SiteSettings />}
+            {activeTab === "navbarEditor" && <NavbarEditor />}
+            {activeTab === "footerEditor" && <FooterEditor />}
+            {activeTab === "pageEditor" && <PageContentEditor />}
+            {activeTab === "customerOrders" && <Orders />}
           </div>
         </main>
       </div>

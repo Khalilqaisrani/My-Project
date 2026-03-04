@@ -43,7 +43,7 @@ const ProductCard = ({ data }) => {
               <span className="bg-red-100 text-red-500 text-xs font-medium px-3 py-1 rounded-full">
                 {discount}
               </span>
-             
+              
             </>
           )}
         </div>

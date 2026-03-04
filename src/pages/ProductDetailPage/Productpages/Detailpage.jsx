@@ -5,7 +5,8 @@ import { doc, getDoc, collection, getDocs, query, where } from "firebase/firesto
 import { db } from "../../../firebase";
 import ReviewCard from "../../../pages/ProductDetailPage/Rating&Review/ReviewCard";
 import { SlidersHorizontal } from "lucide-react";
-import addToCart from "../../Cart/addToCart";
+// import addToCart from "../../Cart/addToCart";
+import { addToCart } from "../../../redux/reducer/cartReducer";
 import { addToCartAction } from "../../../redux/action/CartAction";
 
 const FaqItem = ({ question, answer }) => {
@@ -43,13 +44,14 @@ export default function DetailPage() {
     title: "",
     price: "",
     description: "",
-    rating: 0
+    rating: 0,
+    category: "" 
   });
 
   const [reviewsList, setReviewsList] = useState([]);
   const [faqData, setFaqData] = useState([]);
   const [activeImage, setActiveImage] = useState(null);
-  const [selectedColor, setSelectedColor] = useState("");
+  const [selectedColor, setSelectedColor] = useState(null); 
   const [selectedSize, setSelectedSize] = useState("Medium");
   const [qty, setQty] = useState(1);
   const [activeTab, setActiveTab] = useState("reviews");
@@ -59,19 +61,17 @@ export default function DetailPage() {
   const [sortBy, setSortBy] = useState("Latest");
 
   const defaultColors = [
-    { name: "Olive Green", value: "#4B5320" },
-    { name: "Navy Blue", value: "#1A2B44" },
-    { name: "Charcoal", value: "#36454F" },
+    { name: "Black", value: "#000000" },
+    { name: "Red", value: "#f90707" },
+    { name: "Orange", value: "#f89e02" },
   ];
 
   const getAdjustedPrice = () => {
     let basePrice = parseFloat(product.price) || 0;
-    
-    if (selectedSize === "Small") return basePrice - 10;   
-    if (selectedSize === "Medium") return basePrice - 5;  
-    if (selectedSize === "Large") return basePrice;       
-    if (selectedSize === "X-Large") return basePrice + 2; 
-    
+    if (selectedSize === "Small") return basePrice - 10;
+    if (selectedSize === "Medium") return basePrice - 5;
+    if (selectedSize === "Large") return basePrice;
+    if (selectedSize === "X-Large") return basePrice + 2;
     return basePrice;
   };
 
@@ -85,18 +85,21 @@ export default function DetailPage() {
         if (docSnap.exists()) {
           const data = docSnap.data();
           const imagesArray = Array.isArray(data.images) ? data.images : data.image ? [data.image] : [];
+          
+          let dbColors = Array.isArray(data.colors) ? data.colors : [];
+          let finalColors = dbColors.length > 0 ? [dbColors[0], defaultColors[0], defaultColors[1]] : defaultColors;
+
           setProduct({
             ...data,
+            id: docSnap.id,
             images: imagesArray,
-            colors: Array.isArray(data.colors) ? data.colors : [],
+            colors: finalColors,
             features: Array.isArray(data.features) ? data.features : [],
+            category: data.category || "General" 
           });
+
           if (imagesArray.length > 0) setActiveImage(imagesArray[0]);
-          if (data.colors && data.colors.length > 0) {
-            setSelectedColor(data.colors[0].value);
-          } else {
-            setSelectedColor(defaultColors[0].value);
-          }
+          setSelectedColor(finalColors[0]); 
         }
       } catch (err) {
         console.error("Error fetching product:", err);
@@ -157,8 +160,7 @@ export default function DetailPage() {
     window.scrollTo(0, 0);
   }, [id]);
 
-  if (!product.title && !product.images.length) return <p className="text-center py-20 font-bold">
-    Loading Product Details...</p>;
+  if (!product.title && !product.images.length) return <p className="text-center py-20 font-bold">Loading Product Details...</p>;
 
   const handleAddReview = (newReview) => {
     const formattedReview = {
@@ -188,7 +190,9 @@ export default function DetailPage() {
       <p className="text-sm text-gray-400 mb-6">
         <Link to="/" className="hover:text-black">Home</Link> /{" "}
         <Link to="/shop" className="hover:text-black">Shop</Link> /{" "}
-        <Link to="/category/men" className="hover:text-black">Men</Link>
+        <Link to={`/category/${product.category?.toLowerCase()}`} className="hover:text-black capitalize">
+          {product.category || "Category"}
+        </Link>
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
@@ -225,14 +229,14 @@ export default function DetailPage() {
 
           <p className="font-medium mb-3">Select Colour</p>
           <div className="flex gap-4 mb-6">
-            {(product.colors?.length > 0 ? product.colors : defaultColors).map((color) => (
+            {product.colors.map((color) => (
               <button
                 key={color.name}
-                onClick={() => setSelectedColor(color.value)}
-                className={`w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center ${selectedColor === color.value ? "ring-2 ring-black ring-offset-2" : ""}`}
+                onClick={() => setSelectedColor(color)}
+                className={`w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center ${selectedColor?.value === color.value ? "ring-2 ring-black ring-offset-2" : ""}`}
                 style={{ backgroundColor: color.value }}
               >
-                {selectedColor === color.value && <span className="text-white text-lg font-bold">✓</span>}
+                {selectedColor?.value === color.value && <span className="text-white text-lg font-bold">✓</span>}
               </button>
             ))}
           </div>
@@ -259,15 +263,25 @@ export default function DetailPage() {
               <button className="text-xl" onClick={() => setQty(qty + 1)}>+</button>
             </div>
             <button
-             type="button"
-             onClick={async () => {
-              await addToCart(product);
-               dispatch(addToCartAction(product));
-               navigate("/cart");
-        }}
-        className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
-        >Add to Cart</button>
-
+              type="button"
+              onClick={async () => {
+                const finalPrice = getAdjustedPrice();
+                const productToCart = {
+                  ...product,
+                  cartId: `${product.id}-${selectedSize}-${selectedColor?.name}`,
+                  price: finalPrice,
+                  size: selectedSize,
+                  color: selectedColor?.name, 
+                  qty: qty
+                };
+                await addToCart(productToCart);
+                dispatch(addToCartAction(productToCart));
+                navigate("/cart");
+              }}
+              className="flex-1 bg-black text-white py-3 md:py-4 rounded-full font-medium hover:bg-gray-900 transition"
+            >
+              Add to Cart
+            </button>
           </div>
         </div>
       </div>
@@ -389,5 +403,3 @@ export default function DetailPage() {
     </div>
   );
 }
-
-
